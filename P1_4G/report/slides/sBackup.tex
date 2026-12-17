@@ -1,0 +1,67 @@
+% ============================================================
+% BACKUP — S14 + slide dự phòng Q&A
+% ============================================================
+
+\begin{frame}{S14 — (dự phòng) Bảng tổng hợp 2G → 5G}
+\scriptsize
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+ & \textbf{2G GSM} & \textbf{3G UMTS} & \textbf{4G LTE} & \textbf{5G NR} \\
+\midrule
+Năm & 1991 & 2001 & 2009 & 2018 \\
+Đa truy nhập & TDMA/FDMA & DS-CDMA & OFDMA/SC-FDMA & OFDMA (numerology) \\
+Điều chế & GMSK & QPSK & QPSK→64QAM & tới 256QAM \\
+Băng kênh & 200 kHz & 5 MHz & 1.4--20 MHz & 5--400 MHz \\
+MIMO & --- & (HSPA+) & 2×2--4×4 & massive MIMO \\
+Peak DL & 9.6 kbps & 384 kbps & 150--300 Mbps & 10--20 Gbps \\
+Chuyển mạch & CS & CS + PS & \textbf{all-IP} & all-IP \\
+Node truy nhập & BTS→BSC & NodeB→RNC & eNodeB (phẳng) & gNB (CU/DU) \\
+Lõi mạng & MSC/HLR & MSC+SGSN/GGSN & MME/SGW/PGW/HSS & 5GC (SBA) \\
+Latency UP & ~100+ ms & 50--100 ms & 15--50 ms & ~1 ms \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Dự phòng — 4 câu hỏi vặn và câu trả lời}
+\small
+\begin{enumerate}
+  \item \textbf{Vì sao OFDMA ở DL mà SC-FDMA ở UL?}
+        OFDMA có PAPR cao — trạm gốc chịu được (điện lưới); điện thoại chạy pin
+        → UL dùng SC-FDMA, PAPR thấp, tiết kiệm pin.
+  \item \textbf{HARQ khác ARQ ở đâu?}
+        ARQ: sai → bỏ và gửi lại nguyên bản. HARQ: hợp nhất bản sai với bản truyền lại
+        (soft combining + FEC) → mỗi lần thử tăng xác suất giải mã đúng, vòng ~8 ms.
+  \item \textbf{Tại sao 4G bỏ RNC?}
+        RNC tập trung = thêm một bước trung gian (latency), handover phải vòng qua,
+        thêm cell phải nâng cấp controller. Chức năng của nó ``hạ'' xuống eNodeB
+        → phẳng, handover X2 trực tiếp, scheduler quyết ngay tại chỗ mỗi 1 ms.
+  \item \textbf{4G có thật 100 Mbps / 1 Gbps?}
+        100 Mbps/1 Gbps là \emph{yêu cầu} IMT-Advanced. LTE (R8) chưa đạt —
+        LTE-A (R10, carrier aggregation) mới đạt; con số thương mại là peak lý thuyết
+        tuỳ category thiết bị (150 Mbps ở category 4).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Dự phòng — kênh vật lý đầy đủ (nếu bị hỏi sâu)}
+\small
+\begin{tabular}{@{}llp{8.2cm}@{}}
+\toprule
+ & \textbf{Kênh} & \textbf{Vai trò} \\
+\midrule
+\multirow{3}{*}{DL} & PDSCH & dữ liệu xuống tuyến \\
+ & PDCCH & lệnh điều khiển: cấp phát tài nguyên, ACK/NACK ở đâu \\
+ & PBCH & thông tin hệ thống căn bản khi UE bật máy \\
+\midrule
+\multirow{3}{*}{UL} & PUSCH & dữ liệu lên tuyến \\
+ & PUCCH & điều khiển lên tuyến (ACK/NACK, CQI) \\
+ & PRACH & random access — ``gõ cửa'' vào mạng \\
+\midrule
+\multirow{2}{*}{Tín hiệu} & PSS/SSS & đồng bộ khung, nhận diện cell \\
+ & CRS & reference signal — đo kênh cho AMC \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+{\small Ánh xạ kênh: logical (DTCH/DCCH/BCCH) → transport (DL-SCH/UL-SCH/BCH) →
+physical — cùng một luồng dữ liệu, chỉ đổi tên gọi qua từng tầng.}
+\end{frame}

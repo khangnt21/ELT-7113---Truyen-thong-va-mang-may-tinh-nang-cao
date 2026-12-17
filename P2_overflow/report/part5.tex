@@ -1,0 +1,118 @@
+% ============================================================
+% PART 5 — Kết luận: phân công, trình bày, tổng kết (notes.md §5, §8)
+% ============================================================
+\section{Kết luận: tổng kết và tổ chức thực hiện}
+\label{sec:ketluan}
+
+\subsection{Phân công ba thành viên}
+\label{sec:phancong}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{l X X X}
+\toprule
+ & \textbf{A --- Cơ chế giao thức} & \textbf{B --- Kiến trúc controller} &
+\textbf{C --- Thí nghiệm \& bằng chứng} \\
+\midrule
+Nội dung & Mục~\ref{sec:phanA}: ba nhóm bản tin, bảng mã 0--21, flow entry,
+12-tuple + wildcard, actions, quy tắc ưu tiên &
+Mục~\ref{sec:phanB}: event bus + plugin, vòng đời kết nối, bốn mô-đun,
+framework vs nghiệp vụ, thuật toán \code{l2_learning} &
+Mục~\ref{sec:phanC}: topo 12h3s, script Mininet, lệnh POX, Wireshark hai điểm,
+\code{dump-flows}, checklist \\
+Slides & 5 (A1--A5) & 4 (B1--B4) & 5 (C1--C5) \\
+Thí nghiệm tự chạy & Mở \code{control.pcap}, filter \code{openflow_v1},
+\textbf{gán nhãn từng bản tin} theo bảng mã &
+Đọc log POX mức \code{--verbose}, \textbf{đối chiếu từng dòng log với dòng code} &
+Chạy toàn bộ demo, \textbf{chụp ảnh} topology / Wireshark / \code{dump-flows} \\
+Ý chính cần nói & ``Tách mặt phẳng điều khiển và dữ liệu nghĩa là ở mức gói tin:
+bản tin OpenFlow đi một đường, gói tin host đi đường khác. Flow entry chính là luật
+chuyển mạng mà controller viết vào mặt phẳng dữ liệu.'' &
+``POX không phải một controller khổng lồ --- nó là event bus cộng các plugin.
+\code{of_01} hiểu OpenFlow, \code{discovery} nhìn thấy topology,
+\code{l2_learning} ra quyết định chuyển mạng.'' &
+``Điều cần chứng minh không phải là ping được, mà là: bản tin OpenFlow chỉ tồn tại
+giữa controller và switch, còn gói tin host đi theo đường của flow table.
+\code{dump-flows} cho thấy luật đó trông như thế nào.'' \\
+\bottomrule
+\end{tabularx}
+\caption{Phân công nội dung cho ba thành viên.
+}
+\label{tab:phancong}
+\end{table}
+
+\subsection{Timeline trình bày (20--25 phút + 5 phút hỏi đáp)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+Thời gian & Nội dung & Người \\
+\midrule
+0:00--1:30 & Mở đầu: vì sao SDN, mục tiêu bài, sơ đồ topo & C \\
+1:30--6:00 & OpenFlow 1.0: ba nhóm bản tin, bảng mã, flow entry, 12-tuple + wildcard & A \\
+6:00--10:30 & POX: event bus, vòng đời kết nối, bốn mô-đun, framework vs nghiệp vụ & B \\
+10:30--18:00 & Demo: topo, ping, Wireshark hai mặt phẳng, \code{dump-flows} & C \\
+18:00--21:00 & Ba phần tóm tắt (mỗi người 1 phút) & A/B/C \\
+21:00--22:00 & Kết luận: SDN tách hai mặt phẳng ở mức \emph{cơ chế}, không chỉ \emph{kiến trúc} & C \\
+22:00--27:00 & Hỏi đáp & C \\
+\bottomrule
+\end{tabularx}
+\caption{Timeline trình bày.
+}
+\label{tab:timeline}
+\end{table}
+
+Slide dự phòng cho hỏi đáp: bảng mã bản tin đầy đủ 0--21 kèm handler POX;
+cấu trúc \code{struct ofp_flow_mod} (S1 Appendix A, tr.26--27);
+so sánh \code{of_01} (khung) vs \code{l2_learning} (nghiệp vụ);
+chi tiết bitmask \code{OFPFW_*}.
+
+\subsection{Tổng kết nội dung}
+\label{sec:tongket}
+
+Dự án trả lời trọn vẹn ba yêu cầu của đề bài:
+
+\begin{enumerate}
+  \item \textbf{Đặc điểm và các bản tin OpenFlow} (phần A): OpenFlow 1.0 có 22 loại bản tin
+        chia ba nhóm theo bên khởi phát --- controller-to-switch, asynchronous, symmetric.
+        Bản tin được đóng gói nhị phân với header 8 byte, mã nhận diện 0--21
+        (bảng~\ref{tab:ma-ban-tin}). Flow entry gồm header fields + counters + actions;
+        priority, timeout, cookie là thông số của \code{OFPT_FLOW_MOD}.
+        Barrier thuộc nhóm controller-to-switch (không phải symmetric như OF 1.3+).
+  \item \textbf{Tổ chức mô-đun trong SDN controller} (phần B): POX là event bus
+        (\code{revent}) + component registry (\code{core}); giao thức (\code{of_01})
+        tách khỏi nghiệp vụ (\code{l2_learning}, \code{discovery}); listener gắn tự động
+        theo tên hàm \code{_handle_<Event>}; \code{of_01} auto-load còn discovery
+        và \code{l2_learning} phải khai báo tường minh.
+  \item \textbf{Mô phỏng và bằng chứng} (phần C): topology 12 host / 3 switch xích /
+        1 controller; hai điểm bắt độc lập chứng minh phân ly mặt phẳng --- \code{control.pcap}
+        chỉ có bản tin OpenFlow, \code{data.pcap} chỉ có ARP/ICMP của cùng cú ping;
+        \code{dump-flows} hiện rõ flow entry do \code{l2_learning} cài
+        (\code{idle_timeout}=10, \code{hard_timeout}=30, priority 32768) và
+        entry LLDP của discovery (priority 65000).
+\end{enumerate}
+
+\textbf{Thông điệp kết luận:} SDN không chỉ tách hai mặt phẳng ở mức \emph{kiến trúc}
+(controller là một phần mềm riêng) mà ở mức \emph{cơ chế}: cùng một cú ping, gói tin dữ liệu
+đi theo flow table do controller viết, còn bản tin OpenFlow chỉ chạy trên kênh TCP
+controller$\leftrightarrow$switch. Phần C chứng minh điều đó bằng capture, phần A và B
+giải thích bằng đặc tả và mã nguồn.
+
+\subsection{Hạn chế và hướng phát triển}
+
+\begin{itemize}
+  \item \textbf{Hạn chế của mô hình demo:} \code{l2_learning} cài flow exact-match theo
+        gói tin cụ thể (bao gồm cả \code{tp_src}/\code{tp_dst}) $\Rightarrow$ bảng flow
+        phình nhanh khi nhiều ứng dụng; kế thừa lớp học của các switch L2 thật
+        (đáo hạn nhanh, không tổng quát hoá).
+  \item \textbf{Phiên bản:} mọi phân tích gắn với OpenFlow 1.0. Các phiên bản sau thêm
+        multi-table pipeline (1.3), group table, IPv6, metering --- cấu trúc ba nhóm bản tin
+        và vòng đời kết nối vẫn giữ nguyên, nên nền tảng trong báo cáo còn dùng được.
+  \item \textbf{Hướng phát triển:} thay \code{l2_learning} bằng định tuyến chủ động
+        (\code{topo_proactive}) dựa trên topology của \code{discovery}; hoặc so sánh
+        POX với Ryu/ONOS trên cùng topology để minh hoạ tính giao thoa của OpenFlow
+        với các controller framework khác.
+\end{itemize}

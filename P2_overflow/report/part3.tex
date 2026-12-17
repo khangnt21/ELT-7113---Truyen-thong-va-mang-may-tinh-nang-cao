@@ -1,0 +1,243 @@
+% ============================================================
+% PART 3 — PHẦN B: Tổ chức mô-đun trong SDN Controller POX (notes.md §3)
+% ============================================================
+\section{Phần B — Tổ chức mô-đun trong SDN Controller (POX)}
+\label{sec:phanB}
+
+\subsection{Kiến trúc tổng thể: event bus + plugin}
+\label{sec:b-arch}
+
+POX \cite{pox} không phải một controller khổng lồ, mà là \textbf{một event bus cộng tập hợp
+plugin} (component). Ba khối cơ chế:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+Khái niệm & Cơ chế & Trích dẫn \\
+\midrule
+Component registry & \code{core.register(name, obj)} / \code{core.registerNew(cls)}
+đăng ký component vào \code{core.components} & S7 \code{core.py:469-484}, \code{:486-505} \\
+Event bus & \code{EventMixin.raiseEventNoErrors(e)} ném event tới mọi listener &
+S8 \code{revent.py} \\
+Đăng ký listener & \code{addListeners(sink)} $\to$ \code{autoBindEvents()} ---
+\textbf{tự động} gắn hàm \code{_handle_<TênEvent>} của object vào event tương ứng &
+S8 \code{revent.py:489}, \code{:508} \\
+Sự kiện OF & \code{PacketIn}, \code{ConnectionUp}, \code{FeaturesReceived},
+\code{ConnectionDown}, \code{FlowRemoved}, \code{PortStatus}, \code{BarrierIn},
+\code{ErrorIn} & S6 \code{openflow/__init__.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Ba khối cơ chế kiến trúc POX.
+}
+\label{tab:pox-arch}
+\end{table}
+
+\textbf{Điểm then chốt của ``kiến trúc plugin'':} nhờ \code{autoBindEvents} gắn theo
+\emph{tên hàm}, một component mới chỉ cần viết
+
+\begin{lstlisting}[style=py]
+def _handle_PacketIn(self, event):
+    ...
+\end{lstlisting}
+
+là đã nhận mọi event \code{PacketIn} --- không cần đăng ký thủ công từng loại event.
+Việc tách \emph{giao thức} (ai parse bản tin OpenFlow) khỏi \emph{nghiệp vụ}
+(ai quyết định chuyển mạng) chính là nhờ bus này.
+
+\subsection{Vòng đời kết nối controller $\leftrightarrow$ switch}
+\label{sec:b-lifecycle}
+
+Đọc từ S3 (\code{of_01.py}), mỗi switch kết nối tới POX đi qua chuỗi sau:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X l}
+\toprule
+Bước & Sự kiện / hành động & Trích dẫn \\
+\midrule
+1 & Controller nhận kết nối TCP, gửi \code{HELLO} & S3 \code{of_01.py:783} \\
+2 & Controller gửi \code{FEATURES_REQUEST} & S3 \code{of_01.py:223} \\
+3 & Switch trả \code{FEATURES_REPLY} $\to$ raise \code{FeaturesReceived} & S3 \code{of_01.py:381-388} \\
+4 & Controller gửi \code{BARRIER_REQUEST} chốt thứ tự message & S3 \code{of_01.py:363} \\
+5 & \code{_finish_connecting}: log \code{"connected"}, raise \code{ConnectionUp} & S3 \code{of_01.py:376}, \code{:381} \\
+6 & \code{l2_learning} bắt \code{ConnectionUp} $\to$ tạo \code{LearningSwitch}, log \code{"Connection ..."} & S5 \code{l2_learning.py:192-197} \\
+7 & \code{discovery} bắt \code{ConnectionUp} $\to$ cài flow bắt LLDP (priority 65000),
+gửi LLDP ra các cổng & S4 \code{discovery.py:315-320}, \code{:295-313} \\
+\bottomrule
+\end{tabularx}
+\caption{Vòng đời kết nối (đọc từ \codetext{of\_01.py}).
+}
+\label{tab:lifecycle}
+\end{table}
+
+\textbf{Chuỗi bản tin dự kiến trong Wireshark} (kết quả ``đáp án'' cho phần C):
+
+\begin{lstlisting}[style=txt]
+HELLO -> HELLO -> FEATURES_REQUEST -> FEATURES_REPLY
+      -> BARRIER_REQUEST -> BARRIER_REPLY
+      -> PACKET_IN -> FLOW_MOD -> (PACKET_OUT neu flood)
+      -> ECHO_REQUEST / ECHO_REPLY -> ...
+\end{lstlisting}
+
+\paragraph{Bẫy log mức DEBUG.}
+Dòng log \code{"installing flow for ..."} của \code{l2_learning} là mức DEBUG
+(S5 \code{l2_learning.py:166}). POX mặc định chỉ in INFO, nên khi demo phải chạy
+\code{--verbose} hoặc đặt \code{POXLOG=debug} mới thấy. \emph{Không thấy dòng log
+$\neq$ không cài flow} --- bằng chứng thật nằm ở \code{dump-flows}.
+
+\subsection{Bốn mô-đun chính}
+\label{sec:b-modules}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+Mô-đun & Vai trò & Hành vi quan sát được \\
+\midrule
+\code{openflow.of_01} & \textbf{Khung giao thức}: nhận/gửi message OpenFlow 1.0,
+chuyển message $\to$ event & Log \code{"connected"}; raise \code{ConnectionUp},
+\code{PacketIn}, \code{FeaturesReceived}. Lắng nghe mặc định cổng 6633
+(\code{of_01.py:1197}) \\
+\code{openflow.discovery} & \textbf{Khám phá topology bằng LLDP}: gửi LLDP định kỳ ra
+các cổng, nghe LLDP để dựng đồ thị link & Cài flow bắt LLDP priority 65000
+(\code{discovery.py:264}); log \code{"Installing flow for ..."}
+(\code{:295-320}) \\
+\code{forwarding.l2_learning} & \textbf{Quyết định chuyển mạng}: học MAC $\to$ cổng,
+cài flow entry theo các trường mà \code{from_packet()} nhận diện &
+Log \code{"installing flow for ..."} (DEBUG), \code{"Port for ... unknown -- flooding"}
+(\code{l2_learning.py:156}, \code{:166}) \\
+\code{openflow.keepalive} & \textbf{Giữ kết nối sống}: gửi ECHO định kỳ,
+đóng nếu không phản hồi & \code{launch(interval=20, timeout=3)}
+$\to$ ECHO mỗi 20s (\code{keepalive.py:55}) \\
+\bottomrule
+\end{tabularx}
+\caption{Bốn mô-đun POX dùng trong dự án.
+}
+\label{tab:modules}
+\end{table}
+
+\subsection{Framework component và user-defined component}
+\label{sec:b-framework}
+
+Đây là yêu cầu bắt buộc thứ hai của đề bài. Ranh giới giữa \emph{hạ tầng do lõi POX cung cấp}
+và \emph{logic nghiệp vụ do người dùng chọn chạy}:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Nhóm & Thành phần & Lý do \\
+\midrule
+\multirow{5}{*}{\textbf{Framework của POX}} & \code{pox/core.py} & Registry component,
+quản lý vòng đời, \code{call_when_ready} \\
+ & \code{pox/lib/revent/} & Event bus --- hạ tầng giao tiếp giữa component \\
+ & \code{pox/lib/packet/} & Thư viện parse gói (Ethernet/IP/TCP/ICMP/ARP) \\
+ & \code{pox/openflow/libopenflow_01.py} & Cấu trúc \& đóng gói message OpenFlow 1.0 \\
+ & \code{pox/openflow/of_01.py} & Hiện thực giao thức: kết nối, handshake, sinh event \\
+\midrule
+\multirow{5}{*}{\textbf{Nghiệp vụ (user-defined)}} & \code{pox/forwarding/l2_learning.py} &
+Quyết định \emph{chuyển mạng} --- ``ứng dụng'' điều khiển switch \\
+ & \code{pox/openflow/discovery.py} & Quyết định \emph{khám phá topology} \\
+ & \code{pox/forwarding/topo_proactive.py} & Định tuyến chủ động theo topology \\
+ & \code{pox/openflow/spanning_tree.py} & Tính spanning tree \\
+ & \code{pox/host_tracker/host_tracker.py} & Theo dõi vị trí host \\
+\bottomrule
+\end{tabularx}
+\caption{Ranh giới framework / nghiệp vụ trong POX.
+}
+\label{tab:framework}
+\end{table}
+
+\paragraph{Bằng chứng quan hệ phụ thuộc giữa các component nghiệp vụ.}
+\code{topo_proactive.py} tự ghi trong docstring \emph{``Depends on openflow.discovery''}
+(\code{topo_proactive.py:26}) và import trực tiếp \code{from pox.openflow.discovery
+import Discovery} (\code{:40}), dùng \code{core.openflow_discovery.install_flow(...)}
+(\code{:207}). Component nghiệp vụ phụ thuộc component nghiệp vụ khác; framework chỉ cung
+cấp bus + giao thức.
+
+\paragraph{Cơ chế auto-load (câu hỏi hay bị hỏi).}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Mô-đun & Auto-load? & Bằng chứng \\
+\midrule
+\code{openflow.of_01} & \textbf{CÓ} & \code{boot.py:442-449} (\code{_post_startup}):
+nếu \code{core._openflow_wanted} thì gọi \code{pox.openflow.of_01.launch()}
+(\code{:448}). Cờ được bật khi component nào chạm \code{core.openflow}
+(\code{core.py:466}, \code{:658}) \\
+\code{openflow.discovery} & \textbf{KHÔNG} & Không có chỗ nào trong \code{boot.py}
+gọi \code{discovery.launch()} --- phải ghi rõ trên dòng lệnh \\
+\code{forwarding.l2_learning} & \textbf{KHÔNG} & Tương tự --- phải ghi rõ trên dòng lệnh \\
+\bottomrule
+\end{tabularx}
+\caption{Auto-load của các mô-đun POX (đọc \codetext{boot.py}).
+}
+\label{tab:autoload}
+\end{table}
+
+\subsection{Thuật toán của \codetext{l2_learning}}
+\label{sec:b-algo}
+
+Docstring \code{l2_learning.py:52-74} mô tả thuật toán; code thực thi ở
+\code{:150-176}:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X l l}
+\toprule
+Bước & Quy tắc & Dòng code & Hành vi \\
+\midrule
+1 & Học MAC nguồn $\to$ cổng vào & \code{:150} & \code{macToPort[packet.src] = event.port} \\
+2 & Không transparent \& gói là LLDP / Bridge Filtered & \code{:152-156} & \code{drop()} \\
+3 & Đích multicast & \code{:158-159} & \code{flood()} \\
+4 & Đích chưa biết & \code{:155-156} & log \code{"Port ... unknown -- flooding"} \\
+5 & Đích biết nhưng cùng cổng vào & \code{:164-167} & \code{drop(10)} (cài flow drop 10s) \\
+6 & Còn lại: cài flow entry rồi phát gói & \code{:168-176} & log \code{"installing flow for ..."} \\
+\bottomrule
+\end{tabularx}
+\caption{Thuật toán 6 bước của \codetext{l2\_learning}.
+}
+\label{tab:l2algo}
+\end{table}
+
+\paragraph{Đoạn cài flow quan trọng nhất (\code{l2_learning.py:168-175}):}
+
+\begin{lstlisting}[style=py]
+msg = of.ofp_flow_mod()
+msg.match = of.ofp_match.from_packet(packet, event.port)  # exact match
+msg.idle_timeout = 10
+msg.hard_timeout = 30
+msg.actions.append(of.ofp_action_output(port = port))
+msg.data = event.ofp
+self.connection.send(msg)
+\end{lstlisting}
+
+\paragraph{Ba hệ quả cần nêu trong báo cáo và demo:}
+
+\begin{enumerate}
+  \item \textbf{Không phải flow nào cũng khớp đủ 12 trường.}
+        \code{ofp_match.from_packet()} (\code{libopenflow_01.py:947-1013}) khởi tạo
+        match wildcard toàn bộ rồi bỏ wildcard cho các trường đọc được từ gói:
+        luôn điền \code{dl_src}, \code{dl_dst}, \code{dl_type}, \code{dl_vlan},
+        \code{dl_vlan_pcp} (và \code{in_port} nếu được truyền vào); với IPv4 thêm
+        \code{nw_src}, \code{nw_dst}, \code{nw_proto}, \code{nw_tos}; với TCP/UDP thêm
+        \code{tp_src}, \code{tp_dst}; với ICMP, \code{tp_src} = ICMP type,
+        \code{tp_dst} = ICMP code; với ARP thêm \code{nw_proto} = opcode.
+        Các trường còn lại vẫn wildcard.
+  \item \textbf{Exact match trên \code{tp_src}/\code{tp_dst}} khiến mỗi cặp cổng
+        transport khác nhau tạo flow entry khác nhau; với ICMP, echo request (type 8) và
+        echo reply (type 0) được match khác nhau $\Rightarrow$ một cú ping tạo tối thiểu
+        hai entry theo hai chiều.
+  \item \textbf{\code{idle_timeout} = 10 giây} $\Rightarrow$ flow tự biến mất sau 10s
+        không có traffic. Phải ping liên tục khi chụp \code{dump-flows}, nếu không
+        entry đã bị xoá trước khi kịp xem.
+\end{enumerate}

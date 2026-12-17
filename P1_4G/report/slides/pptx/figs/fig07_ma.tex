@@ -1,0 +1,46 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=0.55cm,minimum height=0.42cm,inner sep=0pt},
+  lab/.style={font=\scriptsize,align=center}
+]
+\begin{scope}
+  \node[lab,font=\small\bfseries] at (1.4,1.9) {2G: TDMA (200 kHz)};
+  \foreach \i/\c in {0/uetc!30,1/uetc!8,2/uetc!8,3/uetc!30,4/uetc!8,5/uetc!8,6/uetc!8,7/uetc!8} {
+    \node[cell,fill=\c] at (\i*0.58,1.15) {};
+  }
+  \node[lab] at (1.75,0.42) {mỗi user 1 khe thời gian\\→ lãng phí khi im lặng};
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+  \node[lab,font=\small\bfseries] at (1.4,1.9) {3G: DS-CDMA (5 MHz)};
+  \foreach \i in {0,...,7} { \node[cell,fill=ltegreen!25] at (\i*0.58,1.15) {}; }
+  \node[lab] at (1.75,0.42) {mọi user chồng lên nhau,\\tách bằng code → kiểm soát công suất khó};
+\end{scope}
+\begin{scope}[xshift=10.3cm]
+  \node[lab,font=\small\bfseries] at (1.65,2.15) {4G: OFDMA (tới 20 MHz)};
+  \foreach \i in {0,...,7} {
+    \foreach \j/\c in {0/uetc!8,1/uetc!8,2/uetc!28,3/uetc!8,4/uetc!14,5/uetc!8} {
+      \node[cell,fill=\c] at (\i*0.58,-0.45+\j*0.36) {};
+    }
+  }
+  \draw[->,black!80,line width=1.5pt] (-0.3,-0.65) -- (-0.3,1.9) node[midway,left,font=\scriptsize] {f};
+  \draw[->,black!80,line width=1.5pt] (-0.3,-0.66) -- (4.9,-0.66) node[midway,below,font=\scriptsize] {t};
+  \node[lab] at (1.95,-1.35) {lưới thời gian × tần số:\\scheduler gán từng ô};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,163 @@
+% !TEX program = xelatex
+% ============================================================
+% OpenFlow 1.0 + POX Controller — Báo cáo dự án P2
+% ELT 7113 — Truyền thông và mạng máy tính nâng cao (UET, VNU)
+% Compile: xelatex report.tex (chạy 2 lần)
+% Cấu trúc: preamble + các part được \input riêng (kiểu P1_4G)
+% Nguồn nội dung: P2_overflow/notes.md (§0–§8), mọi trích dẫn
+%   theo dạng (S1 §x, tr.y) hoặc (file:line) — xem notes.md §0.3
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Font & tiếng Việt (XeLaTeX + font Windows có sẵn) ----------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% ---------- Bố cục ----------
+\usepackage[a4paper,margin=2.2cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\emergencystretch=3em
+
+% ---------- Đồ hoạ & bảng ----------
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds,decorations.pathreplacing}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ofgreen}{RGB}{0,120,60}
+\definecolor{ofblue}{RGB}{20,90,160}
+\definecolor{oforange}{RGB}{210,110,20}
+\definecolor{ofred}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+
+% ---------- Code listings ----------
+\usepackage{listings}
+\lstdefinestyle{py}{
+  language=Python, basicstyle=\ttfamily\small,
+  keywordstyle=\color{uetc}\bfseries, commentstyle=\color{ofgreen}\itshape,
+  stringstyle=\color{oforange}, showstringspaces=false,
+  frame=single, rulecolor=\color{black!30}, framesep=4pt,
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  numbers=left, numberstyle=\tiny\color{black!45}, xleftmargin=1.6em
+}
+\lstdefinestyle{sh}{
+  language=bash, basicstyle=\ttfamily\small,
+  keywordstyle=\color{uetc}\bfseries, commentstyle=\color{ofgreen}\itshape,
+  showstringspaces=false, frame=single, rulecolor=\color{black!30},
+  framesep=4pt, breaklines=true, columns=fullflexible, keepspaces=true,
+  xleftmargin=0.8em
+}
+\lstdefinestyle{txt}{
+  basicstyle=\ttfamily\footnotesize, frame=single,
+  rulecolor=\color{black!30}, breaklines=true, columns=fullflexible,
+  keepspaces=true, xleftmargin=0.8em
+}
+
+% ---------- Code snippets ngắt dòng được ----------
+% \code{...}: viết code ở dạng typewriter, ĐƯỢC ngắt dòng tại ranh giới tự nhiên
+% (dấu _ . - : / >) để không tràn khung. Dùng cho mọi định danh dài.
+\usepackage{url}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\:\do\>}
+\Urlmuskip=0mu plus 1mu
+% \codetext: bản \texttt KHÔNG ngắt dòng, dùng trong \caption (moving argument)
+\DeclareRobustCommand{\codetext}[1]{\texttt{#1}}
+
+% ---------- Khác ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=uetc}}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=uetc,urlcolor=uetc,citecolor=uetc}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{13.6pt}
+\fancyhead[L]{\small\itshape OpenFlow 1.0 + POX Controller — báo cáo dự án P2}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Tên tiếng Việt cho các phần tự động
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\appendixname}{Phụ lục}
+
+% ============================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\scshape\large Trường Đại học Công nghệ — ĐHQGHN\par}
+\vspace{0.3cm}
+{\normalsize Học phần ELT 7113 — Truyền thông và mạng máy tính nâng cao\par}
+\vspace{2.8cm}
+{\Huge\bfseries OpenFlow 1.0 \& POX Controller\par}
+\vspace{0.6cm}
+{\Large\itshape Bản tin OpenFlow — Tổ chức mô-đun SDN Controller\par}
+\vspace{0.4cm}
+{\large Mô phỏng Mininet 12 host / 3 switch / 1 controller — phân tích Wireshark — đọc flow entry\par}
+\vspace{3.2cm}
+{\large Nhóm thực hiện: \underline{\hspace{4cm}}\par}
+\vspace{0.25cm}
+{\large Giảng viên: PGS. TS. Đinh Thị Thái Mai\par}
+\vspace{0.25cm}
+{\large Hà Nội, tháng 12/2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{part1}
+\input{part2}
+\input{part3}
+\input{part4}
+\input{part5}
+
+% ============================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+
+\bibitem{s1} Open Networking Foundation,
+\textit{OpenFlow Switch Specification}, Version 1.0.0 (Wire Protocol 0x01),
+17/09/2010, 43 trang (file \texttt{openflow-spec-v1.0.0-cookieenhancements.pdf}).
+
+\bibitem{pox} J.~Murphy và cộng sự,
+\textit{POX: a Python-based OpenFlow controller}, nhánh \texttt{gar-experimental},
+commit \texttt{5f82461}, yêu cầu Python 3 (\texttt{pox/README.md}).
+
+\bibitem{mckeown2008} N.~McKeown, T.~Anderson, H.~Balakrishnan và cộng sự,
+``OpenFlow: enabling innovation in campus networks,''
+\textit{ACM SIGCOMM Computer Communication Review}, vol.~38, no.~2, tr.~69--74, 2008.
+
+\bibitem{stallings2015} W.~Stallings,
+\textit{Foundations of Modern Networking: SDN, NFV, QoE, IoT, and Cloud},
+Addison-Wesley, 2015.
+
+\bibitem{mininet} B.~Lantz, B.~Heller, N.~McKeown,
+``A network in a laptop: rapid prototyping for software-defined networks,''
+\textit{HotNets}, 2010.
+
+\bibitem{wireshark-src} Wireshark Foundation,
+\textit{Wireshark source tree} — \texttt{epan/dissectors/packet-openflow.c} và
+\texttt{packet-openflow\_v1.c} (dissector OpenFlow 1.0).
+
+\bibitem{lantz-ovs} Open vSwitch project,
+\textit{Open vSwitch Documentation} — \texttt{ovs-ofctl}, \texttt{ovs-vsctl}. \url{https://www.openvswitch.org}
+
+\end{thebibliography}
+
+\end{document}

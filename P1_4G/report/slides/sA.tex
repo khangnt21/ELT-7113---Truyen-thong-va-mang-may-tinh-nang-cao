@@ -1,0 +1,221 @@
+% ============================================================
+% PHẦN A — S0..S5 (Bản đồ bài nói, chuẩn giao thức & kiến trúc)
+% ============================================================
+
+% ---------- S0: Bản đồ bài nói ----------
+\begin{frame}{S0 — Bản đồ bài nói: tổng quát và phạm vi trình bày}
+\ptag{A}{0:30}
+\centering
+\includegraphics[height=0.88\textheight]{pptx/figs/fig00_overview.pdf}
+
+\vspace{1mm}
+{\scriptsize\itshape Khối xám mờ = chỉ nhắc qua; khối viền màu + tag = phần trình bày chính (tag: người • slide).}
+\end{frame}
+
+% ---------- S1: Mở đầu + timeline ----------
+\begin{frame}{S1 — Mạng di động 4G: bối cảnh và định tuyến bài}
+\ptag{A}{0:45}
+\centering
+\begin{tikzpicture}[
+  gen/.style={rectangle,rounded corners=3pt,draw=uetc,fill=uetc!8,
+              minimum width=2.1cm,minimum height=1.2cm,align=center,font=\small},
+  era/.style={font=\scriptsize\itshape,text=black!60,align=center},
+  arr/.style={-{Stealth[length=2.5mm]},line width=1.2pt,uetc}
+]
+\node[gen] (g1) {1G\\1980s};
+\node[gen,right=0.6cm of g1] (g2) {2G\\1991};
+\node[gen,right=0.6cm of g2] (g3) {3G\\2001};
+\node[gen,right=0.6cm of g3,fill=ltegreen!14,draw=ltegreen,line width=1.4pt] (g4) {\textbf{4G}\\2009};
+\node[gen,right=0.6cm of g4,draw=black!45,dashed] (g5) {5G\\2018};
+\draw[arr] (g1)--(g2); \draw[arr] (g2)--(g3);
+\draw[arr] (g3)--(g4); \draw[arr] (g4)--(g5);
+\node[era,below=0.12cm of g1] {Analog};
+\node[era,below=0.12cm of g2] {Thoại số\\CS};
+\node[era,below=0.12cm of g3] {Mobile data\\CS+PS};
+\node[era,below=0.12cm of g4] {Mobile broadband\\\textbf{all-IP}};
+\node[era,below=0.12cm of g5] {eMBB/URLLC\\mMTC};
+\end{tikzpicture}
+
+\vspace{3mm}
+\begin{block}{Đề bài của nhóm}
+\small Chuẩn giao thức \textbullet\ kiến trúc mạng \textbullet\ chồng giao thức tại mỗi node
+— trọng tâm \textbf{L1 vật lý, L2 liên kết dữ liệu, L3 mạng}, soi theo khung phân lớp
+OSI/TCP-IP đã học.
+\end{block}
+\end{frame}
+
+% ---------- S2: Chuẩn ----------
+\begin{frame}{S2 — Chuẩn 4G: ITU đặt yêu cầu, 3GPP hiện thực}
+\ptag{A}{1:00}
+\centering
+\begin{tikzpicture}[
+  std/.style={rectangle,rounded corners=3pt,draw=black!50,fill=graybox,minimum height=0.95cm,align=center,font=\small},
+  lte/.style={rectangle,rounded corners=3pt,draw=ltegreen,fill=ltegreen!10,minimum height=0.95cm,align=center,font=\small,line width=1.2pt},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!60}
+]
+\node[std,minimum width=4.2cm] (itu) {ITU — IMT-Advanced\\(yêu cầu ``4G thật'': 100 Mbps / 1 Gbps)};
+\node[lte,below=0.8cm of itu,xshift=-2.35cm,minimum width=3.6cm] (r8) {3GPP Release 8 (2008)\\LTE — all-IP, OFDMA};
+\node[lte,below=0.8cm of itu,xshift=2.35cm,minimum width=3.6cm] (r10) {3GPP Release 10 (2011)\\LTE-Advanced — +CA, +MIMO};
+\node[std,below=0.6cm of r8,minimum width=3.6cm,draw=black!35] (wmx) {WiMAX 802.16\\đối thủ — đã thua};
+\node[std,below=0.6cm of r10,minimum width=3.6cm,draw=ltegreen!70,fill=ltegreen!6] (ok) {Đạt chuẩn IMT-Advanced\\(được gọi ``4G thật'')};
+\draw[arr] (itu.south) -- ++(0,-0.25) -| (r8.north);
+\draw[arr] (itu.south) -- ++(0,-0.25) -| (r10.north);
+\draw[arr,dashed,black!45] (wmx.north) -- (r8.south);
+\draw[arr,ltegreen!70!black] (r10) -- (ok);
+\end{tikzpicture}
+
+% \begin{figure}[H]
+% \centering
+% \begin{tikzpicture}[
+%   std/.style={rectangle,rounded corners=3pt,draw=black!50,fill=graybox,
+%               minimum height=1.0cm,align=center,font=\small},
+%   lte/.style={rectangle,rounded corners=3pt,draw=ltegreen,fill=ltegreen!10,
+%               minimum height=1.0cm,align=center,font=\small,line width=1.2pt},
+%   arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!60}
+% ]
+% \node[std,minimum width=3.6cm] (itu) {ITU — IMT-Advanced\\(khung yêu cầu ``4G thật'')};
+% \node[lte,below=1.0cm of itu,xshift=-2.2cm,minimum width=2.9cm] (r8) {3GPP Release 8\\LTE (all-IP, OFDMA)};
+% \node[lte,below=1.0cm of itu,xshift=2.2cm,minimum width=2.9cm] (r10) {3GPP Release 10\\LTE-Advanced (+CA, +MIMO)};
+% \node[std,below=0.8cm of r8,minimum width=2.9cm,draw=black!35] (wmx) {WiMAX (IEEE 802.16)\\đối thủ, đã ngừng phát triển};
+% \node[std,below=0.8cm of r10,minimum width=2.9cm] (ok) {Đạt chuẩn IMT-Advanced\\(được gọi ``4G thật'')};
+% \draw[arr] (itu.south) -- ++(0,-0.3) -| (r8.north);
+% \draw[arr] (itu.south) -- ++(0,-0.3) -| (r10.north);
+% \draw[arr,dashed,black!45] (wmx.north) -- (r8.south);
+% \draw[arr] (r10) -- (ok);
+% \end{tikzpicture}
+% \caption{Quan hệ giữa khung ITU IMT-Advanced và các hiện thân 4G.}
+% \label{fig:std}
+% \end{figure}
+
+\vspace{2mm}
+\begin{itemize}
+\small
+  \item Mục tiêu: \textbf{150--300 Mbps DL / 75 Mbps UL} (LTE, tuỳ category) →
+        \textbf{$\sim$1 Gbps} (LTE-A); băng linh hoạt \textbf{1.4--20 MHz}; FDD/TDD.
+  \item ``4G'' trên điện thoại = LTE hoặc LTE-A; ``4G+'' = LTE-A + carrier aggregation.
+\end{itemize}
+\end{frame}
+
+% ---------- S3: 2G/3G → all-IP (Đ1) ----------
+\begin{frame}{S3 — Vì sao cần 4G: 2G CS → 3G CS+PS → all-IP tất yếu}
+\ptag{A}{0:45}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\small
+\begin{itemize}
+  \item \textbf{2G GSM (1991)}: thoại số \textbf{circuit-switched} — mỗi cuộc gọi
+        độc quyền 1 khe thời gian (TDMA) trong kênh 200 kHz (FDMA). Data ~9.6 kbps.
+  \item \textbf{3G UMTS (2001)}: \textbf{DS-CDMA} băng 5 MHz; data 384 kbps → 42 Mbps
+        (HSPA+). Nhưng kiến trúc \textbf{hai miền CS + PS} song song.
+  \item \textbf{2007+ smartphone}: data tăng cấp số nhân, đường data vẫn ``ghé'' công
+        tắc thoại → nặng, trễ, đắt vận hành.
+\end{itemize}
+\column{0.42\textwidth}
+\centering
+\begin{tikzpicture}[
+  dom/.style={rectangle,rounded corners=3pt,draw=black!50,minimum height=0.8cm,align=center,font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]},line width=1.0pt}
+]
+\node[dom,minimum width=3.6cm,fill=ltered!8] (cs2) at (0,1.0) {2G: CS domain\\(thoại)};
+\node[dom,minimum width=3.6cm,fill=graybox] (ps2) at (0,0) {2G: PS vá thêm\\(GPRS/EDGE)};
+\node[dom,minimum width=3.6cm,fill=ltered!8] (cs3) at (0,-1.15) {3G: CS domain\\(thoại)};
+\node[dom,minimum width=3.6cm,fill=graybox] (ps3) at (0,-2.15) {3G: PS domain\\(data)};
+\node[dom,minimum width=3.9cm,fill=ltegreen!12,draw=ltegreen,line width=1.1pt] (ip4) at (0,-3.5) {\textbf{4G: all-IP} — thoại = VoLTE\\(chỉ còn PS)};
+\draw[arr] (cs2.south) -- (ps2.north);
+\draw[arr] (cs3.south) -- (ps3.north);
+\draw[arr,ltegreen!70!black] (ps3.south) -- (ip4.north);
+\draw[arr,ltered!60!black] (cs3.west) -- ++(-0.45,0) |- (ip4.west) node[pos=0.4,left,font=\tiny\itshape,text=ltered!70!black] {CS bị bỏ hẳn};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% ---------- S4: Kiến trúc EPS ----------
+\begin{frame}{S4 — Kiến trúc EPS: E-UTRAN + EPC (hình nền chung của nhóm)}
+\ptag{A}{1:30}
+\centering
+\begin{tikzpicture}[
+  scale=0.92,transform shape,
+  ue/.style={rectangle,rounded corners=4pt,draw=black!55,fill=graybox,minimum width=1.4cm,minimum height=0.9cm,align=center,font=\small},
+  enb/.style={rectangle,rounded corners=4pt,draw=ltegreen,fill=ltegreen!10,minimum width=2.2cm,minimum height=1.0cm,align=center,font=\small,line width=1.1pt},
+  core/.style={rectangle,rounded corners=4pt,draw=uetc,fill=uetc!8,minimum width=1.7cm,minimum height=0.9cm,align=center,font=\small},
+  inet/.style={rectangle,rounded corners=4pt,draw=black!40,fill=black!4,minimum width=2.3cm,minimum height=0.9cm,align=center,font=\small},
+  pl/.style={-{Stealth[length=2.4mm]},line width=1.0pt,black!65},
+  ctr/.style={-{Stealth[length=2.4mm]},line width=0.9pt,black!45,dashed}
+]
+\node[ue] (ue1) {UE};
+\node[ue,right=2.0cm of ue1] (ue2) {UE};
+\node[enb,below=1.0cm of ue1,xshift=1.0cm] (enb1) {eNodeB A};
+\node[enb,below=1.0cm of ue2,xshift=1.0cm] (enb2) {eNodeB B};
+\draw[pl] (ue1.south) -- (enb1.140);
+\draw[pl] (ue2.south) -- (enb2.140);
+\draw[pl] (enb1) -- (enb2) node[midway,above,font=\scriptsize\itshape] {X2};
+\node[core,below=1.55cm of enb1,xshift=-0.15cm] (mme) {MME};
+\node[core,right=0.8cm of mme] (sgw) {SGW};
+\node[core,right=0.8cm of sgw] (pgw) {PGW};
+\node[core,right=0.8cm of pgw] (pcrf) {PCRF};
+\node[core,left=0.8cm of mme,minimum width=1.4cm] (hss) {HSS};
+\draw[ctr] (enb1.south) -- ++(0,-0.45) -| (mme.north);
+\draw[pl] (enb1.south) -- ++(0,-0.45) -| (sgw.north);
+\draw[pl] (enb2.south) -- ++(0,-0.45) -| (sgw.north);
+\node[font=\scriptsize\itshape,text=black!45] at ($(enb1.south)+(-0.6,-0.25)$) {S1-MME};
+\node[font=\scriptsize\itshape,text=black!45] at ($(enb1.south)+(0.6,-0.25)$) {S1-U};
+\draw[ctr] (hss.east) -- (mme.west) node[midway,above,font=\scriptsize\itshape] {S6a};
+\draw[ctr] (mme.east) -- (sgw.west) node[midway,above,font=\scriptsize\itshape] {S11};
+\draw[ctr] (pgw.east) -- (pcrf.west) node[midway,above,font=\scriptsize\itshape] {Gx};
+\node[inet,below=1.4cm of pgw] (inet) {Internet / IMS};
+\draw[pl] (pgw) -- (inet) node[midway,right,font=\scriptsize\itshape] {SGi};
+\begin{scope}[on background layer]
+\node[fit=(ue1)(ue2),inner sep=5pt,draw=black!30,rounded corners=4pt] (fitue) {};
+\node[font=\scriptsize\bfseries,text=black!55,above=0.12cm of fitue] {Người dùng};
+\node[fit=(enb1)(enb2),inner sep=6pt,draw=ltegreen!60,rounded corners=4pt] (fitran) {};
+\node[fit=(hss)(pcrf),inner sep=8pt,draw=uetc!55,rounded corners=4pt] (fitcore) {};
+\end{scope}
+\node[font=\scriptsize\bfseries,text=ltegreen,rotate=90,anchor=south] at ($(fitran.west)+(-0.12,0)$) {E-UTRAN};
+\node[font=\scriptsize\bfseries,text=uetc,rotate=90,anchor=south] at ($(fitcore.west)+(-0.12,0)$) {EPC};
+\end{tikzpicture}
+
+\vspace{1mm}
+{\small eNodeB gộp hết chức năng vô tuyến (không RNC) \textbullet\ MME điều khiển \textbullet\
+SGW/PGW chuyển gói \textbullet\ HSS thuê bao \textbullet\ PCRF chính sách/QoS}
+\end{frame}
+
+% ---------- S5: Kiến trúc 3 thế hệ (Đ2) ----------
+\begin{frame}{S5 — So sánh kiến trúc: ``bộ não'' dời về phía radio}
+\ptag{A}{0:45}
+\centering
+\begin{tikzpicture}[
+  n/.style={rectangle,rounded corners=3pt,draw=black!55,fill=graybox,minimum width=2.5cm,minimum height=0.85cm,align=center,font=\small},
+  brain/.style={n,draw=ltered!75,line width=1.2pt,fill=ltered!8},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!55}
+]
+% 2G
+\node[n]  (bts) at (0,1.6) {BTS};
+\node[brain] (bsc) at (3.0,1.6) {BSC};
+\node[n]  (msc) at (6.0,1.6) {MSC};
+\draw[arr] (bts)--(bsc); \draw[arr] (bsc)--(msc);
+\node[font=\small\bfseries,text=black!60,anchor=west] at (-1.9,1.6) {2G};
+\node[font=\tiny\itshape,text=ltered] at (3.0,1.05) {``bộ não'' tập trung};
+% 3G
+\node[n]  (nb) at (0,0.2) {NodeB};
+\node[brain] (rnc) at (3.0,0.2) {RNC};
+\node[n]  (gsn) at (6.0,0.2) {SGSN};
+\draw[arr] (nb)--(rnc); \draw[arr] (rnc)--(gsn);
+\node[font=\small\bfseries,text=black!60,anchor=west] at (-1.9,0.2) {3G};
+\node[font=\tiny\itshape,text=ltered] at (3.0,-0.35) {vẫn tập trung};
+% 4G
+\node[brain,draw=ltegreen,fill=ltegreen!10] (enb) at (1.5,-1.2) {eNodeB\\(RRC + scheduler + HARQ)};
+\node[n]  (epc) at (5.2,-1.2) {EPC};
+\draw[arr] (enb)--(epc);
+\node[font=\small\bfseries,text=black!60,anchor=west] at (-1.9,-1.2) {4G};
+\node[font=\tiny\itshape,text=ltegreen!60!black] at (1.5,-1.78) {bộ não nằm ngay tại trạm gốc};
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{itemize}
+\small
+  \item Ít bước trung gian → \textbf{latency giảm}; handover trực tiếp qua \textbf{X2};
+        thêm cell không cần nâng cấp controller.
+  \item Toàn bộ chức năng RNC của 3G bị \textbf{``hấp thụ'' vào eNodeB} — kiến trúc phẳng.
+\end{itemize}
+\handover{Kiến trúc đã rõ → phần B mổ xẻ chồng giao thức trên từng node.}
+\end{frame}

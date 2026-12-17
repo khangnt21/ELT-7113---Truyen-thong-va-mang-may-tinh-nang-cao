@@ -1,0 +1,32 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  seg/.style={rectangle,rounded corners=3pt,draw=black!55,minimum height=0.75cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.4mm]},line width=1.1pt,black!65}
+]
+\node[seg,fill=ltegreen!12,draw=ltegreen,line width=1pt] (ue) at (0,0) {UE};
+\node[seg] (enb) at (3.4,0) {eNodeB};
+\node[seg] (sgw) at (6.8,0) {SGW};
+\node[seg] (pgw) at (9.6,0) {PGW};
+\node[seg,draw=black!40,fill=black!4] (net) at (12.7,0) {Internet};
+\draw[arr] (ue) -- (enb) node[midway,above,font=\scriptsize] {Uu};
+\draw[arr] (enb) -- (sgw) node[midway,above,font=\scriptsize] {S1-U};
+\draw[arr] (sgw) -- (pgw) node[midway,above,font=\scriptsize] {S5/S8};
+\draw[arr] (pgw) -- (net) node[midway,above,font=\scriptsize] {SGi};
+\end{tikzpicture}
+\end{document}

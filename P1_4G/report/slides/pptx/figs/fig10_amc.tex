@@ -1,0 +1,35 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.5cm,height=6.2cm,
+  xlabel={\small SNR (dB)},ylabel={\small bit/s/Hz},
+  xmin=0,xmax=25,ymin=0,ymax=5,
+  xtick={0,10,20},ytick={0,2,4},
+  grid=major,grid style={black!12},
+  legend style={font=\scriptsize,at={(0.03,0.95)},anchor=north west},
+  tick label style={font=\scriptsize},label style={font=\small}
+]
+\addplot[draw=lteblue,line width=1.2pt,mark=*,mark size=1.4pt] coordinates {
+  (0,0.9) (3,0.9) (5,1.1) (8,1.7) (11,2.3) (14,2.9) (17,3.6) (20,4.2) (23,4.5) (25,4.6)};
+\addlegendentry{AMC: đổi điều chế theo SNR}
+\addplot[draw=ltered,line width=1.1pt,dashed] coordinates {(0,0.9) (25,0.9)};
+\addlegendentry{cố định QPSK}
+\end{axis}
+\end{tikzpicture}
+\end{document}

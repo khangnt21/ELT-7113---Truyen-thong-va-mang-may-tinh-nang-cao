@@ -1,0 +1,37 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  gen/.style={rectangle,rounded corners=3pt,draw=uetc,fill=uetc!8,
+              minimum width=2.1cm,minimum height=1.2cm,align=center,font=\small},
+  era/.style={font=\scriptsize\itshape,text=black!60,align=center},
+  arr/.style={-{Stealth[length=2.5mm]},line width=1.2pt,uetc}
+]
+\node[gen] (g1) {1G\\1980s};
+\node[gen,right=0.6cm of g1] (g2) {2G\\1991};
+\node[gen,right=0.6cm of g2] (g3) {3G\\2001};
+\node[gen,right=0.6cm of g3,fill=ltegreen!14,draw=ltegreen,line width=1.4pt] (g4) {\textbf{4G}\\2009};
+\node[gen,right=0.6cm of g4,draw=black!45,dashed] (g5) {5G\\2018};
+\draw[arr] (g1)--(g2); \draw[arr] (g2)--(g3);
+\draw[arr] (g3)--(g4); \draw[arr] (g4)--(g5);
+\node[era,below=0.12cm of g1] {Analog};
+\node[era,below=0.12cm of g2] {Thoại số\\CS};
+\node[era,below=0.12cm of g3] {Mobile data\\CS+PS};
+\node[era,below=0.12cm of g4] {Mobile broadband\\\textbf{all-IP}};
+\node[era,below=0.12cm of g5] {eMBB/URLLC\\mMTC};
+\end{tikzpicture}
+\end{document}

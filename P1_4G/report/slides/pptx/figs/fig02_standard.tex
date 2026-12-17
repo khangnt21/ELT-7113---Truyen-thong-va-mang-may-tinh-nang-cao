@@ -1,0 +1,33 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  std/.style={rectangle,rounded corners=3pt,draw=black!50,fill=graybox,minimum height=0.95cm,align=center,font=\small},
+  lte/.style={rectangle,rounded corners=3pt,draw=ltegreen,fill=ltegreen!10,minimum height=0.95cm,align=center,font=\small,line width=1.2pt},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!60}
+]
+\node[std,minimum width=4.2cm] (itu) {ITU — IMT-Advanced\\(yêu cầu ``4G thật'': 100 Mbps / 1 Gbps)};
+\node[lte,below=0.8cm of itu,xshift=-2.35cm,minimum width=3.6cm] (r8) {3GPP Release 8 (2008)\\LTE — all-IP, OFDMA};
+\node[lte,below=0.8cm of itu,xshift=2.35cm,minimum width=3.6cm] (r10) {3GPP Release 10 (2011)\\LTE-Advanced — +CA, +MIMO};
+\node[std,below=0.6cm of r8,minimum width=3.6cm,draw=black!35] (wmx) {WiMAX 802.16\\đối thủ — đã thua};
+\node[std,below=0.6cm of r10,minimum width=3.6cm,draw=ltegreen!70,fill=ltegreen!6] (ok) {Đạt chuẩn IMT-Advanced};
+\draw[arr] (itu.south) -- ++(0,-0.25) -| (r8.north);
+\draw[arr] (itu.south) -- ++(0,-0.25) -| (r10.north);
+\draw[arr,dashed,black!45] (wmx.north) -- (r8.south);
+\draw[arr,ltegreen!70!black] (r10) -- (ok);
+\end{tikzpicture}
+\end{document}

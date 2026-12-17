@@ -1,0 +1,41 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  n/.style={rectangle,rounded corners=3pt,draw=black!55,fill=graybox,minimum width=2.5cm,minimum height=0.85cm,align=center,font=\small},
+  brain/.style={n,draw=ltered!75,line width=1.2pt,fill=ltered!8},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!55}
+]
+\node[n]  (bts) at (0,1.6) {BTS};
+\node[brain] (bsc) at (3.0,1.6) {BSC};
+\node[n]  (msc) at (6.0,1.6) {MSC};
+\draw[arr] (bts)--(bsc); \draw[arr] (bsc)--(msc);
+\node[font=\small\bfseries,text=black!60,anchor=west] at (-1.9,1.6) {2G};
+% \node[font=\tiny\itshape,text=ltered] at (3.0,1.05) {``bộ não'' tập trung};
+\node[n]  (nb) at (0,0.2) {NodeB};
+\node[brain] (rnc) at (3.0,0.2) {RNC};
+\node[n]  (gsn) at (6.0,0.2) {SGSN};
+\draw[arr] (nb)--(rnc); \draw[arr] (rnc)--(gsn);
+\node[font=\small\bfseries,text=black!60,anchor=west] at (-1.9,0.2) {3G};
+% \node[font=\tiny\itshape,text=ltered] at (3.0,-0.35) {vẫn tập trung};
+\node[brain,draw=ltegreen,fill=ltegreen!10] (enb) at (0.85,-1.2) {eNodeB\\(RRC + scheduler + HARQ)};
+\node[n]  (epc) at (6.0,-1.2) {EPC};
+\draw[arr] (enb)--(epc);
+\node[font=\small\bfseries,text=black!60,anchor=west] at (-1.9,-1.2) {4G};
+% \node[font=\tiny\itshape,text=ltegreen!60!black] at (1.5,-1.78) {bộ não nằm ngay tại trạm gốc};
+\end{tikzpicture}
+\end{document}

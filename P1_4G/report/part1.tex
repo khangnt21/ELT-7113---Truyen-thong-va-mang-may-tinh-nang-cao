@@ -1,0 +1,76 @@
+% ============================================================
+% PART 1 — Mở đầu & động lực (plan: P0 + P1)
+% ============================================================
+\section{Mở đầu: từ mô hình phân lớp đến mạng 4G}
+\label{sec:intro}
+
+Buổi trước chúng ta đã xét \emph{mô hình tham chiếu OSI/TCP-IP} — khung phân lớp mô tả
+chức năng truyền thông qua các ``tầng'' với chức năng riêng (lớp vật lý, liên kết dữ liệu,
+lớp mạng...). Buổi trước cũng có \emph{tổng quan các mạng vô tuyến} (cellular, WiFi, WiMAX,
+ad-hoc/mesh). Báo cáo này áp dụng chính khung phân lớp đó để mổ xẻ một mạng cụ thể:
+\textbf{mạng di động tế bào thế hệ thứ tư (4G)}, hiện thân phổ biến nhất là \textbf{LTE}
+(Long Term Evolution) do 3GPP chuẩn hoá.
+
+Câu hỏi đề bài trả lời trong báo cáo:
+\begin{enumerate}
+  \item Chuẩn giao thức 4G là gì, ai định nghĩa, hiện thân nào đạt chuẩn?
+  \item Kiến trúc mạng 4G gồm những node nào, khác gì 2G/3G?
+  \item Chồng giao thức (protocol stack) tại mỗi node ra sao — đặc biệt lớp vật lý,
+        liên kết dữ liệu và lớp mạng hoạt động thế nào?
+\end{enumerate}
+
+\subsection{Dòng thời gian các thế hệ di động}
+\label{sec:timeline}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  gen/.style={rectangle,rounded corners=3pt,draw=uetc,fill=uetc!8,
+              minimum width=2.05cm,minimum height=1.15cm,align=center,font=\small},
+  era/.style={font=\scriptsize\itshape,text=black!60,align=center},
+  arr/.style={-{Stealth[length=2.5mm]},line width=1.1pt,uetc}
+]
+\node[gen] (g1) {1G\\1980s};
+\node[gen,right=0.55cm of g1] (g2) {2G\\1991};
+\node[gen,right=0.55cm of g2] (g3) {3G\\2001};
+\node[gen,right=0.55cm of g3,fill=ltegreen!12,draw=ltegreen,line width=1.3pt] (g4) {\textbf{4G}\\2009};
+\node[gen,right=0.55cm of g4,draw=black!45,dashed] (g5) {5G\\2018};
+
+\draw[arr] (g1) -- (g2);
+\draw[arr] (g2) -- (g3);
+\draw[arr] (g3) -- (g4);
+\draw[arr] (g4) -- (g5);
+
+\node[era,below=0.12cm of g1] {Analog\\thoại};
+\node[era,below=0.12cm of g2] {Thoại số\\(GSM)};
+\node[era,below=0.12cm of g3] {Mobile data\\(UMTS)};
+\node[era,below=0.12cm of g4] {Mobile broadband\\(LTE)};
+\node[era,below=0.12cm of g5] {eMBB/URLLC\\mMTC};
+\end{tikzpicture}
+\caption{Dòng thời gian các thế hệ di động — mỗi thế hệ sinh ra để chữa ``bệnh'' của thế hệ trước.}
+\label{fig:timeline}
+\end{figure}
+
+\subsection{Tại sao thế giới cần 4G?}
+\label{sec:why}
+
+\subsubsection{2G GSM (1991): thoại số, chuyển mạch kênh}
+2G GSM hướng tới \textbf{thoại số} theo kiểu \emph{circuit-switched (CS)}: mỗi cuộc gọi
+độc quyền một khe thời gian (TDMA, 8 khe) trong một kênh vô tuyến 200~kHz (FDMA).
+Dữ liệu ban đầu chỉ đạt $\sim$9.6~kbps. GPRS/EDGE (thường gọi 2.5G/2.75G) là bản ``vá''
+thêm chuyển mạch gói, nâng lên $\sim$0.1--0.4~Mbps \cite{dahlman2014}.
+
+\subsubsection{3G UMTS (2001): dữ liệu di động, hai miền CS+PS}
+3G UMTS dùng \textbf{DS-CDMA}: mọi người dùng cùng chiếm băng 5~MHz, phân biệt nhau bằng
+mã trải phổ. Kiến trúc tách thành \emph{CS domain} (thoại) lõi MSC, \emph{PS domain}
+(dữ liệu) lõi SGSN/GGSN; điều khiển vô tuyến tập trung ở \textbf{RNC} (Radio Network
+Controller) tách biệt với NodeB. Dữ liệu 384~kbps; HSPA/HSPA+ nâng lên 14--42~Mbps
+\cite{dahlman2014}.
+
+\subsubsection{Cú hích smartphone và tính tất yếu của all-IP}
+Từ 2007 (iPhone và làn sóng smartphone), lưu lượng dữ liệu di động tăng theo cấp số nhân,
+trong khi đường đi dữ liệu vẫn phải ``ghé qua'' công tắc thoại CS ở lõi mạng. Hai miền
+CS+PS làm kiến trúc nặng nề, latency cao, chi phí vận hành lớn. Hướng giải quyết tất yếu:
+một thế hệ mạng \textbf{all-IP} — bỏ hẳn CS, mọi dịch vụ (kể cả thoại) chạy trên IP.
+Đây là quyết định kiến trúc quan trọng nhất của 4G: \emph{mạng di động trở thành một
+phần của Internet} \cite{stallings2015}.

@@ -1,0 +1,34 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  ent/.style={rectangle,draw=black!50,fill=graybox,rounded corners=2pt,minimum width=1.9cm,minimum height=0.6cm,align=center,font=\scriptsize},
+  msg/.style={-{Stealth[length=2mm]},line width=0.9pt,black!65},
+  ok/.style={msg,ltegreen!70!black},
+  bad/.style={msg,ltered!70!black},
+  lab/.style={font=\tiny,text=black!60,align=center}
+]
+\node[ent] (ue) at (0,0) {UE};
+\node[ent] (enb) at (4.3,0) {eNodeB};
+\draw[dashed,black!30] (0,-3.0) -- (0,0.45);
+\draw[dashed,black!30] (4.3,-3.0) -- (4.3,0.45);
+\draw[msg] (0.1,-0.45) -- (4.2,-0.45) node[midway,above,lab] {truyền gói};
+\draw[bad] (4.2,-1.1) -- (0.1,-1.1) node[midway,above,lab] {sai → NACK (~8 ms)};
+\draw[msg,lteorange!85!black] (0.1,-1.75) -- (4.2,-1.75) node[midway,above,lab] {truyền lại — \textbf{hợp nhất}};
+\draw[ok] (4.2,-2.5) -- (0.1,-2.5) node[midway,above,lab] {đúng → ACK};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,130 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  blk/.style={rectangle,rounded corners=3pt,align=center,font=\small,draw=black!55,line width=0.6pt,fill=white},
+  mut/.style={blk,draw=black!30,fill=graybox,text=black!45,line width=0.5pt},
+  hiA/.style={blk,draw=uetc,line width=1.3pt,fill=uetc!7},
+  hiG/.style={blk,draw=ltegreen,line width=1.3pt,fill=ltegreen!8},
+  hiC/.style={blk,draw=lteorange,line width=1.3pt,fill=lteorange!8},
+  tagA/.style={font=\tiny\bfseries,text=white,fill=uetc,rounded corners=2pt,inner sep=2pt,anchor=north east},
+  tagG/.style={font=\tiny\bfseries,text=white,fill=ltegreen,rounded corners=2pt,inner sep=2pt,anchor=north east},
+  tagC/.style={font=\tiny\bfseries,text=white,fill=lteorange,rounded corners=2pt,inner sep=2pt,anchor=north east},
+  arr/.style={-{Stealth[length=2.4mm]},line width=1.0pt,black!60},
+  sarr/.style={-{Stealth[length=1.8mm]},line width=0.7pt,black!50},
+  blab/.style={font=\small\bfseries,anchor=west},
+]
+% ================= BAND BACKGROUNDS =================
+\fill[rounded corners=8pt,uetc!4]      (0.0,7.95) rectangle (16.6,9.45);
+\draw[rounded corners=8pt,black!15]    (0.0,7.95) rectangle (16.6,9.45);
+\fill[rounded corners=8pt,ltegreen!4]  (0.0,5.65) rectangle (16.6,7.75);
+\draw[rounded corners=8pt,black!15]    (0.0,5.65) rectangle (16.6,7.75);
+\fill[rounded corners=8pt,lteorange!5] (0.0,1.95) rectangle (16.6,5.45);
+\draw[rounded corners=8pt,black!15]    (0.0,1.95) rectangle (16.6,5.45);
+\fill[rounded corners=8pt,black!3]     (0.0,0.55) rectangle (16.6,1.75);
+\draw[rounded corners=8pt,black!15]    (0.0,0.55) rectangle (16.6,1.75);
+
+% ================= BAND 1: CHUAN =================
+\node[blab,text=uetc] at (0.25,9.17) {\textbf{1 · CHUẨN GIAO THỨC} — 4G là gì, ai định nghĩa?};
+\node[hiA,minimum width=4.3cm,minimum height=0.9cm] (itu) at (2.55,8.6)
+  {ITU — IMT-Advanced\\(yêu cầu ``4G thật'')};
+\node[tagA] at (itu.north east) {A·S2};
+\node[hiA,minimum width=3.4cm,minimum height=0.9cm] (r3) at (6.6,8.6)
+  {3GPP R8 / R10\\LTE / LTE-Advanced};
+\node[tagA] at (r3.north east) {A·S2};
+\draw[arr] (itu) -- node[above,font=\tiny\itshape]{hiện thực} (r3);
+\node[mut,minimum width=2.5cm,minimum height=0.9cm] (wmx) at (10.15,8.6)
+  {WiMAX 802.16\\(đối thủ — đã thua)};
+\node[blk,minimum width=0.95cm,minimum height=0.6cm,font=\scriptsize] (t2) at (12.55,8.6) {2G};
+\node[blk,minimum width=0.95cm,minimum height=0.6cm,font=\scriptsize] (t3) at (13.65,8.6) {3G};
+\node[hiG,minimum width=0.95cm,minimum height=0.6cm,font=\scriptsize\bfseries] (t4) at (14.75,8.6) {4G};
+\node[blk,minimum width=0.95cm,minimum height=0.6cm,font=\scriptsize,draw=black!35,dashed] (t5) at (15.85,8.6) {5G};
+\node[tagG] at (t4.north east) {A·S1};
+\draw[sarr] (t2)--(t3); \draw[sarr] (t3)--(t4); \draw[sarr] (t4)--(t5);
+
+% ================= BAND 2: KIEN TRUC =================
+\node[blab,text=ltegreen!60!black] at (0.25,7.47) {\textbf{2 · KIẾN TRÚC MẠNG} — EPS: E-UTRAN phẳng + EPC};
+\node[blk,minimum width=1.0cm,minimum height=0.8cm] (ue) at (1.05,6.6) {UE};
+\node[hiG,minimum width=4.5cm,minimum height=1.0cm] (enb) at (4.35,6.6)
+  {\textbf{eNodeB} — kiến trúc phẳng\\\scriptsize RRC + scheduler + HARQ (không RNC)};
+\node[tagG] at (enb.north east) {A·S4–S5};
+\draw[arr] (ue) -- node[above,font=\tiny\itshape]{Uu} (enb);
+\draw[dashed,uetc!60,rounded corners=6pt,line width=0.9pt] (7.3,5.75) rectangle (14.1,7.3);
+\node[font=\scriptsize\bfseries,text=uetc,anchor=west] at (7.5,7.08) {EPC — lõi mạng};
+\node[tagA] at (14.02,7.22) {A·S4};
+\node[hiA,minimum width=1.5cm,minimum height=0.75cm] (mme) at (8.25,6.6) {MME};
+\node[hiA,minimum width=1.5cm,minimum height=0.75cm] (sgw) at (10.05,6.6) {SGW};
+\node[hiA,minimum width=1.5cm,minimum height=0.75cm] (pgw) at (11.85,6.6) {PGW};
+\node[mut,minimum width=1.5cm,minimum height=0.5cm,font=\scriptsize] (hss) at (8.25,5.98) {HSS};
+\node[mut,minimum width=1.5cm,minimum height=0.5cm,font=\scriptsize] (pcrf) at (11.85,5.98) {PCRF};
+\draw[arr] (enb) -- node[above,font=\tiny\itshape]{S1} (mme);
+\draw[sarr,dashed] (mme.south) -- (hss.north);
+\draw[sarr,dashed] (pgw.south) -- (pcrf.north);
+\node[mut,minimum width=1.7cm,minimum height=0.8cm] (inet) at (15.35,6.6) {Internet};
+\draw[arr] (pgw) -- node[above,font=\tiny\itshape]{SGi} (inet);
+
+% ================= BAND 3: CHONG GIAO THUC =================
+\node[blab,text=lteorange!80!black] at (0.25,5.2) {\textbf{3 · CHỒNG GIAO THỨC TẠI MỖI NODE} — trọng tâm L1 / L2 / L3};
+\node[font=\tiny\itshape,text=black!55,anchor=west] at (0.7,4.92) {tại UE ↔ eNodeB (vô tuyến Uu):};
+\node[font=\tiny\itshape,text=black!55,anchor=west] at (10.9,4.92) {tại lõi mạng EPC (S1 / S5):};
+% L3 row
+\node[hiG,minimum width=9.6cm,minimum height=0.6cm,font=\scriptsize] (l3) at (5.4,4.45)
+  {\textbf{L3 (mạng):} RRC · NAS · IP · EPS bearer (QCI, handover X2, PGW anchor)};
+\node[tagG] at (l3.north east) {B·S6 · C·S11};
+% L2 row
+\node[hiC,minimum width=9.6cm,minimum height=0.6cm,font=\scriptsize] (l2) at (5.4,3.65)
+  {\textbf{L2 (liên kết dữ liệu):} MAC + HARQ · RLC (TM/UM/AM) · PDCP (ROHC, mã hoá)};
+\node[tagC] at (l2.north east) {C·S10};
+% L1 row (nho nhat)
+\node[hiG,line width=1.9pt,minimum width=9.6cm,minimum height=0.9cm,font=\scriptsize] (l1) at (5.4,2.55)
+  {\textbf{L1 (vật lý) — nơi cách mạng lớn nhất:}\\
+   OFDMA / SC-FDMA · khung 10 ms · PRB · AMC · MIMO · CA};
+\node[tagG] at (l1.north east) {B·S7–S9};
+% EPC stack
+\node[hiC,minimum width=3.4cm,minimum height=0.9cm] (gtp) at (13.0,4.45)
+  {\textbf{GTP-U / UDP / IP}\\(TEID — tunnel)};
+\node[tagC,anchor=south east] at (gtp.south east) {C·S11};
+% path mini
+\node[blk,minimum width=0.75cm,minimum height=0.5cm,font=\tiny] (p1) at (11.35,3.35) {UE};
+\node[blk,minimum width=0.75cm,minimum height=0.5cm,font=\tiny] (p2) at (12.45,3.35) {eNB};
+\node[blk,minimum width=0.75cm,minimum height=0.5cm,font=\tiny] (p3) at (13.55,3.35) {SGW};
+\node[blk,minimum width=0.75cm,minimum height=0.5cm,font=\tiny] (p4) at (14.65,3.35) {PGW};
+\node[mut,minimum width=0.85cm,minimum height=0.5cm,font=\tiny] (p5) at (15.72,3.35) {INET};
+\node[tagC,anchor=north] at (p4.south) {C·S13};
+\draw[sarr] (p1)--(p2); \draw[sarr] (p2)--(p3);
+\draw[sarr] (p3)--(p4); \draw[sarr] (p4)--(p5);
+
+% ================= BAND 4: HUONG TIEP THEO =================
+\node[blab,text=black!60] at (0.25,1.5) {\textbf{4 · HƯỚNG TIẾP THEO} — mỗi hạn chế của 4G là một yêu cầu thiết kế của 5G};
+\node[hiG,minimum width=1.5cm,minimum height=0.6cm] (g4) at (1.5,0.95) {\textbf{4G}};
+\node[blk,minimum width=5.0cm,minimum height=0.6cm,font=\scriptsize,draw=black!45,dashed] (g5) at (5.9,0.95)
+  {5G: eMBB / URLLC / mMTC · slicing · MEC};
+\node[tagC,anchor=south east] at (g5.south east) {C·S12};
+\draw[arr] (g4) -- node[above,font=\tiny\itshape]{hạn chế} (g5);
+\node[font=\scriptsize\itshape,text=black!55,anchor=west] at (8.9,0.95)
+  {Chi tiết: S1–S13 · dự phòng: bảng 2G→5G, 4 câu hỏi vặn, kênh vật lý};
+
+% ================= LEGEND =================
+\fill[uetc]      (0.35,0.13) rectangle (0.55,0.33);
+\node[font=\scriptsize,anchor=west] at (0.62,0.23) {người A};
+\fill[ltegreen]  (1.75,0.13) rectangle (1.95,0.33);
+\node[font=\scriptsize,anchor=west] at (2.02,0.23) {người B};
+\fill[lteorange] (3.15,0.13) rectangle (3.35,0.33);
+\node[font=\scriptsize,anchor=west] at (3.42,0.23) {người C};
+\fill[graybox,draw=black!30] (4.55,0.13) rectangle (4.75,0.33);
+\node[font=\scriptsize,anchor=west,text=black!55] at (4.82,0.23) {chỉ nhắc qua};
+\node[font=\scriptsize\itshape,text=black!55,anchor=west] at (6.6,0.23)
+  {tag góc khối = người trình bày • số slide};
+\end{tikzpicture}
+\end{document}

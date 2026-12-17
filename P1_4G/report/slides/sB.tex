@@ -1,0 +1,203 @@
+% ============================================================
+% PHẦN B — S6..S9 (Chồng giao thức & lớp vật lý) — ~5 phút
+% ============================================================
+
+% ---------- S6: Stack tại từng node (Đ3: stack 3 thế hệ) ----------
+\begin{frame}{S6 — Chồng giao thức tại mỗi node: RRC ``hạ'' xuống eNodeB}
+\ptag{B}{1:00}
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.4pt,minimum width=2.15cm,minimum height=0.42cm,align=center,font=\tiny,inner sep=1pt},
+  rrc/.style={cell,fill=lteorange!25},
+  lte/.style={cell,fill=ltegreen!15},
+  nod/.style={rectangle,draw=black!65,fill=white,line width=0.7pt,rounded corners=2pt,align=center,font=\tiny\bfseries,minimum height=0.38cm,inner sep=2pt},
+  arr/.style={-{Stealth[length=1.8mm]},line width=0.7pt,black!55}
+]
+% ===== 3G row
+\node[font=\scriptsize\bfseries,text=black!60] at (-2.3,0.7) {3G};
+\node[nod,minimum width=2.15cm] (ue3) at (0,0) {UE};
+\node[rrc,above=0.1cm of ue3]  (ue3rrc) {RRC};
+\node[cell,above=0cm of ue3rrc](ue3l2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of ue3l2] (ue3l1) {L1: WCDMA};
+\node[nod,minimum width=2.15cm] (nb) at (3.1,0) {NodeB};
+\node[cell,above=0.1cm of nb]  (nbl1) {L1 WCDMA};
+\node[nod,minimum width=2.15cm,draw=ltered!75,line width=1.1pt] (rnc) at (6.2,0) {RNC};
+\node[rrc,above=0.1cm of rnc]  (rncrrc) {\textbf{RRC}};
+\node[cell,above=0cm of rncrrc](rncl2) {PDCP/RLC/MAC};
+\draw[arr] (ue3)--(nb); \draw[arr] (nb)--(rnc);
+\node[font=\tiny\itshape,text=ltered] at (6.2,-0.55) {RRC ở controller tập trung};
+% arrow down
+\node[font=\large,text=ltegreen!70!black] at (8.6,0.6) {$\Longrightarrow$};
+\node[font=\tiny\itshape,text=ltegreen!60!black,align=center] at (8.6,0.05) {LTE\\(phẳng hoá)};
+% ===== 4G row
+\node[font=\scriptsize\bfseries,text=black!60] at (-2.3,-2.5) {4G};
+\node[nod,minimum width=2.15cm] (ue4) at (0,-2.9) {UE};
+\node[cell,above=0.1cm of ue4]  (ue4nas) {IP / NAS};
+\node[rrc,above=0cm of ue4nas]  (ue4rrc) {RRC};
+\node[lte,above=0cm of ue4rrc]  (ue4l2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of ue4l2]  (ue4l1) {L1: OFDMA/SC-FDMA};
+\node[nod,minimum width=2.15cm,draw=ltegreen,line width=1.1pt] (enb) at (3.1,-2.9) {eNodeB};
+\node[rrc,above=0.1cm of enb]   (enbrrc) {\textbf{RRC}};
+\node[lte,above=0cm of enbrrc]  (enbl2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of enbl2]  (enbl1) {L1: OFDMA/SC-FDMA};
+\draw[arr] (ue4)--(enb);
+\node[font=\tiny\itshape,text=ltegreen!60!black] at (3.1,-3.45) {RRC về ngay trạm gốc};
+% core col
+\node[nod,minimum width=2.5cm] (epc) at (6.2,-2.9) {EPC};
+\node[cell,above=0.1cm of epc,minimum width=2.5cm] (epc2) {SGW/PGW: GTP-U};
+\node[cell,above=0cm of epc2,minimum width=2.5cm] (epc1) {MME: NAS, S1-AP};
+\draw[arr] (enb.east) -- (epc.west) node[midway,above,font=\tiny\itshape] {S1};
+\end{tikzpicture}
+
+\vspace{1.5mm}
+\begin{itemize}
+\small
+  \item User plane: \textbf{IP → PDCP → RLC → MAC → PHY}; control plane: + \textbf{NAS}
+        (UE↔MME), \textbf{RRC} (UE↔eNodeB); lõi mạng bọc \textbf{GTP-U/UDP/IP}.
+  \item Map OSI: PHY = L1; MAC/RLC/PDCP ≈ L2; RRC = ``L3 vô tuyến''; IP = L3.
+\end{itemize}
+\end{frame}
+
+% ---------- S7: L1 đa truy nhập (Đ4) ----------
+\begin{frame}{S7 — L1: ba cách chia sẻ phổ — TDMA → CDMA → OFDMA}
+\ptag{B}{1:15}
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=0.55cm,minimum height=0.42cm,inner sep=0pt},
+  lab/.style={font=\scriptsize,align=center}
+]
+% TDMA
+\begin{scope}
+  \node[lab,font=\small\bfseries] at (1.4,1.9) {2G: TDMA (200 kHz)};
+  \foreach \i/\c in {0/uetc!30,1/uetc!8,2/uetc!8,3/uetc!30,4/uetc!8,5/uetc!8,6/uetc!8,7/uetc!8} {
+    \node[cell,fill=\c] at (\i*0.58,1.15) {};
+  }
+  \node[lab] at (1.75,0.42) {mỗi user 1 khe thời gian\\→ lãng phí khi im lặng};
+\end{scope}
+% CDMA
+\begin{scope}[xshift=5.0cm]
+  \node[lab,font=\small\bfseries] at (1.4,1.9) {3G: DS-CDMA (5 MHz)};
+  \foreach \i in {0,...,7} { \node[cell,fill=ltegreen!25] at (\i*0.58,1.15) {}; }
+  \node[lab] at (1.75,0.42) {mọi user chồng lên nhau,\\tách bằng code → kiểm soát công suất khó};
+\end{scope}
+% OFDMA
+\begin{scope}[xshift=10.0cm]
+  \node[lab,font=\small\bfseries] at (1.65,1.9) {4G: OFDMA (tới 20 MHz)};
+  \foreach \i in {0,...,7} {
+    \foreach \j/\c in {0/uetc!8,1/uetc!8,2/uetc!28,3/uetc!8,4/uetc!14,5/uetc!8} {
+      \node[cell,fill=\c] at (\i*0.58,0.6+\j*0.36) {};
+    }
+  }
+  \draw[->,black!60,line width=0.7pt] (-0.3,0.5) -- (-0.3,2.65) node[midway,left,font=\scriptsize] {f};
+  \draw[->,black!60,line width=0.7pt] (-0.3,0.5) -- (4.9,0.5) node[midway,below,font=\scriptsize] {t};
+  \node[lab] at (1.65,-0.12) {lưới thời gian × tần số:\\scheduler gán từng ô};
+\end{scope}
+\end{tikzpicture}
+
+\vspace{1.5mm}
+\begin{itemize}
+\small
+  \item Downlink: \textbf{OFDMA} — subcarrier 15 kHz, cấp phát theo \textbf{PRB mỗi 1 ms}
+        → đặt mỗi user vào đúng chỗ phổ mà kênh của nó tốt nhất.
+  \item Uplink: \textbf{SC-FDMA} — ``OFDMA phát single-carrier'': \textbf{PAPR thấp} hơn
+        → \textbf{tiết kiệm pin} điện thoại (trạm gốc dùng OFDMA thoải mái vì có điện lưới).
+\end{itemize}
+\end{frame}
+
+% ---------- S8: Khung radio + PRB ----------
+\begin{frame}{S8 — L1: khung radio và lưới tài nguyên (PRB)}
+\ptag{B}{1:15}
+\centering
+\begin{tikzpicture}[
+  sbox/.style={rectangle,draw=black!50,line width=0.6pt,minimum width=1.14cm,minimum height=0.78cm,align=center,font=\scriptsize,inner sep=1pt},
+  slot/.style={rectangle,draw=black!45,line width=0.5pt,minimum height=0.55cm,align=center,font=\tiny,inner sep=1pt},
+  lbl/.style={font=\scriptsize\itshape,text=black!60}
+]
+% frame
+\node[lbl,anchor=west] at (0,1.6) {radio frame — 10 ms};
+\foreach \i in {0,...,9} {
+  \node[sbox,fill=uetc!12] (sf\i) at (0.67+\i*1.18,0.9) {sf \i\\1 ms};
+}
+\draw[black!55,line width=0.9pt] (0.1,0.48) rectangle (12.1,1.3);
+\draw[-{Stealth[length=2.2mm]},black!55,line width=0.9pt] (1.85,0.48) -- (1.85,-0.25)
+  node[midway,right,font=\scriptsize\itshape,text=black!55] {phóng to};
+\node[slot,minimum width=5.7cm,fill=ltegreen!14] (sl0) at (3.1,-0.68) {slot 0 — 0.5 ms};
+\node[slot,minimum width=5.7cm,fill=ltegreen!14] (sl1) at (9.0,-0.68) {slot 1 — 0.5 ms};
+\draw[black!45,line width=0.5pt] (0.2,-0.97) rectangle (11.9,-0.39);
+\foreach \i in {1,...,6} {
+  \draw[black!45,line width=0.4pt] ($(sl0.south west)+(\i*0.814,0)$) -- ($(sl0.north west)+(\i*0.814,0)$);
+}
+\node[lbl,font=\tiny] at (3.1,-1.25) {7 ký hiệu OFDM (CP thường)};
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=0.5cm,minimum height=0.38cm,inner sep=0pt},
+  lbl/.style={font=\scriptsize,text=black!65,align=center}
+]
+\foreach \i in {0,...,4} {
+  \foreach \j/\c in {0/white,1/uetc!12,2/uetc!12,3/uetc!12,4/white,5/white,6/uetc!12,7/white} {
+    \node[cell,fill=\c] at (\i*0.5,\j*0.38) {};
+  }
+}
+\draw[lteorange,line width=1.2pt,rounded corners=2pt] (0.5,0.38) rectangle (2.0,1.52);
+\node[lbl,lteorange!80!black,anchor=west] at (2.25,1.15) {\textbf{1 PRB} = 12 subcarrier × 0.5 ms};
+\node[lbl,anchor=west] at (2.25,0.55) {đơn vị xếp lịch\\mỗi 1 ms (TTI)};
+\end{tikzpicture}
+\column{0.4\textwidth}
+\small
+\begin{itemize}
+  \item 12 subcarrier × 15 kHz = \textbf{180 kHz}
+  \item Băng 1.4→20 MHz = \textbf{6→100 RB}
+  \item Scheduler ``xếp hình'' RB cho từng user \textbf{mỗi 1 ms}
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------- S9: AMC/MIMO/CA + kênh vật lý (Đ5: nén) ----------
+\begin{frame}{S9 — L1: AMC, MIMO, CA — và kênh vật lý trong 1 dòng}
+\ptag{B}{0:45}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=4.3cm,
+  xlabel={\scriptsize SNR (dB)},ylabel={\scriptsize bit/s/Hz},
+  xmin=0,xmax=25,ymin=0,ymax=5,
+  xtick={0,10,20},ytick={0,2,4},
+  grid=major,grid style={black!12},
+  legend style={font=\tiny,at={(0.03,0.95)},anchor=north west},
+  tick label style={font=\tiny},label style={font=\scriptsize}
+]
+\addplot[draw=lteblue,line width=1.2pt,mark=*,mark size=1.4pt] coordinates {
+  (0,0.9) (3,0.9) (5,1.1) (8,1.7) (11,2.3) (14,2.9) (17,3.6) (20,4.2) (23,4.5) (25,4.6)};
+\addlegendentry{AMC: đổi điều chế theo SNR}
+\addplot[draw=ltered,line width=1.1pt,dashed] coordinates {(0,0.9) (25,0.9)};
+\addlegendentry{cố định QPSK}
+\end{axis}
+\end{tikzpicture}
+
+\vspace{1mm}
+{\small\textbf{AMC}: sóng tốt → 64QAM (nhiều bit); sóng xấu → QPSK (chắc) —
+cùng ý \emph{rate adaptation} đã học ở WiFi, eNodeB quyết mỗi 1 ms theo báo cáo CQI.}
+\column{0.46\textwidth}
+\small
+\begin{itemize}
+  \item \textbf{Turbo code} (FEC) + HARQ ở MAC.
+  \item \textbf{MIMO} 2×2/4×4: nhiều ăng-ten = nhiều dòng dữ liệu song song
+        → 2×2 + 64QAM + 20 MHz = 150 Mbps.
+  \item \textbf{CA (LTE-A)}: gộp tới 5 carrier → 100 MHz → ~1 Gbps.
+  \item \textbf{FDD/TDD}: tách tần số / tách thời gian.
+\end{itemize}
+\vspace{1.5mm}
+\begin{block}{Kênh vật lý — 1 dòng (Đ5)}
+\scriptsize PDSCH = data DL \textbullet\ PDCCH = lệnh \textbullet\ PRACH = ``gõ cửa''
+\textbullet\ PSS/SSS = đồng bộ lúc bật máy — chi tiết để Q\&A.
+\end{block}
+\end{columns}
+\handover{L1 xong → phần C đi lên: L2, L3 và đường về Internet.}
+\end{frame}

@@ -1,0 +1,47 @@
+\contentsline {section}{\numberline {1}Mở đầu: từ mô hình phân lớp đến mạng 4G}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Dòng thời gian các thế hệ di động}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Tại sao thế giới cần 4G?}{3}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}2G GSM (1991): thoại số, chuyển mạch kênh}{3}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}3G UMTS (2001): dữ liệu di động, hai miền CS+PS}{3}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Cú hích smartphone và tính tất yếu của all-IP}{3}{subsubsection.1.2.3}%
+\contentsline {section}{\numberline {2}Chuẩn giao thức 4G}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}IMT-Advanced và vai trò của ITU / 3GPP}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}LTE (R8) và LTE-Advanced (R10)}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Mục tiêu hiệu năng của LTE / LTE-A}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}WiMAX — đối thủ thất bại của LTE}{4}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Kiến trúc mạng 4G}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Sơ đồ tổng thể: E-UTRAN + EPC}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Vai trò từng node}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Kiến trúc phẳng — khác biệt cốt lõi với 2G/3G}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Giao diện đáng nhớ}{7}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Chồng giao thức tại mỗi node}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Hai mặt phẳng: user plane và control plane}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Chức năng từng lớp}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Chồng giao thức tại từng node — tóm tắt}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Đối chiếu với mô hình OSI (đã học)}{8}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Lớp vật lý (L1)}{8}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Đa truy nhập: TDMA → CDMA → OFDMA}{8}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Uplink dùng SC-FDMA — vì sao khác downlink?}{9}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Cấu trúc khung radio}{9}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Lưới tài nguyên (resource grid) và PRB}{10}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Điều chế thích ứng (AMC) và MIMO}{10}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Kênh vật lý chính}{11}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Chuỗi xử lý phát xuống tuyến}{11}{subsection.5.7}%
+\contentsline {section}{\numberline {6}Lớp liên kết dữ liệu (L2)}{11}{section.6}%
+\contentsline {subsection}{\numberline {6.1}MAC — scheduler, HARQ, random access}{11}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}RLC và PDCP}{12}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Ánh xạ kênh: logical → transport → physical}{12}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Điểm khác 2G/3G}{12}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Lớp mạng (L3)}{12}{section.7}%
+\contentsline {subsection}{\numberline {7.1}All-IP và VoLTE}{12}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}EPS bearer và QoS}{13}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Tunnel GTP-U trong lõi mạng và TEID}{13}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Di chuyển: tracking area, handover X2, PGW anchor}{13}{subsection.7.4}%
+\contentsline {section}{\numberline {8}So sánh 4G với 2G/3G theo ba tiêu chí của đề bài}{13}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Tiêu chí 1 — Chuẩn giao thức}{14}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Tiêu chí 2 — Kiến trúc mạng}{14}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Tiêu chí 3 — Chồng giao thức tại mỗi node}{15}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Trọng tâm: đối chiếu chi tiết L1, L2, L3}{15}{subsection.8.4}%
+\contentsline {section}{\numberline {9}Hạn chế của 4G và 5G đã cân nhắc gì?}{16}{section.9}%
+\contentsline {section}{\numberline {10}Kết luận}{17}{section.10}%
+\contentsline {section}{Tài liệu tham khảo}{17}{section*.28}%

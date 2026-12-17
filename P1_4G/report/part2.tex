@@ -1,0 +1,107 @@
+% ============================================================
+% PART 2 — Chuẩn giao thức 4G (plan: P2)
+% ============================================================
+\section{Chuẩn giao thức 4G}
+\label{sec:standard}
+
+\subsection{IMT-Advanced và vai trò của ITU / 3GPP}
+\label{sec:standard-org}
+
+Hệ sinh thái chuẩn hoá 4G gồm hai tổ chức:
+\begin{itemize}
+  \item \textbf{ITU} (International Telecommunication Union) — cơ quan Liên Hợp Quốc,
+        định nghĩa \emph{yêu cầu} cho mỗi thế hệ. Với 4G, khung yêu cầu là
+        \textbf{IMT-Advanced}: tốc độ đỉnh ~100~Mbps khi di động tốc độ cao,
+        ~1~Gbps khi đứng yên hoặc di chuyển chậm, và hỗ trợ mạng chuyển mạch gói all-IP
+        \cite{itu2020}.
+  \item \textbf{3GPP} (3rd Generation Partnership Project) — liên minh các cơ quan chuẩn
+        quốc gia, viết \emph{đặc tả kỹ thuật} chi tiết theo từng \emph{Release}.
+\end{itemize}
+
+\subsection{LTE (R8) và LTE-Advanced (R10)}
+\label{sec:standard-lte}
+
+\begin{itemize}
+  \item \textbf{3GPP Release 8} (chốt 2008, thương mại 2009): đặc tả \textbf{LTE} —
+        kiến trúc all-IP phẳng, OFDMA xuống tuyến / SC-FDMA lên tuyến. LTE \emph{chưa}
+        đạt đủ yêu cầu IMT-Advanced (đỉnh thực tế 150--300~Mbps vs 1~Gbps yêu cầu),
+        nhưng ITU chấp nhận gọi là ``4G'' thương mại.
+  \item \textbf{Release 10} (2011): \textbf{LTE-Advanced} bổ sung carrier aggregation
+        (gộp nhiều Carrier), MIMO đa lớp, relay... và \emph{đạt} chuẩn IMT-Advanced.
+  \item Trên màn hình điện thoại, biểu tượng ``4G'' thường chỉ LTE hoặc LTE-A;
+        ``4G+'' thường là LTE-A với carrier aggregation.
+\end{itemize}
+
+\subsection{Mục tiêu hiệu năng của LTE / LTE-A}
+\label{sec:standard-perf}
+
+\begin{itemize}
+  \item \textbf{LTE (R8, băng 20 MHz)}: đỉnh lý thuyết $\sim$300~Mbps DL (4×4 MIMO,
+        64QAM) / \textbf{75~Mbps UL}; thiết bị thương mại phổ biến đạt 150~Mbps DL
+        (category 4, 2×2 MIMO) — con số thực tế tuỳ \emph{category} của thiết bị.
+  \item \textbf{LTE-A (R10)}: tới $\sim$1~Gbps DL nhờ carrier aggregation (gộp tới
+        5 carrier → băng hiệu dụng 100~MHz) và MIMO 8×8.
+  \item \textbf{Độ trễ}: mục tiêu user-plane $<$5~ms, control-plane $<$100~ms
+        \cite{ts36300}.
+  \item \textbf{Băng linh hoạt} 1.4--20 MHz; song công \textbf{FDD} (tách tần số
+        lên/xuống) hoặc \textbf{TDD} (tách thời gian) — Việt Nam chủ yếu dùng FDD.
+\end{itemize}
+
+\subsection{WiMAX — đối thủ thất bại của LTE}
+\label{sec:standard-wimax}
+
+WiMAX (IEEE 802.16) — chuẩn mà lớp đã học ở buổi tổng quan mạng vô tuyến — từng cạnh
+tranh ngôi 4G với LTE: cùng dùng OFDMA, ra đời trước, từng được phủ sóng thương mại.
+Nhưng WiMAX thua LTE vì:
+\begin{itemize}
+  \item Không tương thích ngược với hạ tầng 3G của nhà mạng (LTE kế thừa hạ tầng + thuê bao 2G/3G);
+  \item Hệ sinh thái thiết bị và nhà mạng ủng hộ mỏng hơn nhiều;
+  \item WiMAX cố chuyển sang chuẩn TD-LTE và bị ``hấp thụ'' vào 4G LTE.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  std/.style={rectangle,rounded corners=3pt,draw=black!50,fill=graybox,
+              minimum height=1.0cm,align=center,font=\small},
+  lte/.style={rectangle,rounded corners=3pt,draw=ltegreen,fill=ltegreen!10,
+              minimum height=1.0cm,align=center,font=\small,line width=1.2pt},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!60}
+]
+\node[std,minimum width=3.6cm] (itu) {ITU — IMT-Advanced\\(khung yêu cầu ``4G thật'')};
+\node[lte,below=1.0cm of itu,xshift=-2.2cm,minimum width=2.9cm] (r8) {3GPP Release 8\\LTE (all-IP, OFDMA)};
+\node[lte,below=1.0cm of itu,xshift=2.2cm,minimum width=2.9cm] (r10) {3GPP Release 10\\LTE-Advanced (+CA, +MIMO)};
+\node[std,below=0.8cm of r8,minimum width=2.9cm,draw=black!35] (wmx) {WiMAX (IEEE 802.16)\\đối thủ, đã ngừng phát triển};
+\node[std,below=0.8cm of r10,minimum width=2.9cm] (ok) {Đạt chuẩn IMT-Advanced\\(được gọi ``4G thật'')};
+\draw[arr] (itu.south) -- ++(0,-0.3) -| (r8.north);
+\draw[arr] (itu.south) -- ++(0,-0.3) -| (r10.north);
+\draw[arr,dashed,black!45] (wmx.north) -- (r8.south);
+\draw[arr] (r10) -- (ok);
+\end{tikzpicture}
+\caption{Quan hệ giữa khung ITU IMT-Advanced và các hiện thân 4G.}
+\label{fig:std}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+ & \textbf{2G GSM} & \textbf{3G UMTS} & \textbf{4G LTE} & \textbf{5G NR} \\
+\midrule
+Năm thương mại & 1991 & 2001 & 2009 & 2018 \\
+Mục đích chính & thoại số & mobile data & mobile broadband & eMBB/URLLC/mMTC \\
+Đa truy nhập & TDMA/FDMA & DS-CDMA & OFDMA / SC-FDMA & OFDMA (numerology linh hoạt) \\
+Điều chế & GMSK & QPSK & QPSK→64QAM & tới 256QAM \\
+Băng kênh & 200 kHz & 5 MHz & 1.4--20 MHz & 5--400 MHz \\
+MIMO & --- & (HSPA+) & 2×2--4×4 & massive MIMO \\
+Peak DL & 9.6 kbps & 384 kbps & 150--300 Mbps & 10--20 Gbps \\
+Chuyển mạch & CS (+PS vá) & CS + PS & \textbf{all-IP} & all-IP \\
+Node truy nhập & BTS→BSC & NodeB→RNC & eNodeB (phẳng) & gNB (CU/DU) \\
+Lõi mạng & MSC/HLR & MSC+SGSN/GGSN & MME/SGW/PGW/HSS & 5GC (SBA) \\
+Latency user-plane & $\sim$100+ ms & 50--100 ms & 15--50 ms & $\sim$1 ms \\
+\bottomrule
+\end{tabular}
+\caption{Bảng so sánh tổng hợp các thế hệ 2G→5G (tổng hợp từ \cite{dahlman2014,ts36300,gsma2025}).}
+\label{tab:gencompare}
+\end{table}

@@ -1,0 +1,250 @@
+% ============================================================
+% PART 5 — Lớp vật lý (plan: P5) — phần trọng tâm
+% ============================================================
+\section{Lớp vật lý (L1)}
+\label{sec:phy}
+
+\subsection{Đa truy nhập: TDMA → CDMA → OFDMA}
+\label{sec:phy-ma}
+
+Câu chuyện lớn nhất của lớp vật lý 4G là \emph{cách chia sẻ phổ} cho nhiều người dùng
+cùng lúc — ba thế hệ chọn ba cách trả lời khác nhau:
+
+\begin{itemize}
+  \item \textbf{2G (GSM)}: \textbf{TDMA/FDMA} — chia tần số thành kênh 200~kHz, mỗi kênh
+        chia thời gian thành 8 khe; mỗi user độc quyền 1 khe. Đơn giản, nhưng lãng phí khi
+        user không nói/không truyền.
+  \item \textbf{3G (UMTS)}: \textbf{DS-CDMA} — mọi user truyền cùng lúc trên cùng băng
+        5~MHz, phân biệt bằng mã trải phổ riêng. Khỏi lập lịch phức tạp, nhưng gần cell
+        biên tín hiệu yếu, ``nhiễu của nhau'' tăng, kiểm soát công suất trở nên sống còn.
+  \item \textbf{4G (LTE)}: \textbf{OFDMA} (downlink) — chia băng thành hàng nghìn
+        \emph{subcarrier} trực giao 15~kHz; scheduler gán từng \emph{nhóm
+        subcarrier × từng millisecond} cho từng user. Mỗi user được ``đặt'' vào đúng chỗ
+        phổ mà kênh truyền tại chỗ nó tốt nhất (\emph{frequency-selective scheduling}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=0.6cm,minimum height=0.48cm,inner sep=0pt},
+  lab/.style={font=\scriptsize,align=center}
+]
+% ---- TDMA (2G)
+\begin{scope}
+  \node[lab,font=\small\bfseries] at (1.55,2.05) {2G: TDMA (kênh 200 kHz)};
+  \foreach \i/\c in {0/uetc!28,1/uetc!8,2/uetc!8,3/uetc!28,4/uetc!8,5/uetc!28,6/uetc!8,7/uetc!8} {
+    \node[cell,fill=\c] at (\i*0.62,1.2) {};
+  }
+  \node[lab] at (2.17,0.5) {8 khe thời gian;\\user 1 và user 4 đang active\\(mỗi user 1 khe)};
+  \draw[->,black!60,line width=0.8pt] (-0.3,0.95) -- (-0.3,1.45) node[midway,left,font=\scriptsize] {t};
+\end{scope}
+% ---- CDMA (3G)
+\begin{scope}[xshift=5.6cm]
+  \node[lab,font=\small\bfseries] at (1.55,2.05) {3G: DS-CDMA (băng 5 MHz)};
+  \foreach \i in {0,...,7} {
+    \node[cell,fill=ltegreen!22] at (\i*0.62,1.2) {};
+  }
+  \node[lab] at (2.17,0.5) {tất cả khe chồng lên nhau;\\mỗi user một mã trải phổ\\(phân biệt bằng code)};
+\end{scope}
+% ---- OFDMA (4G)
+\begin{scope}[xshift=11.2cm]
+  \node[lab,font=\small\bfseries] at (1.9,2.75) {4G: OFDMA (băng tới 20 MHz)};
+  \foreach \i in {0,...,7} {
+    \foreach \j/\c in {0/uetc!7,1/uetc!7,2/uetc!24,3/uetc!7,4/uetc!12,5/uetc!7} {
+      \node[cell,fill=\c] at (\i*0.62,0.75+\j*0.4) {};
+    }
+  }
+  \draw[->,black!60,line width=0.8pt] (-0.3,0.65) -- (-0.3,3.15) node[midway,left,font=\scriptsize] {f};
+  \draw[->,black!60,line width=0.8pt] (-0.3,0.65) -- (5.1,0.65) node[midway,below,font=\scriptsize] {t (1 ms/subframe)};
+  \node[lab] at (1.9,-0.5) {lưới thời gian × tần số: scheduler gán\\từng ``ô'' cho đúng user ở đúng chỗ};
+\end{scope}
+\end{tikzpicture}
+\caption{Ba cách chia sẻ phổ qua ba thế hệ: theo thời gian (TDMA) → theo mã (CDMA) →
+theo cặp thời gian--tần số (OFDMA). Ô đậm = tài nguyên đang được cấp cho một user.}
+\label{fig:ma}
+\end{figure}
+
+\subsection{Uplink dùng SC-FDMA — vì sao khác downlink?}
+\label{sec:phy-scfdma}
+
+OFDMA tạo tín hiệu tổng của nhiều subcarrier → \textbf{PAPR} (peak-to-average power
+ratio) cao — bộ khuếch đại công suất phải làm việc dở với đỉnh tín hiệu. Với trạm gốc
+(eNodeB) thì không sao (có điện lưới), nhưng với điện thoại chạy pin thì tốn năng lượng.
+Vì vậy \textbf{uplink dùng SC-FDMA}: ``giống OFDMA nhưng phát như single-carrier'',
+PAPR thấp hơn hẳn → tiết kiệm pin UE \cite{ts36211,dahlman2014}.
+
+\subsection{Cấu trúc khung radio}
+\label{sec:phy-frame}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  sbox/.style={rectangle,draw=black!50,line width=0.6pt,minimum width=1.24cm,minimum height=0.85cm,align=center,font=\scriptsize,inner sep=1.5pt},
+  slot/.style={rectangle,draw=black!45,line width=0.5pt,minimum height=0.62cm,align=center,font=\tiny,inner sep=1pt},
+  lbl/.style={font=\scriptsize\itshape,text=black!60}
+]
+% ---- row 1: radio frame 10 ms
+\node[lbl,anchor=west] at (0,1.75) {radio frame — 10 ms};
+\foreach \i in {0,...,9} {
+  \node[sbox,fill=uetc!12] (sf\i) at (0.72+\i*1.28,0.95) {sf \i\\1 ms};
+}
+\draw[black!55,line width=0.9pt] (0.1,0.5) rectangle (12.9,1.4);
+% ---- arrow down
+\draw[-{Stealth[length=2.4mm]},black!55,line width=1.0pt] (2.0,0.5) -- (2.0,-0.35)
+  node[midway,right,font=\scriptsize\itshape,text=black!55] {phóng to};
+% ---- row 2: zoom of one subframe
+\node[slot,minimum width=6.2cm,fill=ltegreen!14] (sl0) at (3.3,-0.8) {slot 0 — 0.5 ms};
+\node[slot,minimum width=6.2cm,fill=ltegreen!14] (sl1) at (9.7,-0.8) {slot 1 — 0.5 ms};
+\draw[black!45,line width=0.5pt] (0.2,-1.12) rectangle (12.8,-0.48);
+% 7 OFDM symbol dividers inside slot 0
+\foreach \i in {1,...,6} {
+  \draw[black!45,line width=0.4pt] ($(sl0.south west)+(\i*0.886,0)$) -- ($(sl0.north west)+(\i*0.886,0)$);
+}
+\node[lbl,font=\tiny] at (3.3,-1.42) {7 ký hiệu OFDM (CP thường)};
+\end{tikzpicture}
+\caption{Khung radio LTE: 10~ms → 10 subframe 1~ms → mỗi subframe 2 slot 0.5~ms →
+mỗi slot 7 ký hiệu OFDM (CP thường) \cite{ts36211}.}
+\label{fig:frame}
+\end{figure}
+
+\subsection{Lưới tài nguyên (resource grid) và PRB}
+\label{sec:phy-grid}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=0.62cm,minimum height=0.46cm,inner sep=0pt},
+  lbl/.style={font=\scriptsize,text=black!65,align=center}
+]
+\foreach \i in {0,...,5} {
+  \foreach \j/\c in {0/white,1/uetc!10,2/uetc!10,3/uetc!10,4/white,5/white,6/white,7/uetc!10,8/white,9/white} {
+    \node[cell,fill=\c] at (\i*0.62,\j*0.46) {};
+  }
+}
+\draw[->,black!60,line width=0.8pt] (-0.35,0) -- (-0.35,4.7) node[above,font=\scriptsize] {f};
+\draw[->,black!60,line width=0.8pt] (-0.35,0) -- (4.1,0) node[right,font=\scriptsize] {t};
+% 1 PRB highlight (1 slot × 12 subcarriers, minh hoạ 4 subcarrier cho gọn)
+\draw[lteorange,line width=1.3pt,rounded corners=2pt] (1.86,1.38) rectangle (3.72,2.76);
+\node[lbl,lteorange!80!black,anchor=west] at (4.0,2.3) {1 PRB = 12 subcarrier\\× 1 slot (0.5 ms)};
+\node[lbl,anchor=west] at (4.0,1.3) {scheduler cấp phát\\theo đơn vị PRB\\mỗi 1 ms (TTI)};
+\node[lbl] at (1.55,-0.45) {minh hoạ: mỗi ô = nhóm subcarrier trong 1 subframe};
+\end{tikzpicture}
+\caption{Lưới tài nguyên LTE: đơn vị xếp lịch là \textbf{PRB} (12 subcarrier × 180~kHz,
+1~ms = 1 TTI). Scheduler ``xếp hình'' các PRB cho từng user theo chất lượng kênh tức thời.}
+\label{fig:grid}
+\end{figure}
+
+Con số cần nhớ: băng LTE rộng nhất \textbf{20~MHz} ≈ 100~PRB (băng hẹp nhất 1.4~MHz ≈
+6~PRB — số RB tăng theo băng thông, xem bảng~\ref{tab:bw}); mỗi PRB chở một lượng bit
+tuỳ điều chế; scheduler tái phân bổ \textbf{mỗi 1~ms} — đây là lý do LTE khai thác tốt
+kênh biến động thời gian--tần số.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Băng thông (MHz) & 1.4 & 3 & 5 & 10 & 15 & 20 \\
+\midrule
+Số RB & 6 & 15 & 25 & 50 & 75 & 100 \\
+\bottomrule
+\end{tabular}
+\caption{Số Resource Block theo băng thông LTE \cite{ts36211}.}
+\label{tab:bw}
+\end{table}
+
+\subsection{Điều chế thích ứng (AMC) và MIMO}
+\label{sec:phy-amc-mimo}
+
+\begin{itemize}
+  \item \textbf{AMC (Adaptive Modulation and Coding)}: SNR tốt → dùng 64QAM (nhiều bit/symbol,
+        chịu nhiễu kém); SNR xấu → hạ về QPSK (ít bit/symbol, chắc chắn). \emph{Cùng ý tưởng
+        rate adaptation đã học ở phần WiFi (802.11)}: BPSK→QAM256 theo SNR; LTE chỉ khác ở
+        chỗ eNodeB chủ động ra quyết định mỗi 1~ms dựa trên báo cáo CQI của UE. Mã sửa lỗi
+        kênh là \textbf{turbo code} (FEC mạnh, gần giới hạn Shannon).
+  \item \textbf{MIMO}: nhiều ăng-ten phát + nhiều ăng-ten thu → nhiều \emph{lớp} dữ liệu
+        song song trên cùng tài nguyên phổ. LTE R8 hỗ trợ tới 4×4; MIMO 2×2 với 64QAM +
+        băng 20~MHz cho peak 150~Mbps (category 4) \cite{ts36211}.
+  \item \textbf{Carrier Aggregation (CA — LTE-A, R10)}: gộp tới 5 carrier (mỗi cái tối đa
+        20~MHz) thành băng hiệu dụng tới 100~MHz — chìa khoá đưa LTE-A lên ~1~Gbps.
+  \item \textbf{Duplexing}: FDD (tách tần số lên/xuống) và TDD (tách thời gian) — Việt Nam
+        chủ yếu dùng FDD.
+\end{itemize}
+
+\subsection{Kênh vật lý chính}
+\label{sec:phy-channels}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+ & \textbf{Kênh} & \textbf{Vai trò} \\
+\midrule
+\multirow{3}{*}{DL}
+  & PDSCH & kênh dữ liệu xuống tuyến (payload người dùng) \\
+  & PDCCH & báo lệnh điều khiển: ai nhận gói này, cấp phát tài nguyên, ACK/NACK ở đâu \\
+  & PBCH & thông tin hệ thống căn bản để UE tìm vào mạng lúc bật máy \\
+\midrule
+\multirow{3}{*}{UL}
+  & PUSCH & kênh dữ liệu lên tuyến \\
+  & PUCCH & tín hiệu điều khiển lên tuyến (ACK/NACK, CQI) \\
+  & PRACH & random access — ``gõ cửa'' xin vào mạng \\
+\midrule
+\multirow{2}{*}{Tín hiệu}
+  & PSS/SSS & tín hiệu đồng bộ chính/phụ — UE tìm biên khung, nhận diện cell \\
+  & CRS & tín hiệu tham chiếu (reference signal) — đo chất lượng kênh cho AMC \\
+\bottomrule
+\end{tabular}
+\caption{Các kênh/tín hiệu vật lý LTE chính \cite{ts36211}.}
+\label{tab:phy-ch}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth,height=5.2cm,
+  xlabel={SNR (dB)},ylabel={Hiệu suất phổ (bit/s/Hz)},
+  xmin=0,xmax=25,ymin=0,ymax=5,
+  xtick={0,5,10,15,20,25},ytick={0,1,2,3,4,5},
+  grid=major,grid style={black!12},
+  legend style={font=\scriptsize,at={(0.03,0.95)},anchor=north west},
+  tick label style={font=\scriptsize},label style={font=\small}
+]
+\addplot[draw=lteblue,line width=1.1pt,mark=*,mark size=1.6pt] coordinates {
+  (0,0.9) (3,0.9) (5,1.1) (8,1.7) (11,2.3) (14,2.9) (17,3.6) (20,4.2) (23,4.5) (25,4.6)};
+\addlegendentry{AMC: đổi điều chế theo SNR}
+\addplot[draw=ltered,line width=1.1pt,dashed] coordinates {(0,0.9) (25,0.9)};
+\addlegendentry{cố định QPSK (chắc chắn nhưng lãng phí)}
+\end{axis}
+\end{tikzpicture}
+\caption{AMC: khi SNR tốt, dùng điều chế bậc cao để ``ép'' nhiều bit hơn vào cùng phổ
+(minh hoạ định tính).}
+\label{fig:amc}
+\end{figure}
+
+\subsection{Chuỗi xử lý phát xuống tuyến}
+\label{sec:phy-chain}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  blk/.style={rectangle,draw=black!50,fill=graybox,rounded corners=2pt,minimum height=0.85cm,align=center,font=\small,inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,black!60}
+]
+\node[blk] (codeword) at (0,0) {Codeword\\(từ MAC)};
+\node[blk] (fec) at (2.0,0) {Mã kênh\\(turbo FEC)};
+\node[blk] (mod) at (4.0,0) {Điều chế\\QPSK→64QAM};
+\node[blk] (layer) at (6.3,0) {Ánh xạ lớp\\MIMO};
+\node[blk] (precod) at (8.6,0) {Precoding\\+ OFDM mod};
+\node[blk] (ant) at (11.0,0) {Ăng-ten};
+\draw[arr] (codeword)--(fec);
+\draw[arr] (fec)--(mod);
+\draw[arr] (mod)--(layer);
+\draw[arr] (layer)--(precod);
+\draw[arr] (precod)--(ant);
+\end{tikzpicture}
+\caption{Chuỗi xử lý phía phát của lớp vật lý LTE downlink \cite{ts36211}.}
+\label{fig:chain}
+\end{figure}

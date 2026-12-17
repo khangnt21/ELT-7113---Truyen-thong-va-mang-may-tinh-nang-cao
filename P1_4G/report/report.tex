@@ -1,0 +1,129 @@
+% !TEX program = xelatex
+% ============================================================
+% Mạng 4G LTE — Báo cáo tổng hợp
+% ELT 7113 — Truyền thông và mạng máy tính nâng cao (UET, VNU)
+% Compile: xelatex report.tex (chạy 2 lần) hoặc latexmk -xelatex report.tex
+% Cấu trúc: preamble + các part được \input riêng để dễ chỉnh sửa
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Font & tiếng Việt (XeLaTeX + font Windows có sẵn) ----------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% ---------- Bố cục ----------
+\usepackage[a4paper,margin=2.2cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\emergencystretch=3em
+
+% ---------- Đồ hoạ & bảng ----------
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+
+% ---------- Khác ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=uetc}}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=uetc,urlcolor=uetc,citecolor=uetc}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{13.6pt}
+\fancyhead[L]{\small\itshape Mạng 4G LTE — chuẩn giao thức, kiến trúc, chồng giao thức}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Tên tiếng Việt cho các phần tự động
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\appendixname}{Phụ lục}
+
+% ============================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\scshape\large Trường Đại học Công nghệ — ĐHQGHN\par}
+\vspace{0.3cm}
+{\normalsize Học phần ELT 7113 — Truyền thông và mạng máy tính nâng cao\par}
+\vspace{2.8cm}
+{\Huge\bfseries Mạng 4G (LTE)\par}
+\vspace{0.6cm}
+{\Large\itshape Chuẩn giao thức — Kiến trúc mạng — Chồng giao thức tại mỗi node\par}
+\vspace{0.4cm}
+{\large Trọng tâm: lớp vật lý (L1), lớp liên kết dữ liệu (L2), lớp mạng (L3)\par}
+\vspace{3.2cm}
+{\large Nhóm thực hiện: \underline{\hspace{4cm}}\par}
+\vspace{0.25cm}
+{\large Giảng viên: PGS. TS. Đinh Thị Thái Mai\par}
+\vspace{0.25cm}
+{\large Hà Nội, tháng 12/2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{part1}
+\input{part2}
+\input{part3}
+\input{part4}
+\input{part5}
+\input{part6}
+
+% ============================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+
+\bibitem{dahlman2014} E. Dahlman, S. Parkvall, J. Sk\"old,
+\textit{4G: LTE/LTE-Advanced for Mobile Broadband}, 2nd ed., Academic Press (Elsevier), 2014.
+
+\bibitem{ts36300} 3GPP, \textit{TS 36.300: E-UTRA and E-UTRAN; Overall description; Stage 2}, Release 8 onwards, 3GPP. \url{https://www.3gpp.org/dynareport/36300.htm}
+
+\bibitem{ts36211} 3GPP, \textit{TS 36.211: Physical channels and modulation (E-UTRA)}, 3GPP. \url{https://www.3gpp.org/dynareport/36211.htm}
+
+\bibitem{ts36321} 3GPP, \textit{TS 36.321: Medium Access Control (MAC) protocol specification (E-UTRA)}, 3GPP. \url{https://www.3gpp.org/dynareport/36321.htm}
+
+\bibitem{ts36323} 3GPP, \textit{TS 36.323: Packet Data Convergence Protocol (PDCP) specification (E-UTRA)}, 3GPP. \url{https://www.3gpp.org/dynareport/36323.htm}
+
+\bibitem{ts23401} 3GPP, \textit{TS 23.401: GPRS enhancements for E-UTRAN access (EPS architecture)}, 3GPP. \url{https://www.3gpp.org/dynareport/23401.htm}
+
+\bibitem{itu2020} ITU, \textit{IMT Vision -- Framework and overall objectives of the future development of IMT for 2020 and beyond} (Recommendation ITU-R M.2083), và các khuyến nghị IMT-Advanced (M.2012). \url{https://www.itu.int}
+
+\bibitem{stallings2015} W. Stallings, \textit{Foundations of Modern Networking: SDN, NFV, QoE, IoT, and Cloud}, Addison-Wesley, 2015.
+
+\bibitem{gsma2025} GSMA, \textit{5G and Mobile Technology Overview} (tài liệu tổng hợp công khai). \url{https://www.gsma.com}
+
+\bibitem{cox2012} C. Cox, \textit{An Introduction to LTE: LTE, LTE-Advanced, SAE and 4G Mobile Communications}, Wiley, 2012.
+
+\bibitem{pf-marsan} M. A. Marsan et al., ``Multiple Frequency Assignment and Proportional Fair Scheduling in OFDMA Networks,'' các nghiên cứu về proportional-fair scheduling trong OFDMA, 2008--2012 (tổng quan).
+
+\bibitem{rohc-ts} 3GPP, \textit{TS 36.323}, và IETF \textit{RFC 5795: The RObust Header Compression (ROHC) framework}. \url{https://datatracker.ietf.org/doc/rfc5795/}
+
+\end{thebibliography}
+
+\end{document}

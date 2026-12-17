@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\usepackage{seqsplit}
+\usepackage{amsmath}
+\usepackage{array,tabularx}
+\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+\begin{document}
+\noindent A: \code{libopenflow\_01.py:4467-4480}\par
+\noindent B in table cell with math:
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+POX & SDN controller (Python), component \code{of\_01} & \code{gar-experimental}, Python 3 \\
+\bottomrule
+\end{tabularx}\par
+\noindent C with math neighbour: $\ge$~2.3.0 \cite{} and \code{of\_01}\par
+\noindent D: \code{openflow\_1\_0.type == 14}\par
+\noindent E: \code{core.openflow\_discovery.install\_flow(...)}\par
+\noindent F: \code{proto\_register\_protocol("OpenFlow 1.0", "openflow\_v1")}\par
+\end{document}

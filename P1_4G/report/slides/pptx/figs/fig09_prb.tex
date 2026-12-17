@@ -1,0 +1,31 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=0.5cm,minimum height=0.38cm,inner sep=0pt},
+  lbl/.style={font=\scriptsize,text=black!65,align=center}
+]
+\foreach \i in {0,...,4} {
+  \foreach \j/\c in {0/white,1/uetc!12,2/uetc!12,3/uetc!12,4/white,5/white,6/uetc!12,7/white} {
+    \node[cell,fill=\c] at (\i*0.5,\j*0.38) {};
+  }
+}
+\draw[lteorange,line width=1.2pt,rounded corners=2pt] (0.75,0.19) rectangle (2.25,1.34);
+\node[lbl,lteorange!80!black,anchor=west] at (2.25,1.15) {\textbf{1 PRB} = 12 subcarrier × 0.5 ms};
+\node[lbl,anchor=west] at (2.25,0.55) {đơn vị xếp lịch\\mỗi 1 ms (TTI)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,478 @@
+% ============================================================
+% PART 6 — L2, L3 và hạn chế 4G→5G (plan: P6 + P7 + P8)
+% ============================================================
+\section{Lớp liên kết dữ liệu (L2)}
+\label{sec:link}
+
+Lớp liên kết dữ liệu LTE gồm ba lớp con: MAC (đáy), RLC (giữa), PDCP (đỉnh).
+
+\subsection{MAC — scheduler, HARQ, random access}
+\label{sec:link-mac}
+
+\begin{itemize}
+  \item \textbf{Scheduler}: mỗi 1~ms, eNodeB quyết định ai được phát trên PRB nào.
+        Thuật toán phổ biến là \emph{proportional fair}: ưu tiên user ``sóng tốt mà đang
+        đói dữ liệu'' — cân bằng giữa throughput tổng của cell và công bằng giữa user.
+  \item \textbf{HARQ} (Hybrid ARQ): kết hợp ARQ + FEC. Gói sai không bị bỏ đi mà được
+        \emph{hợp nhất} (chase combining / incremental redundancy) với bản truyền lại
+        → mỗi lần truyền lại được hợp nhất với bản trước, tăng dần cơ hội giải mã đúng; tối đa ~4 tiến trình HARQ
+        song song, round-trip chỉ ~8~ms.
+  \item \textbf{Random access (RACH)}: UE chưa có tài nguyên lên tuyến → phát preamble
+        để ``gõ cửa'' xin eNodeB cấp phát (lúc vào mạng, khi mất sync, khi cần phát).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  ent/.style={rectangle,draw=black!50,fill=graybox,rounded corners=2pt,minimum width=2.2cm,minimum height=0.75cm,align=center,font=\small},
+  msg/.style={-{Stealth[length=2.4mm]},line width=1.0pt,black!65},
+  ok/.style={-{Stealth[length=2.4mm]},line width=1.0pt,ltegreen!70!black},
+  bad/.style={-{Stealth[length=2.4mm]},line width=1.0pt,ltered!70!black},
+  lab/.style={font=\scriptsize,text=black!60,align=center}
+]
+\node[ent] (ue) at (0,0) {UE};
+\node[ent] (enb) at (8.2,0) {eNodeB};
+\draw[dashed,black!35] (0,-3.4) -- (0,0.45);
+\draw[dashed,black!35] (8.2,-3.4) -- (8.2,0.45);
+% tx 1
+\draw[msg] (0.15,-0.5) -- (8.05,-0.5) node[midway,above,lab] {truyền gói};
+% nack
+\draw[bad] (8.05,-1.25) -- (0.15,-1.25) node[midway,above,lab] {giải mã sai $\to$ NACK (~8 ms)};
+% tx 2
+\draw[msg,lteorange!85!black] (0.15,-2.0) -- (8.05,-2.0)
+  node[midway,above,lab] {truyền lại — \textbf{hợp nhất} với bản đầu (soft combining)};
+% ack
+\draw[ok] (8.05,-2.85) -- (0.15,-2.85) node[midway,above,lab] {đúng $\to$ ACK};
+\end{tikzpicture}
+\caption{HARQ: NACK → truyền lại và hợp nhất tín hiệu, mỗi lần thử tăng xác suất giải mã
+đúng mà không cần lên ARQ phía trên \cite{ts36321}.}
+\label{fig:harq}
+\end{figure}
+
+\subsection{RLC và PDCP}
+\label{sec:link-rlc-pdcp}
+
+\begin{itemize}
+  \item \textbf{RLC} có ba chế độ:
+    \begin{itemize}
+      \item \textbf{TM} (transparent) — không thêm gì, cho broadcast control;
+      \item \textbf{UM} (unacknowledged) — segmentation + thứ tự, không ARQ — cho VoIP
+            (chậm còn hơn trễ);
+      \item \textbf{AM} (acknowledged) — đầy đủ ARQ, cho hầu hết dữ liệu.
+    \end{itemize}
+  \item \textbf{PDCP}: nén header \textbf{ROHC} (header IP/UDP/RTP 40~byte → ~3~byte với
+        thoại — tiết kiệm ~20\% băng cho VoIP), \textbf{mã hoá} (ciphering) user plane,
+        \textbf{integrity} cho control plane \cite{ts36323,rohc-ts}.
+\end{itemize}
+
+\subsection{Ánh xạ kênh: logical → transport → physical}
+\label{sec:link-mapping}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  ch/.style={rectangle,draw=black!50,line width=0.5pt,minimum width=3.2cm,minimum height=0.5cm,align=center,font=\scriptsize,inner sep=2pt},
+  hdr/.style={font=\scriptsize\bfseries,text=black!65},
+  arr/.style={-{Stealth[length=2mm]},line width=0.7pt,black!55}
+]
+\node[hdr] at (2.6,1.9) {Logical channels (L2/RRC)};
+\node[hdr] at (7.6,1.9) {Transport channels (MAC)};
+\node[hdr] at (12.0,1.9) {Physical channels (PHY)};
+% logical
+\node[ch,fill=lteblue!10] (dtch) at (1.6,1.2) {DTCH (dữ liệu user)};
+\node[ch,fill=lteblue!10] (dcch) at (1.6,0.55) {DCCH (điều khiển)};
+\node[ch,fill=lteorange!12] (bcch) at (3.6,0.55) {BCCH (broadcast SI)};
+% transport
+\node[ch,fill=ltegreen!12] (dlsch) at (7.0,1.2) {DL-SCH / UL-SCH};
+\node[ch,fill=ltegreen!12] (bch) at (8.6,0.55) {BCH};
+% physical
+\node[ch,fill=graybox] (pdsch) at (11.4,1.2) {PDSCH / PUSCH};
+\node[ch,fill=graybox] (pdcch) at (11.4,0.55) {PBCH};
+% arrows
+\draw[arr] (dtch.east) -- (dlsch.west);
+\draw[arr] (dcch.east) -- (dlsch.west);
+\draw[arr] (bcch.east) -- (bch.west);
+\draw[arr] (dlsch.east) -- (pdsch.west);
+\draw[arr] (bch.east) -- (pdcch.west);
+\end{tikzpicture}
+\caption{Ánh xạ kênh: logical (theo loại nội dung) → transport (định dạng MAC truyền)
+→ physical (kênh vật lý chở). Về bản chất là cùng một luồng dữ liệu, chỉ đổi ``tên gọi''
+qua từng tầng \cite{ts36321,ts36211}.}
+\label{fig:mapping}
+\end{figure}
+
+\subsection{Điểm khác 2G/3G}
+\label{sec:link-23g}
+
+HARQ nằm ở MAC phối hợp trực tiếp với FEC của PHY: lỗi được ``vá'' ở lớp vật lý trong
+vòng ~8~ms; ARQ của RLC chỉ xử lý phần sót lại rất hiếm. Ở 2G/3G, retransmission chủ yếu
+là ARQ thuần ở tầng trên, chậm hơn nhiều — một lý do nữa khiến latency 4G giảm mạnh.
+
+\section{Lớp mạng (L3)}
+\label{sec:net}
+
+\subsection{All-IP và VoLTE}
+\label{sec:net-allip}
+
+Không còn CS domain: thoại là \textbf{VoLTE} — gói IP có QoS riêng (bearer GBR), chuyển
+hướng qua IMS ở lõi. ``Gọi điện'' giờ là một luồng dữ liệu như video call, khác căn bản
+với circuit-switched của 2G/3G. fallback: nếu mạng chưa hỗ trợ VoLTE, máy rơi về
+CSFB (fall back về 2G/3G để gọi).
+
+\subsection{EPS bearer và QoS}
+\label{sec:net-bearer}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  seg/.style={rectangle,draw=black!50,rounded corners=3pt,minimum height=0.9cm,align=center,font=\small,inner sep=4pt},
+  bear/.style={-{Stealth[length=2.6mm]},line width=1.5pt}
+]
+\node[seg,minimum width=1.7cm] (ue) at (0,0) {UE};
+\node[seg,minimum width=2.2cm] (enb) at (3.4,0) {eNodeB};
+\node[seg,minimum width=1.7cm] (sgw) at (6.8,0) {SGW};
+\node[seg,minimum width=1.7cm] (pgw) at (9.6,0) {PGW};
+\node[seg,minimum width=2.2cm,draw=black!40,fill=black!4] (net) at (12.9,0) {Internet};
+
+% segments of the bearer (3 stacked arcs)
+\draw[bear,lteblue!85]  (ue.north)   -- (enb.north) node[midway,above,font=\scriptsize,text=lteblue] {\textbf{radio bearer}};
+\draw[bear,ltered!75]   (enb.north east) -- (sgw.north west)
+  node[midway,above,font=\scriptsize,text=ltered!70!black] {\textbf{S1 bearer}};
+\draw[bear,lteorange!90!black] (sgw.north east) -- (pgw.north west)
+  node[midway,above,font=\scriptsize,text=lteorange!70!black] {\textbf{S5/S8 bearer}};
+% full EPS bearer bracket
+\draw[ltegreen!80!black,line width=1.1pt,decorate=false]
+  ($(ue.north)+(0,1.15)$) -- ($(pgw.north)+(0,1.15)$);
+\draw[ltegreen!80!black,line width=1.1pt] ($(ue.north)+(0,1.15)$) -- (ue.north);
+\draw[ltegreen!80!black,line width=1.1pt] ($(pgw.north)+(0,1.15)$) -- (pgw.north);
+\node[font=\scriptsize\bfseries,text=ltegreen!60!black] at ($(ue.north)!0.5!(pgw.north)+(0,1.45)$)
+  {EPS bearer (UE → PGW) — ``đường ống có cam kết QoS''};
+\end{tikzpicture}
+\caption{EPS bearer: ghép từ radio bearer + S1 bearer + S5/S8 bearer, chạy xuyên UE→PGW
+\cite{ts23401}.}
+\label{fig:bearer}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Bearer} = đơn vị QoS của LTE: mọi luồng dữ liệu đi trong một bearer có
+        cam kết rõ ràng (băng thông, trễ, mất gói). Có hai loại:
+        \textbf{default bearer} — thiết lập khi UE vào mạng (attach), non-GBR, tồn tại
+        suốt phiên, cho mọi lưu lượng ``thường''; \textbf{dedicated bearer} — thiết lập
+        khi một dịch vụ cần QoS riêng (ví dụ thoại VoLTE: GBR), chỉ chở đúng lưu lượng
+        của dịch vụ đó.
+  \item \textbf{GBR} (guaranteed bit rate): có bảo hành — thoại VoLTE, video call.
+  \item \textbf{non-GBR}: không bảo hành, dùng ``best effort'' — web, download.
+  \item \textbf{QCI} (QoS Class Identifier): 9 lớp chuẩn, mỗi lớp định trước priority,
+        packet delay budget, loss rate → eNodeB không cần đàm phán từng luồng.
+\end{itemize}
+
+\subsection{Tunnel GTP-U trong lõi mạng và TEID}
+\label{sec:net-gtp}
+
+Gói IP của người dùng không ``trần trụi'' chạy trong lõi: từ eNodeB tới SGW rồi PGW,
+nó được bọc trong \textbf{GTP-U tunnel} (UDP/IP). Mỗi tunnel nhận diện bằng \textbf{TEID}
+(Tunnel Endpoint Identifier) — một số 32-bit do node nhận cấp; eNodeB/SGW/PGW tra TEID
+là biết gói thuộc bearer (và UE) nào. Khi handover, MME cấp TEID mới cho eNodeB đích →
+định tuyến lại tunnel mà không đổi IP của UE. Có thể hình dung: \emph{IP bên trong là
+``thư'', GTP-U/TEID là ``túi chuyển phát có mã tracking'' giữa các node lõi}.
+
+\subsection{Di chuyển: tracking area, handover X2, PGW anchor}
+\label{sec:net-mobility}
+
+\begin{itemize}
+  \item \textbf{Idle mode}: UE đăng ký \emph{tracking area} (nhóm cell); khi có cuộc gọi,
+        lõi mạng paging trong tracking area thay vì phủ toàn mạng.
+  \item \textbf{Handover}: UE đo các cell lân cận → eNodeB quyết định → handover qua \textbf{X2}
+        (eNodeB cũ forward gói đang treo sang eNodeB mới → không mất gói, không qua lõi).
+  \item \textbf{PGW anchor}: dù UE di chuyển sang SGW khác, PGW (và địa chỉ IP) không đổi —
+        nối liền với khái niệm \emph{địa chỉ logic vs vật lý} đã học: IP của bạn giữ nguyên
+        khi đi tàu cao tốc xem video.
+\end{itemize}
+
+\section{So sánh 4G với 2G/3G theo ba tiêu chí của đề bài}
+\label{sec:cmp}
+
+Đề bài yêu cầu ba nội dung: \emph{chuẩn giao thức}, \emph{kiến trúc mạng} và \emph{chồng
+giao thức tại mỗi node} — với trọng tâm ba lớp \textbf{L1, L2, L3}. Mục này gom toàn bộ
+so sánh 4G với 2G/3G theo đúng ba tiêu chí đó (bảng tổng hợp 5 thế hệ ở
+bảng~\ref{tab:gencompare} là bản rút gọn; đây là bản đối chiếu chi tiết).
+
+\subsection{Tiêu chí 1 — Chuẩn giao thức}
+\label{sec:cmp-standard}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.9cm}p{4.15cm}p{4.15cm}p{4.15cm}@{}}
+\toprule
+ & \textbf{2G} & \textbf{3G} & \textbf{4G} \\
+\midrule
+Khung yêu cầu ITU & ngoài khung (GSM ra đời trước IMT-2000) & \textbf{IMT-2000} (WCDMA = IMT-DS) & \textbf{IMT-Advanced} (đạt từ LTE-A) \\
+Tổ chức viết chuẩn & ETSI (sau chuyển cho 3GPP) & 3GPP (R99--R7); 3GPP2 (CDMA2000) & 3GPP (R8--R10) \\
+Tên chuẩn & GSM / GPRS / EDGE & UMTS / WCDMA / HSPA & \textbf{LTE} / \textbf{LTE-Advanced} \\
+Mục tiêu tốc độ DL & 9.6 kbps → 236 kbps (EDGE) & 384 kbps → 42 Mbps (HSPA+) & 100 Mbps di động / 1 Gbps tĩnh \\
+Mô hình chuyển mạch & CS (PS vá thêm) & CS + PS song song & \textbf{all-IP} (chỉ PS) \\
+Đối thủ cùng thời & D-AMPS, cdmaOne & CDMA2000, TD-SCDMA & \textbf{WiMAX} (802.16) \\
+\bottomrule
+\end{tabular}
+\caption{So sánh chuẩn giao thức 2G/3G/4G.}
+\label{tab:cmp-standard}
+\end{table}
+
+\subsection{Tiêu chí 2 — Kiến trúc mạng}
+\label{sec:cmp-arch}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.9cm}p{4.15cm}p{4.15cm}p{4.15cm}@{}}
+\toprule
+ & \textbf{2G} & \textbf{3G} & \textbf{4G} \\
+\midrule
+Chuỗi node truy nhập & MS—BTS—BSC—MSC & UE—NodeB—\textbf{RNC}—MSC/SGSN & UE—\textbf{eNodeB}—EPC \\
+Số loại node vô tuyến & 2 (BTS, BSC) & 2 (NodeB, RNC) & \textbf{1} (eNodeB) \\
+``Bộ não'' vô tuyến & BSC (tập trung) & RNC (tập trung) & \textbf{ngay tại eNodeB} \\
+Handover giữa trạm gốc & qua BSC; liên-BSC qua MSC & qua RNC (SRNS relocation) & \textbf{trực tiếp qua X2} \\
+Lõi mạng & MSC/HLR (+SGSN/GGSN ở GPRS) & MSC + SGSN/GGSN + HLR & MME + SGW/PGW + HSS \\
+Giao diện chính & Um, Abis, A & Uu, Iub, Iu & \textbf{Uu, X2, S1} \\
+Latency user-plane & $\sim$100+ ms & 50--100 ms & \textbf{15--50 ms} \\
+\bottomrule
+\end{tabular}
+\caption{So sánh kiến trúc mạng 2G/3G/4G (chi tiết từng node ở bảng~\ref{tab:nodes}, bảng~\ref{tab:flat}).}
+\label{tab:cmp-arch}
+\end{table}
+
+\subsection{Tiêu chí 3 — Chồng giao thức tại mỗi node}
+\label{sec:cmp-stack}
+
+\begin{figure}[H]
+\centering
+% ================= 2G =================
+\begin{subfigure}[b]{\textwidth}
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.4pt,minimum width=2.7cm,minimum height=0.46cm,align=center,font=\scriptsize,inner sep=1pt},
+  nod/.style={rectangle,draw=black!65,fill=white,line width=0.7pt,rounded corners=2pt,align=center,font=\scriptsize\bfseries,minimum height=0.42cm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},line width=0.8pt,black!55}
+]
+% MS
+\node[nod,minimum width=2.7cm] (ms) at (0,0) {MS};
+\node[cell,above=0.12cm of ms] (ms2) {L2: LAPDm};
+\node[cell,above=0cm of ms2]   (ms1) {L1: TDMA/FDMA};
+% BTS
+\node[nod,minimum width=2.7cm] (bts) at (4.0,0) {BTS};
+\node[cell,above=0.12cm of bts] (bts1) {L1 vô tuyến (TRX)};
+% BSC
+\node[nod,minimum width=2.7cm] (bsc) at (8.0,0) {BSC};
+\node[cell,above=0.12cm of bsc] (bsc2) {L2: LAPDm, scheduling};
+\node[cell,above=0cm of bsc2]   (bsc1) {chuyển mạch kênh};
+% MSC
+\node[nod,minimum width=2.7cm] (msc) at (12.0,0) {MSC (CS)};
+\node[cell,above=0.12cm of msc] (msc1) {TDM switching};
+% links
+\draw[arr] (ms.east) -- (bts.west)  node[midway,above,font=\scriptsize\itshape,text=black!55] {Um};
+\draw[arr] (bts.east) -- (bsc.west) node[midway,above,font=\scriptsize\itshape,text=black!55] {Abis};
+\draw[arr] (bsc.east) -- (msc.west) node[midway,above,font=\scriptsize\itshape,text=black!55] {A};
+\end{tikzpicture}
+\caption{2G: L2 (LAPDm) trải từ MS tới BSC; không có IP; mỗi kênh ``chuyên dụng''.}
+\end{subfigure}
+
+\vspace{0.25cm}
+% ================= 3G =================
+\begin{subfigure}[b]{\textwidth}
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.4pt,minimum width=2.7cm,minimum height=0.46cm,align=center,font=\scriptsize,inner sep=1pt},
+  rrc/.style={cell,fill=lteorange!22},
+  nod/.style={rectangle,draw=black!65,fill=white,line width=0.7pt,rounded corners=2pt,align=center,font=\scriptsize\bfseries,minimum height=0.42cm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},line width=0.8pt,black!55}
+]
+% UE
+\node[nod,minimum width=2.7cm] (ue) at (0,0) {UE};
+\node[rrc,above=0.12cm of ue]  (ue3) {\textbf{RRC}};
+\node[cell,above=0cm of ue3]   (ue2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of ue2]   (ue1) {L1: WCDMA};
+% NodeB
+\node[nod,minimum width=2.7cm] (nb) at (4.0,0) {NodeB};
+\node[cell,above=0.12cm of nb] (nb1) {L1 WCDMA (+MAC-hs từ R5)};
+% RNC
+\node[nod,minimum width=2.7cm] (rnc) at (8.0,0) {RNC};
+\node[rrc,above=0.12cm of rnc] (rnc3) {\textbf{RRC} (tập trung!)};
+\node[cell,above=0cm of rnc3]  (rnc2) {PDCP/RLC/MAC-d};
+\node[cell,above=0cm of rnc2]  (rnc1) {chuyển mạch ATM};
+% SGSN/GGSN
+\node[nod,minimum width=2.7cm] (gsn) at (12.0,0) {SGSN / GGSN};
+\node[cell,above=0.12cm of gsn] (gsn1) {GTP / IP (PS domain)};
+% links
+\draw[arr] (ue.east) -- (nb.west) node[midway,above,font=\scriptsize\itshape,text=black!55] {Uu};
+\draw[arr] (nb.east) -- (rnc.west) node[midway,above,font=\scriptsize\itshape,text=black!55] {Iub};
+\draw[arr] (rnc.east) -- (gsn.west) node[midway,above,font=\scriptsize\itshape,text=black!55] {Iu};
+\end{tikzpicture}
+\caption{3G: \textbf{RRC (ô cam) nằm ở RNC} — NodeB chỉ là ``đài phát thông minh''; hai miền CS+PS.}
+\end{subfigure}
+
+\vspace{0.25cm}
+% ================= 4G =================
+\begin{subfigure}[b]{\textwidth}
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.4pt,minimum width=2.7cm,minimum height=0.46cm,align=center,font=\scriptsize,inner sep=1pt},
+  rrc/.style={cell,fill=lteorange!22},
+  lte/.style={cell,fill=ltegreen!12},
+  nod/.style={rectangle,draw=black!65,fill=white,line width=0.7pt,rounded corners=2pt,align=center,font=\scriptsize\bfseries,minimum height=0.42cm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},line width=0.8pt,black!55},
+  gone/.style={rectangle,draw=black!40,dashed,rounded corners=2pt,align=center,font=\scriptsize\itshape,text=black!50,minimum height=0.42cm,inner sep=2.5pt}
+]
+% UE
+\node[nod,minimum width=2.7cm] (ue) at (0,0) {UE};
+\node[cell,above=0.12cm of ue]  (ue4) {IP / \textbf{NAS} (tới MME)};
+\node[rrc,above=0cm of ue4]     (ue3) {\textbf{RRC}};
+\node[lte,above=0cm of ue3]     (ue2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of ue2]    (ue1) {L1: OFDMA/SC-FDMA};
+% eNodeB
+\node[nod,minimum width=2.7cm] (enb) at (4.0,0) {eNodeB};
+\node[rrc,above=0.12cm of enb]  (enb3) {\textbf{RRC} (xuống trạm gốc!)};
+\node[lte,above=0cm of enb3]    (enb2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of enb2]   (enb1) {L1: OFDMA/SC-FDMA};
+% empty controller column
+\node[gone,minimum width=2.7cm] (none) at (8.0,0) {không có node controller\\— kiến trúc phẳng —};
+% EPC
+\node[nod,minimum width=3.1cm] (epc) at (12.0,0) {EPC (SGW·PGW·MME)};
+\node[cell,above=0.12cm of epc,minimum width=3.1cm] (epc2) {SGW/PGW: GTP-U/IP};
+\node[cell,above=0cm of epc2,minimum width=3.1cm]   (epc1) {MME: NAS, S1-AP};
+% links
+\draw[arr] (ue.east) -- (enb.west) node[midway,above,font=\scriptsize\itshape,text=black!55] {Uu};
+\draw[arr] (enb.east) -- (none.west) node[midway,above,font=\scriptsize\itshape,text=black!40] {X2};
+\draw[arr] (enb.south) -- ++(0.35,-0.3) -| ($(epc.south)+(0,0)$)
+  node[pos=0.3,below,font=\scriptsize\itshape,text=black!55] {S1};
+\end{tikzpicture}
+\caption{4G: \textbf{RRC xuống eNodeB}, thêm PDCP rõ nét, cột controller biến mất; lõi là các node chuyển gói IP (GTP-U).}
+\end{subfigure}
+\caption{Chồng giao thức tại mỗi node qua ba thế hệ (đọc từ dưới lên: L1 → L2 → L3).
+Ô cam = lớp điều khiển vô tuyến RRC — ở 3G nằm ở RNC, ở 4G ``hạ'' xuống eNodeB;
+ô xanh lá = phần L2 LTE.}
+\label{fig:stack234}
+\end{figure}
+
+Điểm nhìn thấy ngay trên hình~\ref{fig:stack234}:
+\begin{itemize}
+  \item \textbf{2G → 3G → 4G}, ``trí tuệ'' vô tuyến (RRC, scheduler) lần lượt dời xuống
+        phía radio: BSC → RNC → eNodeB. LTE hoàn tất nốt bước mà HSDPA đã khởi đầu
+        (MAC-hs về NodeB từ R5).
+  \item IP chỉ xuất hiện ở UE và lõi mạng (bọc GTP-U); trong phần vô tuyến là các lớp
+        LTE riêng — mạng di động ``nối'' vào Internet đúng nghĩa ở 4G.
+\end{itemize}
+
+\subsection{Trọng tâm: đối chiếu chi tiết L1, L2, L3}
+\label{sec:cmp-layers}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.9cm}p{4.15cm}p{4.15cm}p{4.15cm}@{}}
+\toprule
+\textbf{L1} & \textbf{2G} & \textbf{3G} & \textbf{4G} \\
+\midrule
+Đa truy nhập & TDMA/FDMA & DS-CDMA & \textbf{OFDMA (DL) / SC-FDMA (UL)} \\
+Điều chế & GMSK (8PSK ở EDGE) & QPSK → 64QAM (HSPA+) & QPSK → 64QAM + \textbf{AMC} \\
+Băng kênh & 200 kHz & 5 MHz & \textbf{1.4--20 MHz linh hoạt} \\
+Đơn vị tài nguyên & khe 0.577 ms & frame 10 ms (2 ms ở HSDPA) & \textbf{PRB 180 kHz × 1 ms (TTI)} \\
+FEC & convolutional & turbo + convolutional & turbo + \textbf{HARQ hợp nhất} \\
+MIMO & --- & (chỉ HSPA+) & \textbf{2×2 -- 4×4} \\
+Peak DL & 9.6 kbps → 236 kbps & 384 kbps → 42 Mbps & \textbf{150--300 Mbps} (→1 Gbps với CA) \\
+Điểm yếu chính & kênh chuyên dụng, lãng phí phổ & near-far, kiểm soát công suất sống còn & (so với 5G: latency, băng tối đa 20 MHz) \\
+\bottomrule
+\end{tabular}
+\caption{Đối chiếu lớp vật lý L1 qua ba thế hệ (chi tiết LTE ở mục~\ref{sec:phy}).}
+\label{tab:cmp-l1}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.9cm}p{4.15cm}p{4.15cm}p{4.15cm}@{}}
+\toprule
+\textbf{L2} & \textbf{2G} & \textbf{3G} & \textbf{4G} \\
+\midrule
+MAC / scheduler & theo kênh chuyên dụng, lập lịch đơn giản & MAC-d tại RNC; MAC-hs về NodeB từ R5 (HSDPA) & \textbf{scheduler OFDMA tại eNodeB, mỗi 1 ms} (proportional fair) \\
+Retransmission & ARQ (LAPDm) & HARQ xuất hiện ở HSDPA; ARQ RLC AM & \textbf{HARQ MAC ~8 ms} + ARQ RLC chỉ ``vá'' phần sót \\
+Nén header & không & ROHC tuỳ chọn (từ R4/R5) & \textbf{ROHC tại PDCP} (40 → ~3 byte) \\
+Mã hoá & A5 (mức burst, L1) & f8 tại RLC/MAC; integrity f9 ở RRC & \textbf{PDCP: ciphering + integrity} \\
+Chế độ RLC & --- & TM/UM/AM & TM/UM/AM \\
+Điểm nhấn & đơn giản, latency cao & scheduler ``chạy'' dần về phía radio — mầm mống phẳng hoá & toàn bộ là \textbf{shared channel}, không kênh chuyên dụng \\
+\bottomrule
+\end{tabular}
+\caption{Đối chiếu lớp liên kết dữ liệu L2 qua ba thế hệ (chi tiết LTE ở mục~\ref{sec:link}).}
+\label{tab:cmp-l2}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.9cm}p{4.15cm}p{4.15cm}p{4.15cm}@{}}
+\toprule
+\textbf{L3} & \textbf{2G} & \textbf{3G} & \textbf{4G} \\
+\midrule
+Định danh / địa chỉ & IMSI/TMSI; thoại không qua IP & PDP context; IP do GGSN cấp & \textbf{IP tới tận UE}, định danh S-TMSI \\
+QoS & không (kênh thoại cố định) & QoS profile theo PDP & \textbf{EPS bearer + QCI} (GBR/non-GBR) \\
+Di chuyển (idle) & location area & routing area & \textbf{tracking area} \\
+Handover & qua BSC/MSC (CS) & SRNS relocation qua RNC & \textbf{X2, forward gói không mất} \\
+Thoại & CS qua MSC & CS qua MSC (IMS R5 chưa phổ biến) & \textbf{VoLTE} (CSFB khi cần) \\
+Tunnel lõi & mạch TDM & GTP (SGSN → GGSN) & \textbf{GTP-U: eNodeB → SGW → PGW} \\
+\bottomrule
+\end{tabular}
+\caption{Đối chiếu lớp mạng L3 qua ba thế hệ (chi tiết LTE ở mục~\ref{sec:net}).}
+\label{tab:cmp-l3}
+\end{table}
+
+\section{Hạn chế của 4G và 5G đã cân nhắc gì?}
+\label{sec:limit}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{6.0cm}X@{}}
+\toprule
+\textbf{Hạn chế của 4G LTE} & \textbf{5G giải quyết bằng} \\
+\midrule
+Latency user-plane 15--50 ms — chưa đủ cho xe tự lái, điều khiển công nghiệp &
+\textbf{URLLC} ~1 ms: mini-slot, TTI ngắn hơn, numerology linh hoạt (SCS 15→240 kHz) \\[2pt]
+Băng kênh tối đa 20 MHz, phổ chủ yếu dưới 6 GHz &
+mmWave (24--40 GHz) + carrier tới \textbf{400 MHz} \\[2pt]
+$\sim$10$^5$ thiết bị/km² — quá ít cho IoT quy mô lớn &
+\textbf{mMTC} tới 10$^6$ thiết bị/km² (NB-IoT/eMTC làm cầu nối từ LTE) \\[2pt]
+Một khuôn cho mọi dịch vụ (thoại/web/video cùng cơ chế) &
+Ba nhóm use case tách bạch: \textbf{eMBB / URLLC / mMTC} \\[2pt]
+EPC vẫn tương đối tập trung, khó ``cắt riêng'' cho từng dịch vụ/khách hàng &
+\textbf{5GC} (core cloud-native, SBA) + \textbf{network slicing} + \textbf{MEC} —
+đúng các xu hướng SDN/NFV/MEC/slicing đã nêu ở buổi tổng quan \\[2pt]
+Peak ~1 Gbps (LTE-A) chưa đạt ``Gbps everywhere'' &
+eMBB tới 10--20 Gbps đỉnh, trải nghiệm băng rộng đồng nhất \\
+
+\bottomrule
+\end{tabularx}
+\caption{Sáu hạn chế chính của 4G và cách 5G xử lý (tổng hợp từ
+\cite{itu2020,dahlman2014,gsma2025}).}
+\label{tab:5g}
+\end{table}
+
+Nhận xét kết: \emph{mỗi hạn chế của 4G trở thành một yêu cầu thiết kế của 5G}. Điều này
+phản chiếu quy luật của cả ngành: mỗi thế hệ sinh ra để chữa ``bệnh'' của thế hệ trước —
+2G-digit hoá thoại, 3G mang dữ liệu vào di động, 4G gộp tất cả về IP và phẳng hoá, 5G
+phân hoá theo loại dịch vụ và đưa mạng lên cloud.
+
+\section{Kết luận}
+\label{sec:conclusion}
+
+Ba điểm mang về:
+\begin{enumerate}
+  \item \textbf{4G = all-IP + kiến trúc phẳng}: bỏ CS domain; RNC ``biến mất'' vào
+        eNodeB; lõi mạng EPC chỉ là các node chuyển gói IP (MME điều khiển, SGW/PGW
+        chuyển tải, HSS database).
+  \item \textbf{Lớp vật lý là nơi cuộc cách mạng diễn ra}: TDMA → CDMA → OFDMA +
+        SC-FDMA (uplink tiết kiệm pin), resource grid 1~ms, AMC + MIMO — chính là các
+        kỹ thuật ``đa truy nhập'' và ``rate adaptation'' đã học ở khung lý thuyết, đẩy
+        tới giới hạn.
+  \item \textbf{Hạn chế của 4G = đặc tả yêu cầu của 5G}: latency, mật độ thiết bị, tính
+        linh hoạt dịch vụ — các lỗ hổng này định hình eMBB/URLLC/mMTC và 5GC slicing.
+\end{enumerate}

@@ -1,0 +1,56 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  cell/.style={rectangle,draw=black!50,line width=0.4pt,minimum width=2.15cm,minimum height=0.42cm,align=center,font=\tiny,inner sep=1pt},
+  rrc/.style={cell,fill=lteorange!25},
+  lte/.style={cell,fill=ltegreen!15},
+  nod/.style={rectangle,draw=black!65,fill=white,line width=0.7pt,rounded corners=2pt,align=center,font=\tiny\bfseries,minimum height=0.38cm,inner sep=2pt},
+  arr/.style={-{Stealth[length=1.8mm]},line width=0.7pt,black!55}
+]
+\node[font=\scriptsize\bfseries,text=black!60] at (-2.3,0.7) {3G};
+\node[nod,minimum width=2.15cm] (ue3) at (0,0) {UE};
+\node[rrc,above=0.1cm of ue3]  (ue3rrc) {RRC};
+\node[cell,above=0cm of ue3rrc](ue3l2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of ue3l2] (ue3l1) {L1: WCDMA};
+\node[nod,minimum width=2.15cm] (nb) at (3.1,0) {NodeB};
+\node[cell,above=0.1cm of nb]  (nbl1) {L1 WCDMA};
+\node[nod,minimum width=2.15cm,draw=ltered!75,line width=1.1pt] (rnc) at (6.2,0) {RNC};
+\node[rrc,above=0.1cm of rnc]  (rncrrc) {\textbf{RRC}};
+\node[cell,above=0cm of rncrrc](rncl2) {PDCP/RLC/MAC};
+\draw[arr] (ue3)--(nb); \draw[arr] (nb)--(rnc);
+\node[font=\tiny\itshape,text=ltered] at (6.2,-0.55) {RRC ở controller tập trung};
+\node[font=\large,text=ltegreen!70!black] at (8.6,0.6) {$\Longrightarrow$};
+\node[font=\tiny\itshape,text=ltegreen!60!black,align=center] at (8.6,0.05) {LTE\\(phẳng hoá)};
+\node[font=\scriptsize\bfseries,text=black!60] at (-2.3,-2.5) {4G};
+\node[nod,minimum width=2.15cm] (ue4) at (0,-2.9) {UE};
+\node[cell,above=0.1cm of ue4]  (ue4nas) {IP / NAS};
+\node[rrc,above=0cm of ue4nas]  (ue4rrc) {RRC};
+\node[lte,above=0cm of ue4rrc]  (ue4l2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of ue4l2]  (ue4l1) {L1: OFDMA/SC-FDMA};
+\node[nod,minimum width=2.15cm,draw=ltegreen,line width=1.1pt] (enb) at (3.1,-2.9) {eNodeB};
+\node[rrc,above=0.1cm of enb]   (enbrrc) {\textbf{RRC}};
+\node[lte,above=0cm of enbrrc]  (enbl2) {PDCP/RLC/MAC};
+\node[cell,above=0cm of enbl2]  (enbl1) {L1: OFDMA/SC-FDMA};
+\draw[arr] (ue4)--(enb);
+\node[font=\tiny\itshape,text=ltegreen!60!black] at (3.1,-3.45) {RRC về ngay trạm gốc};
+\node[nod,minimum width=2.5cm] (epc) at (6.2,-2.9) {EPC};
+\node[cell,above=0.1cm of epc,minimum width=2.5cm] (epc2) {SGW/PGW: GTP-U};
+\node[cell,above=0cm of epc2,minimum width=2.5cm] (epc1) {MME: NAS, S1-AP};
+\draw[arr] (enb.east) -- (epc.west) node[midway,above,font=\tiny\itshape] {S1};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  dom/.style={rectangle,rounded corners=3pt,draw=black!50,minimum height=0.8cm,align=center,font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]},line width=1.0pt}
+]
+\node[dom,minimum width=3.6cm,fill=ltered!8] (cs2) at (0,1.2) {2G: CS domain\\(thoại)};
+\node[dom,minimum width=3.6cm,fill=graybox] (ps2) at (0,0) {2G: PS vá thêm\\(GPRS/EDGE)};
+\node[dom,minimum width=3.6cm,fill=ltered!8] (cs3) at (0,-1.15) {3G: CS domain\\(thoại)};
+\node[dom,minimum width=3.6cm,fill=graybox] (ps3) at (0,-2.35) {3G: PS domain\\(data)};
+\node[dom,minimum width=3.9cm,fill=ltegreen!12,draw=ltegreen,line width=1.1pt] (ip4) at (0,-3.5) {\textbf{4G: all-IP} — thoại = VoLTE\\(chỉ còn PS)};
+\draw[arr] (cs2.south) -- (ps2.north);
+\draw[arr] (cs3.south) -- (ps3.north);
+\draw[arr,ltegreen!70!black] (ps3.south) -- (ip4.north);
+\draw[arr,ltered!60!black] (cs3.west) -- ++(-0.45,0) |- (ip4.west) node[pos=0.4,left,font=\tiny\itshape,text=ltered!70!black] {CS bị bỏ hẳn};
+\end{tikzpicture}
+\end{document}

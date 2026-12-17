@@ -1,0 +1,121 @@
+% ============================================================
+% PART 4 — Chồng giao thức tại mỗi node (plan: P4)
+% ============================================================
+\section{Chồng giao thức tại mỗi node}
+\label{sec:stack}
+
+\subsection{Hai mặt phẳng: user plane và control plane}
+\label{sec:stack-planes}
+
+Chồng giao thức LTE chia làm hai mặt phẳng:
+\begin{itemize}
+  \item \textbf{User plane}: đường đi của \emph{dữ liệu} người dùng (gói IP).
+  \item \textbf{Control plane}: tín hiệu \emph{điều khiển} (thiết lập bearer, di chuyển, paging).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  layer/.style={rectangle,draw=black!50,minimum width=2.7cm,minimum height=0.72cm,align=center,font=\small},
+  up/.style={layer,fill=lteblue!10},
+  cp/.style={layer,fill=lteorange!10},
+  gw/.style={rectangle,draw=black!50,fill=graybox,minimum width=2.7cm,minimum height=0.72cm,align=center,font=\small},
+  colhead/.style={font=\small\bfseries,text=black!70,align=center}
+]
+% ---- column headers
+\node[colhead] (hu) at (0,4.05) {UE / eNodeB};
+\node[colhead] at (3.1,4.05) {SGW / PGW};
+\node[colhead] at (6.2,4.05) {MME};
+
+% ==== UE / eNodeB column
+\node[gw] (ip) at (0,3.4) {IP};
+\node[gw] (gtpu) at (3.1,3.4) {GTP-U};
+\node[gw] (nas) at (6.2,3.4) {NAS};
+\node[up] (pdcp) at (0,2.6) {PDCP};
+\node[up] (rlc)  at (0,1.8) {RLC};
+\node[up] (mac)  at (0,1.0) {MAC};
+\node[up] (phy)  at (0,0.2) {PHY};
+\node[gw] (l2sgw) at (3.1,2.6) {UDP};
+\node[gw] (l1sgw) at (3.1,1.8) {IP};
+\node[gw] (l0sgw) at (3.1,1.0) {L2/L1 (transport)};
+\node[gw] (s1ap) at (6.2,2.6) {S1-AP};
+\node[gw] (s1ip) at (6.2,1.8) {SCTP/IP};
+
+% lines UE/eNB
+\draw[black!45,line width=0.7pt] (ip) -- (pdcp);
+\draw[black!45,line width=0.7pt] (pdcp) -- (rlc);
+\draw[black!45,line width=0.7pt] (rlc) -- (mac);
+\draw[black!45,line width=0.7pt] (mac) -- (phy);
+\draw[black!45,line width=0.7pt] (gtpu) -- (l2sgw);
+\draw[black!45,line width=0.7pt] (l2sgw) -- (l1sgw);
+\draw[black!45,line width=0.7pt] (l1sgw) -- (l0sgw);
+\draw[black!45,line width=0.7pt] (s1ap) -- (s1ip);
+
+% peer protocols (dashed horizontal)
+\draw[dashed,black!40] (ip) -- (gtpu);
+\draw[dashed,black!40] (nas) -- (s1ap);
+
+% frame around radio stack
+\begin{scope}[on background layer]
+\node[fit=(pdcp)(phy),inner sep=5pt,draw=ltegreen!60,rounded corners=3pt] (fitradio) {};
+\node[font=\scriptsize\bfseries,text=ltegreen,below=0.02cm of fitradio] {Phần vô tuyến LTE};
+\end{scope}
+\end{tikzpicture}
+\caption{Chồng giao thức LTE theo từng node: phần vô tuyến (PDCP→PHY) nằm ở UE và eNodeB;
+trong lõi mạng, gói IP được bọc trong GTP-U/UDP/IP khi đi từ eNodeB qua SGW tới PGW;
+NAS chạy giữa UE và MME (tín hiệu điều khiển cấp cao).}
+\label{fig:stack}
+\end{figure}
+
+\subsection{Chức năng từng lớp}
+\label{sec:stack-layers}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lp{7.2cm}p{4.4cm}@{}}
+\toprule
+\textbf{Lớp} & \textbf{Vai trò chính} & \textbf{Tương ứng OSI / ghi chú} \\
+\midrule
+NAS & Tín hiệu giữa UE và MME: attach, bearer setup, tracking area update, paging & Trên L3, xuyên qua radio access \\
+RRC & Điều khiển vô tuyến: System Information, thiết lập/kết thúc RRC connection, paging, handover, đo đạc & ``L3 của phần vô tuyến'' \\
+PDCP & Nén header (ROHC), mã hoá (ciphering), integrity (chỉ control plane), bảo đảm thứ tự gói & Đỉnh của L2 \\
+RLC & Segmentation/reassembly, ARQ (chế độ AM), 3 chế độ TM/UM/AM & Giữa L2 \\
+MAC & Scheduling, HARQ, random access, mux/demux của logical channels & Đáy của L2 \\
+PHY & Điều chế/giải điều chế, OFDMA, MIMO, FEC (turbo code), đo SNR & L1 \\
+\bottomrule
+\end{tabular}
+\caption{Chức năng từng lớp (tổng hợp từ \cite{ts36300,ts36321,ts36323,dahlman2014}).}
+\label{tab:layers}
+\end{table}
+
+\subsection{Chồng giao thức tại từng node — tóm tắt}
+\label{sec:stack-nodes}
+
+\begin{itemize}
+  \item \textbf{UE}: IP → PDCP → RLC → MAC → PHY (user plane); NAS + RRC (control plane).
+  \item \textbf{eNodeB}: PHY đáy; PDCP/RLC/MAC + RRC — khác biệt lớn so với 3G, khi RRC
+        từng nằm ở RNC (controller tập trung).
+  \item \textbf{SGW/PGW}: không có lớp vô tuyến; chỉ chuyển gói IP bọc GTP-U/UDP/IP.
+  \item \textbf{MME}: chỉ control plane: NAS với UE, S1-AP với eNodeB.
+\end{itemize}
+
+\subsection{Đối chiếu với mô hình OSI (đã học)}
+\label{sec:stack-osi}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llp{6.4cm}@{}}
+\toprule
+\textbf{OSI} & \textbf{LTE} & \textbf{Nhận xét} \\
+\midrule
+L1 vật lý & PHY & OFDMA/SC-FDMA, MIMO, FEC, điều chế thích ứng \\
+L2 liên kết dữ liệu & MAC, RLC, PDCP & MAC≈quản lý truy nhập+HARQ; RLC≈ARQ; PDCP≈nén header+mã hoá \\
+L3 mạng & RRC (điều khiển vô tuyến), IP, GTP & RRC là ``L3 của phần vô tuyến''; IP/GTP là L3 thực sự của dữ liệu \\
+Trên L3 & NAS (UE--MME) & Tín hiệu quản lý di chuyển/thuê bao, không có tương đương OSI thuần \\
+\bottomrule
+\end{tabular}
+\caption{Đối chiếu chồng giao thức LTE với mô hình OSI.}
+\label{tab:osi}
+\end{table}

@@ -1,0 +1,36 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  seg/.style={rectangle,draw=black!50,rounded corners=3pt,minimum height=0.8cm,align=center,font=\small,inner sep=3pt},
+  bear/.style={-{Stealth[length=2.4mm]},line width=1.4pt}
+]
+\node[seg,minimum width=1.5cm] (ue) at (0,0) {UE};
+\node[seg,minimum width=2.0cm] (enb) at (3.1,0) {eNodeB};
+\node[seg,minimum width=1.5cm] (sgw) at (6.2,0) {SGW};
+\node[seg,minimum width=1.5cm] (pgw) at (8.8,0) {PGW};
+\node[seg,minimum width=2.0cm,draw=black!40,fill=black!4] (net) at (11.8,0) {Internet};
+\draw[bear,lteblue!85] (ue.east) -- (enb.west) node[midway,above,font=\scriptsize,text=lteblue] {\textbf{radio}} node[midway,below,font=\scriptsize,text=lteblue] {\textbf{bearer}};
+\draw[bear,ltered!75] (enb.east) -- (sgw.west) node[midway,above,font=\scriptsize,text=ltered!70!black] {\textbf{S1 bearer}};
+\draw[bear,lteorange!90!black] (sgw.east) -- (pgw.west) node[midway,above,font=\scriptsize,text=lteorange!70!black] {\textbf{S5/S8}};
+\draw[ltegreen!80!black,line width=1.1pt] ($(ue.north)+(0,0.95)$) -- ($(pgw.north)+(0,0.95)$);
+\draw[ltegreen!80!black,line width=1.1pt] ($(ue.north)+(0,0.95)$) -- (ue.north);
+\draw[ltegreen!80!black,line width=1.1pt] ($(pgw.north)+(0,0.95)$) -- (pgw.north);
+\node[font=\scriptsize\bfseries,text=ltegreen!60!black, below] at ($(ue.north)!0.5!(pgw.north)+(0,0.8)$)
+  {EPS bearer (UE → PGW)};
+\end{tikzpicture}
+\end{document}

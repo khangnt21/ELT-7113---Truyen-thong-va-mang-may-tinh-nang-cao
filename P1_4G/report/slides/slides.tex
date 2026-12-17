@@ -1,0 +1,84 @@
+% !TEX program = xelatex
+% ============================================================
+% Slides: Mạng 4G (LTE) — ELT 7113
+% Theo plan notes.md mục 1.5 (S1–S14, nhóm A/B/C, ~15 phút)
+% Nền nội dung: report.pdf (cùng thư mục cha /report)
+% Compile: xelatex slides.tex (chạy 2 lần)
+% ============================================================
+\documentclass[11pt,aspectratio=169]{beamer}
+
+% ---------- Font ----------
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% ---------- Vẽ & bảng ----------
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+% ---------- Bảng màu (đồng bộ report) ----------
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+
+% ---------- Theme ----------
+\usetheme{default}
+\useinnertheme{rectangles}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=uetc}
+\setbeamercolor{frametitle}{fg=white,bg=uetc}
+\setbeamercolor{title}{fg=white,bg=uetc}
+\setbeamercolor{block title}{fg=white,bg=uetc}
+\setbeamercolor{block body}{fg=black,bg=graybox}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{itemize item}{\color{uetc}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{ltegreen}--}
+
+% footline gọn
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{black!45}4G LTE — ELT 7113\quad
+  \insertframenumber\,/\,\inserttotalframenumber}\hspace{10pt}\vskip3pt}
+
+% tag người trình bày + thời lượng (góc phải trên mỗi slide)
+\newcommand{\ptag}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east,fill=ltegreen,text=white,rounded corners=3pt,
+      font=\scriptsize\bfseries,inner sep=4pt]
+  at ([xshift=-3pt,yshift=-3pt]current page.north east) {#1\,\textbullet\,#2};
+\end{tikzpicture}}
+
+% dòng dẫn chuyển người
+\newcommand{\handover}[1]{%
+\vskip2mm
+\centering{\small\itshape\textcolor{ltegreen}{#1}}}
+
+\title{Mạng 4G (LTE)}
+\subtitle{Chuẩn giao thức \textbullet\ Kiến trúc mạng \textbullet\ Chồng giao thức tại mỗi node}
+\author{Nhóm 1}
+\institute{ELT 7113 — Truyền thông và mạng máy tính nâng cao}
+\date{Hà Nội, 12/2026}
+
+% ============================================================
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\input{sA}
+\input{sB}
+\input{sC}
+
+\appendix
+\input{sBackup}
+
+\end{document}

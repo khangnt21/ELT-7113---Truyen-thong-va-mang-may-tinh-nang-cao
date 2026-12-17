@@ -1,0 +1,57 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  ue/.style={rectangle,rounded corners=4pt,draw=black!55,fill=graybox,minimum width=1.4cm,minimum height=0.9cm,align=center,font=\small},
+  enb/.style={rectangle,rounded corners=4pt,draw=ltegreen,fill=ltegreen!10,minimum width=2.2cm,minimum height=1.0cm,align=center,font=\small,line width=1.1pt},
+  core/.style={rectangle,rounded corners=4pt,draw=uetc,fill=uetc!8,minimum width=1.7cm,minimum height=0.9cm,align=center,font=\small},
+  inet/.style={rectangle,rounded corners=4pt,draw=black!40,fill=black!4,minimum width=2.3cm,minimum height=0.9cm,align=center,font=\small},
+  pl/.style={-{Stealth[length=2.4mm]},line width=1.0pt,black!65},
+  ctr/.style={-{Stealth[length=2.4mm]},line width=0.9pt,black!45,dashed}
+]
+\node[ue] (ue1) {UE};
+\node[ue,right=2.0cm of ue1] (ue2) {UE};
+\node[enb,below=1.0cm of ue1,xshift=0.62cm] (enb1) {eNodeB A};
+\node[enb,below=1.0cm of ue2,xshift=0.62cm] (enb2) {eNodeB B};
+\draw[pl] (ue1.south) -- (enb1.140);
+\draw[pl] (ue2.south) -- (enb2.140);
+\draw[pl] (enb1) -- (enb2) node[midway,above,font=\scriptsize\itshape] {X2};
+\node[core,below=1.55cm of enb1] (mme) {MME};
+\node[core,right=0.8cm of mme] (sgw) {SGW};
+\node[core,right=0.8cm of sgw] (pgw) {PGW};
+\node[core,right=0.8cm of pgw] (pcrf) {PCRF};
+\node[core,left=0.8cm of mme,minimum width=1.4cm] (hss) {HSS};
+\draw[ctr] (enb1.south) -- ++(0,-0.45) -| (mme.north);
+\draw[pl] (enb1.south) -- ++(0,-0.45) -| (sgw.north);
+\draw[pl] (enb2.south) -- ++(0,-0.45) -| (sgw.north);
+\node[font=\scriptsize\itshape,text=black!45] at ($(enb1.south)+(-0.6,-0.85)$) {S1-MME};
+\node[font=\scriptsize\itshape,text=black!45] at ($(enb1.south)+(1.2,-0.65)$) {S1-U};
+\draw[ctr] (hss.east) -- (mme.west) node[midway,above,font=\scriptsize\itshape] {S6a};
+\draw[ctr] (mme.east) -- (sgw.west) node[midway,above,font=\scriptsize\itshape] {S11};
+\draw[ctr] (pgw.east) -- (pcrf.west) node[midway,above,font=\scriptsize\itshape] {Gx};
+\node[inet,below=1.4cm of pgw] (inet) {Internet / IMS};
+\draw[pl] (pgw) -- (inet) node[midway,right,font=\scriptsize\itshape] {SGi};
+\begin{scope}[on background layer]
+\node[fit=(ue1)(ue2),inner sep=5pt,draw=black!30,rounded corners=4pt] (fitue) {};
+\node[font=\scriptsize\bfseries,text=black!55,above=0.12cm of fitue] {Người dùng};
+\node[fit=(enb1)(enb2),inner sep=6pt,draw=ltegreen!60,rounded corners=4pt] (fitran) {};
+\node[fit=(hss)(pcrf),inner sep=8pt,draw=uetc!55,rounded corners=4pt] (fitcore) {};
+\end{scope}
+\node[font=\scriptsize\bfseries,text=ltegreen,rotate=90,anchor=south] at ($(fitran.west)+(-0.12,0)$) {E-UTRAN};
+\node[font=\scriptsize\bfseries,text=uetc,rotate=90,anchor=south] at ($(fitcore.west)+(-0.12,0)$) {EPC};
+\end{tikzpicture}
+\end{document}

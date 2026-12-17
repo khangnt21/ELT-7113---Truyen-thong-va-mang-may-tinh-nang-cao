@@ -1,0 +1,36 @@
+PWD c:\Users\Khang\Documents\..UET\5. Master\ELT 7113 - Truyen thong va mang may tinh nang cao\report\slides\pptx\figs
+INPUT C:\Users\Khang\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
+INPUT c:\Users\Khang\Documents\..UET\5. Master\ELT 7113 - Truyen thong va mang may tinh nang cao\report\slides\pptx\figs\fig03_csps.tex
+OUTPUT fig03_csps.log
+INPUT D:\MiKTeX\tex\latex\standalone\standalone.cls
+INPUT D:\MiKTeX\tex\latex\standalone\standalone.cls
+INPUT D:\MiKTeX\tex\latex\tools\shellesc.sty
+INPUT D:\MiKTeX\tex\latex\tools\shellesc.sty
+INPUT D:\MiKTeX\tex\latex\tools\shellesc.sty
+INPUT D:\MiKTeX\tex\generic\iftex\ifluatex.sty
+INPUT D:\MiKTeX\tex\generic\iftex\ifluatex.sty
+INPUT D:\MiKTeX\tex\generic\iftex\ifluatex.sty
+INPUT D:\MiKTeX\tex\generic\iftex\iftex.sty
+INPUT D:\MiKTeX\tex\generic\iftex\iftex.sty
+INPUT D:\MiKTeX\tex\latex\xkeyval\xkeyval.sty
+INPUT D:\MiKTeX\tex\latex\xkeyval\xkeyval.sty
+INPUT D:\MiKTeX\tex\generic\xkeyval\xkeyval.tex
+INPUT D:\MiKTeX\tex\generic\xkeyval\xkvutils.tex
+INPUT D:\MiKTeX\tex\generic\xkeyval\keyval.tex
+INPUT D:\MiKTeX\tex\latex\standalone\standalone.cfg
+INPUT D:\MiKTeX\tex\latex\standalone\standalone.cfg
+INPUT D:\MiKTeX\tex\latex\standalone\standalone.cfg
+INPUT D:\MiKTeX\tex\latex\preview\preview.sty
+INPUT D:\MiKTeX\tex\latex\base\article.cls
+INPUT D:\MiKTeX\tex\latex\base\article.cls
+INPUT D:\MiKTeX\tex\latex\base\size10.clo
+INPUT D:\MiKTeX\tex\latex\base\size10.clo
+INPUT D:\MiKTeX\tex\latex\base\size10.clo
+INPUT D:\MiKTeX\tex\latex\fontspec\fontspec.sty
+INPUT D:\MiKTeX\tex\latex\fontspec\fontspec.sty
+INPUT D:\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+INPUT D:\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+INPUT D:\MiKTeX\tex\latex\l3kernel\expl3.sty
+INPUT D:\MiKTeX\tex\latex\l3kernel\expl3.sty
+INPUT D:\MiKTeX\tex\latex\l3backend\l3backend-pdftex.def
+INPUT D:\MiKTeX\tex\latex\l3backend\l3backend-pdftex.def

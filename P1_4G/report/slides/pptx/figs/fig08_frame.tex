@@ -1,0 +1,38 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[table,dvipsnames]{xcolor}
+\definecolor{uetc}{RGB}{0,82,155}
+\definecolor{ltegreen}{RGB}{0,120,60}
+\definecolor{lteblue}{RGB}{20,90,160}
+\definecolor{lteorange}{RGB}{210,110,20}
+\definecolor{ltered}{RGB}{180,40,40}
+\definecolor{graybox}{RGB}{242,242,242}
+\begin{document}
+
+\begin{tikzpicture}[
+  sbox/.style={rectangle,draw=black!50,line width=0.6pt,minimum width=1.14cm,minimum height=0.78cm,align=center,font=\scriptsize,inner sep=1pt},
+  slot/.style={rectangle,draw=black!45,line width=0.5pt,minimum height=0.55cm,align=center,font=\tiny,inner sep=1pt},
+  lbl/.style={font=\scriptsize\itshape,text=black!60}
+]
+\node[lbl,anchor=west] at (0,1.6) {radio frame — 10 ms};
+\foreach \i in {0,...,9} {
+  \node[sbox,fill=uetc!12] (sf\i) at (0.67+\i*1.18,0.9) {sf \i\\1 ms};
+}
+\draw[black!55,line width=0.9pt] (0.1,0.48) rectangle (12.1,1.3);
+\draw[-{Stealth[length=2.2mm]},black!55,line width=0.9pt] (1.85,0.48) -- (1.85,-0.25)
+  node[midway,right,font=\scriptsize\itshape,text=black!55] {phóng to};
+\node[slot,minimum width=5.7cm,fill=ltegreen!14] (sl0) at (3.1,-0.68) {slot 0 — 0.5 ms};
+\node[slot,minimum width=5.7cm,fill=ltegreen!14] (sl1) at (9.0,-0.68) {slot 1 — 0.5 ms};
+\draw[black!45,line width=0.5pt] (0.2,-0.97) rectangle (11.9,-0.39);
+\foreach \i in {1,...,6} {
+  \draw[black!45,line width=0.4pt] ($(sl0.south west)+(\i*0.814,0)$) -- ($(sl0.north west)+(\i*0.814,0)$);
+}
+\node[lbl,font=\tiny] at (3.1,-1.25) {7 ký hiệu OFDM (CP thường)};
+\end{tikzpicture}
+\end{document}

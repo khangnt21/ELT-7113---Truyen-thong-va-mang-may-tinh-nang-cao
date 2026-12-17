@@ -1,0 +1,142 @@
+% ============================================================
+% PART 3 — Kiến trúc mạng 4G (plan: P3)
+% ============================================================
+\section{Kiến trúc mạng 4G}
+\label{sec:arch}
+
+\subsection{Sơ đồ tổng thể: E-UTRAN + EPC}
+\label{sec:arch-overview}
+
+Mạng 4G gồm hai miền:
+\begin{itemize}
+  \item \textbf{E-UTRAN} (Evolved Universal Terrestrial Radio Access Network) — mạng
+        truy nhập vô tuyến, chỉ gồm \emph{một} loại node duy nhất: \textbf{eNodeB}.
+  \item \textbf{EPC} (Evolved Packet Core) — lõi mạng gói all-IP, gồm MME, SGW, PGW, HSS.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  ue/.style={rectangle,rounded corners=4pt,draw=black!55,fill=graybox,minimum width=1.5cm,minimum height=0.95cm,align=center,font=\small},
+  enb/.style={rectangle,rounded corners=4pt,draw=ltegreen,fill=ltegreen!10,minimum width=2.3cm,minimum height=1.05cm,align=center,font=\small,line width=1.1pt},
+  core/.style={rectangle,rounded corners=4pt,draw=uetc,fill=uetc!8,minimum width=1.8cm,minimum height=0.95cm,align=center,font=\small},
+  inet/.style={rectangle,rounded corners=4pt,draw=black!40,fill=black!4,minimum width=2.4cm,minimum height=0.95cm,align=center,font=\small},
+  pl/.style={-{Stealth[length=2.4mm]},line width=1.0pt,black!65},
+  ctr/.style={-{Stealth[length=2.4mm]},line width=0.9pt,black!45,dashed}
+]
+% UE
+\node[ue] (ue1) {UE};
+\node[ue,right=2.1cm of ue1] (ue2) {UE};
+% eNodeBs
+\node[enb,below=1.15cm of ue1,xshift=1.05cm] (enb1) {eNodeB A};
+\node[enb,below=1.15cm of ue2,xshift=1.05cm] (enb2) {eNodeB B};
+% links Uu
+\draw[pl] (ue1.south) -- (enb1.140);
+\draw[pl] (ue2.south) -- (enb2.140);
+% X2
+\draw[pl] (enb1) -- (enb2) node[midway,above,font=\scriptsize\itshape] {X2};
+% EPC boxes
+\node[core,below=1.9cm of enb1,xshift=-0.15cm] (mme) {MME};
+\node[core,right=0.85cm of mme] (sgw) {SGW};
+\node[core,right=0.85cm of sgw] (pgw) {PGW};
+\node[core,right=0.85cm of pgw] (pcrf) {PCRF};
+\node[core,left=0.85cm of mme,minimum width=1.5cm] (hss) {HSS};
+% S1 lines
+\draw[ctr] (enb1.south) -- ++(0,-0.5) -| (mme.north);
+\draw[pl] (enb1.south) -- ++(0,-0.5) -| (sgw.north);
+\draw[pl] (enb2.south) -- ++(0,-0.5) -| (sgw.north);
+\node[font=\scriptsize\itshape,text=black!45] at ($(enb1.south)+(-0.62,-0.28)$) {S1-MME};
+\node[font=\scriptsize\itshape,text=black!45] at ($(enb1.south)+(0.62,-0.28)$) {S1-U};
+% HSS link
+\draw[ctr] (hss.east) -- (mme.west) node[midway,above,font=\scriptsize\itshape] {S6a};
+% S11 MME-SGW
+\draw[ctr] (mme.east) -- (sgw.west) node[midway,above,font=\scriptsize\itshape] {S11};
+% Gx PCRF
+\draw[ctr] (pgw.east) -- (pcrf.west) node[midway,above,font=\scriptsize\itshape] {Gx};
+% Internet
+\node[inet,below=1.6cm of pgw] (inet) {Internet / IMS};
+\draw[pl] (pgw) -- (inet) node[midway,right,font=\scriptsize\itshape] {SGi};
+% background boxes
+\begin{scope}[on background layer]
+\node[fit=(ue1)(ue2),inner sep=6pt,draw=black!30,rounded corners=4pt] (fitue) {};
+\node[font=\scriptsize\bfseries,text=black!55,above=0.15cm of fitue] {Người dùng};
+\node[fit=(enb1)(enb2),inner sep=7pt,draw=ltegreen!60,rounded corners=4pt] (fitran) {};
+\node[fit=(hss)(pcrf),inner sep=9pt,draw=uetc!55,rounded corners=4pt] (fitcore) {};
+\end{scope}
+% group labels (rotated, bên trái từng khối)
+\node[font=\scriptsize\bfseries,text=ltegreen,rotate=90,anchor=south] at ($(fitran.west)+(-0.14,0)$) {E-UTRAN — mạng truy nhập};
+\node[font=\scriptsize\bfseries,text=uetc,rotate=90,anchor=south] at ($(fitcore.west)+(-0.14,0)$) {EPC — lõi mạng gói};
+% Uu label
+\node[font=\scriptsize\itshape,text=black!55] at ($(ue1.south)!0.5!(enb1.140)+(-0.55cm,0.1cm)$) {Uu};
+\end{tikzpicture}
+\caption{Kiến trúc 4G: E-UTRAN chỉ gồm eNodeB; EPC gồm MME (điều khiển), SGW/PGW (user
+plane), HSS (cơ sở dữ liệu thuê bao), PCRF (chính sách QoS/tính cước). Nét liền: user
+plane; nét đứt: control plane.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Vai trò từng node}
+\label{sec:arch-nodes}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.3cm}p{6.2cm}p{4.6cm}@{}}
+\toprule
+\textbf{Node} & \textbf{Vai trò chính} & \textbf{Tương đương thế hệ trước} \\
+\midrule
+UE & Thiết bị người dùng + USIM (thẻ SIM) & MS của 2G/3G \\
+eNodeB & Toàn bộ chức năng vô tuyến: điều chế, scheduler, HARQ, handover, RRC & BTS + BSC (2G); NodeB + phần lớn RNC (3G) \\
+MME & Điều khiển di chuyển, paging, thiết lập bearer, xác thực, chọn SGW/PGW & Phần điều khiển của SGSN (3G) \\
+SGW & Anchor user-plane trong lõi, định tuyến gói khi UE di chuyển & Phần user-plane của SGSN \\
+PGW & Cổng ra Internet/IMS, cấp IP, chính sách + charging & GGSN (3G) \\
+HSS & CSDL thuê bao, khóa xác thực & HLR (2G/3G) \\
+PCRF & Chính sách QoS + quy tắc tính cước (nối PGW qua Gx) & --- (mới của EPS) \\
+\bottomrule
+\end{tabular}
+\caption{Vai trò các node của mạng 4G và tương quan với 2G/3G \cite{ts23401,dahlman2014}.}
+\label{tab:nodes}
+\end{table}
+
+\subsection{Kiến trúc phẳng — khác biệt cốt lõi với 2G/3G}
+\label{sec:arch-flat}
+
+So với 3G, toàn bộ chức năng của RNC được ``hấp thụ'' vào eNodeB: scheduler, handover,
+HARQ, RRC — mọi quyết định về vô tuyến giờ nằm ngay tại trạm gốc, sát máy phát, được ra
+theo từng millisecond mà không phải hỏi controller tập trung. Hệ quả:
+\begin{itemize}
+  \item \textbf{Latency giảm}: gói không phải qua bước trung gian RNC (3G: NodeB→RNC→lõi).
+  \item \textbf{Handover nhanh}: eNodeB cũ--mới bàn bạc trực tiếp qua giao diện \textbf{X2},
+        không vòng qua lõi mạng.
+  \item \textbf{Mở rộng dễ}: thêm cell mới không cần nâng cấp controller tập trung.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Chuỗi node truy nhập} & \textbf{``Bộ não'' nằm ở} \\
+\midrule
+2G & BTS $\to$ BSC $\to$ MSC & BSC (tập trung) \\
+3G & NodeB $\to$ RNC $\to$ SGSN/MSC & RNC (vẫn tập trung) \\
+4G & \textbf{eNodeB} $\to$ EPC & ngay tại eNodeB (phẳng) \\
+\bottomrule
+\end{tabular}
+\caption{Tiến trình ``phẳng hoá'' kiến trúc truy nhập qua các thế hệ.}
+\label{tab:flat}
+\end{table}
+
+\subsection{Giao diện đáng nhớ}
+\label{sec:arch-if}
+
+\begin{itemize}
+  \item \textbf{Uu}: UE $\leftrightarrow$ eNodeB (kênh vô tuyến LTE).
+  \item \textbf{X2}: eNodeB $\leftrightarrow$ eNodeB — handover lân cận, coordinate scheduling.
+  \item \textbf{S1-MME}: eNodeB $\to$ MME (control plane); \textbf{S1-U}: eNodeB $\to$ SGW (user plane).
+  \item \textbf{S5/S8}: SGW $\leftrightarrow$ PGW (GTP tunnel).
+  \item \textbf{S11}: MME $\leftrightarrow$ SGW (điều khiển thiết lập/thay đổi session).
+  \item \textbf{S6a}: MME $\leftrightarrow$ HSS (xác thực, tải hồ sơ thuê bao).
+  \item \textbf{SGi}: PGW $\to$ mạng ngoài (Internet/IMS); \textbf{Gx}: PGW $\leftrightarrow$ PCRF
+        (chính sách QoS và tính cước).
+\end{itemize}

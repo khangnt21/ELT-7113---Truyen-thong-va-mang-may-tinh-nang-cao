@@ -1,0 +1,139 @@
+% ============================================================
+% PHẦN C — S10..S13 (L2, L3, 4G→5G, tổng kết) — ~5 phút
+% ============================================================
+
+% ---------- S10: L2 ----------
+\begin{frame}{S10 — L2: MAC / RLC / PDCP}
+\ptag{C}{1:15}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\small
+\begin{block}{MAC — đáy L2}
+\small \textbf{Scheduler} proportional fair mỗi 1 ms \textbullet\ \textbf{HARQ}:
+gói sai → NACK → truyền lại được \textbf{hợp nhất} với bản đầu (soft combining),
+vòng ~8 ms \textbullet\ random access (RACH).
+\end{block}
+\begin{block}{RLC — giữa L2}
+\small \textbf{TM} (broadcast control) / \textbf{UM} (VoIP — chậm còn hơn trễ) /
+\textbf{AM} (data, có ARQ) + segmentation.
+\end{block}
+\begin{block}{PDCP — đỉnh L2}
+\small \textbf{ROHC}: header 40 → ~3 byte (tiết kiệm ~20\% băng cho VoLTE) \textbullet\
+mã hoá \textbullet\ integrity (control plane).
+\end{block}
+\column{0.38\textwidth}
+\centering
+\begin{tikzpicture}[
+  ent/.style={rectangle,draw=black!50,fill=graybox,rounded corners=2pt,minimum width=1.9cm,minimum height=0.6cm,align=center,font=\scriptsize},
+  msg/.style={-{Stealth[length=2mm]},line width=0.9pt,black!65},
+  ok/.style={msg,ltegreen!70!black},
+  bad/.style={msg,ltered!70!black},
+  lab/.style={font=\tiny,text=black!60,align=center}
+]
+\node[ent] (ue) at (0,0) {UE};
+\node[ent] (enb) at (4.3,0) {eNodeB};
+\draw[dashed,black!30] (0,-3.0) -- (0,0.45);
+\draw[dashed,black!30] (4.3,-3.0) -- (4.3,0.45);
+\draw[msg] (0.1,-0.45) -- (4.2,-0.45) node[midway,above,lab] {truyền gói};
+\draw[bad] (4.2,-1.1) -- (0.1,-1.1) node[midway,above,lab] {sai → NACK (~8 ms)};
+\draw[msg,lteorange!85!black] (0.1,-1.75) -- (4.2,-1.75) node[midway,above,lab] {truyền lại — \textbf{hợp nhất}};
+\draw[ok] (4.2,-2.5) -- (0.1,-2.5) node[midway,above,lab] {đúng → ACK};
+\end{tikzpicture}
+
+{\scriptsize\itshape HARQ — khác ARQ: hợp nhất với FEC, không bỏ gói}
+\end{columns}
+\end{frame}
+
+% ---------- S11: L3 ----------
+\begin{frame}{S11 — L3: all-IP, EPS bearer, QoS, handover}
+\ptag{C}{1:15}
+\centering
+\begin{tikzpicture}[
+  seg/.style={rectangle,draw=black!50,rounded corners=3pt,minimum height=0.8cm,align=center,font=\small,inner sep=3pt},
+  bear/.style={-{Stealth[length=2.4mm]},line width=1.4pt}
+]
+\node[seg,minimum width=1.5cm] (ue) at (0,0) {UE};
+\node[seg,minimum width=2.0cm] (enb) at (3.1,0) {eNodeB};
+\node[seg,minimum width=1.5cm] (sgw) at (6.2,0) {SGW};
+\node[seg,minimum width=1.5cm] (pgw) at (8.8,0) {PGW};
+\node[seg,minimum width=2.0cm,draw=black!40,fill=black!4] (net) at (11.8,0) {Internet};
+\draw[bear,lteblue!85] (ue.north) -- (enb.north) node[midway,above,font=\scriptsize,text=lteblue] {\textbf{radio bearer}};
+\draw[bear,ltered!75] (enb.north east) -- (sgw.north west) node[midway,above,font=\scriptsize,text=ltered!70!black] {\textbf{S1 bearer}};
+\draw[bear,lteorange!90!black] (sgw.north east) -- (pgw.north west) node[midway,above,font=\scriptsize,text=lteorange!70!black] {\textbf{S5/S8}};
+\draw[ltegreen!80!black,line width=1.1pt] ($(ue.north)+(0,0.95)$) -- ($(pgw.north)+(0,0.95)$);
+\draw[ltegreen!80!black,line width=1.1pt] ($(ue.north)+(0,0.95)$) -- (ue.north);
+\draw[ltegreen!80!black,line width=1.1pt] ($(pgw.north)+(0,0.95)$) -- (pgw.north);
+\node[font=\scriptsize\bfseries,text=ltegreen!60!black] at ($(ue.north)!0.5!(pgw.north)+(0,1.2)$)
+  {EPS bearer (UE → PGW)};
+\end{tikzpicture}
+
+\vspace{1.5mm}
+\begin{itemize}
+\small
+  \item \textbf{Bearer}: \textbf{default} (attach, non-GBR, mọi lưu lượng thường) vs
+        \textbf{dedicated} (dịch vụ cần QoS riêng — VoLTE: GBR).
+  \item \textbf{QCI}: 9 lớp chuẩn (priority, delay budget, loss) — eNodeB không đàm phán từng luồng.
+  \item Lõi mạng: gói IP bọc \textbf{GTP-U tunnel}, nhận diện bằng \textbf{TEID}
+        — ``IP là thư, GTP-U/TEID là túi chuyển phát có mã tracking''.
+  \item Di chuyển: \textbf{handover X2} (forward gói, không mất) + \textbf{PGW anchor}
+        → IP của bạn không đổi khi đi tàu.
+\end{itemize}
+\end{frame}
+
+% ---------- S12: 4G → 5G (Đ6) ----------
+\begin{frame}{S12 — Hạn chế của 4G → 5G đã cân nhắc gì?}
+\ptag{C}{1:00}
+\small
+\begin{tabular}{@{}p{6.6cm}p{7.6cm}@{}}
+\toprule
+\textbf{Hạn chế 4G} & \textbf{5G giải quyết bằng} \\
+\midrule
+Latency 15--50 ms (chưa đủ xe tự lái) & \textbf{URLLC} ~1 ms: mini-slot, numerology linh hoạt \\
+Băng tối đa 20 MHz, phổ < 6 GHz & mmWave + carrier tới \textbf{400 MHz} \\
+~10$^5$ thiết bị/km² (thiếu cho IoT) & \textbf{mMTC} tới 10$^6$/km² \\
+Một khuôn cho mọi dịch vụ & 3 use case: \textbf{eMBB / URLLC / mMTC} \\
+EPC tập trung, khó ``cắt riêng'' & \textbf{5GC}: SBA, \textbf{slicing, MEC} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2.5mm}
+\begin{block}{Quy luật}
+\small Mỗi hạn chế của 4G trở thành một yêu cầu thiết kế của 5G —
+mỗi thế hệ sinh ra để chữa ``bệnh'' của thế hệ trước.
+\end{block}
+\end{frame}
+
+% ---------- S13: Đi một gói IP + tổng kết ----------
+\begin{frame}{S13 — Tổng kết: đi một gói IP từ UE ra Internet}
+\ptag{C}{1:00}
+\centering
+\begin{tikzpicture}[
+  seg/.style={rectangle,rounded corners=3pt,draw=black!55,minimum height=0.75cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.4mm]},line width=1.1pt,black!65}
+]
+\node[seg,fill=ltegreen!12,draw=ltegreen,line width=1pt] (ue) at (0,0) {UE};
+\node[seg] (enb) at (3.4,0) {eNodeB};
+\node[seg] (sgw) at (6.8,0) {SGW};
+\node[seg] (pgw) at (9.6,0) {PGW};
+\node[seg,draw=black!40,fill=black!4] (net) at (12.7,0) {Internet};
+\draw[arr] (ue) -- (enb) node[midway,above,font=\scriptsize] {Uu};
+\draw[arr] (enb) -- (sgw) node[midway,above,font=\scriptsize] {S1-U};
+\draw[arr] (sgw) -- (pgw) node[midway,above,font=\scriptsize] {S5/S8};
+\draw[arr] (pgw) -- (net) node[midway,above,font=\scriptsize] {SGi};
+% encapsulation
+\node[font=\scriptsize,align=left,anchor=west] at (0.1,-1.15)
+  {\textbf{UE:} IP → PDCP (nén+mã hoá) → RLC → MAC → PHY\quad ($\downarrow$ vô tuyến)};
+\node[font=\scriptsize,align=left,anchor=west] at (3.5,-1.75)
+  {\textbf{eNodeB → lõi:} gỡ lớp vô tuyến, bọc \textbf{GTP-U/UDP/IP} tới P-GW};
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{exampleblock}{Ba điểm mang về}
+\small
+\textbf{1.} 4G = \textbf{all-IP + phẳng}: CS biến mất, RNC ``hấp thụ'' vào eNodeB.\quad
+\textbf{2.} L1 là nơi cách mạng: \textbf{TDMA→CDMA→OFDMA + AMC + MIMO}.\quad
+\textbf{3.} Hạn chế 4G = đặc tả yêu cầu của \textbf{5G}.
+\end{exampleblock}
+\vspace{1mm}
+{\small\itshape Hướng phát triển: LTE-A Pro → 5G NR. Xin cảm ơn — mời câu hỏi!}
+\end{frame}
