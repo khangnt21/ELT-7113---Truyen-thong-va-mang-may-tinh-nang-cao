@@ -45,8 +45,8 @@ OpenFlow \cite{s1} là giao thức mở đầu tiên hiện thực hóa mô hìn
 \begin{itemize}
   \item Switch chỉ giữ \emph{flow table}: mỗi dòng (flow entry) là một luật
         ``khớp -- đếm -- hành động''.
-  \item Controller thêm/xoá/sửa entry qua bản tin \code{OFPT_FLOW_MOD};
-        gói tin switch không biết xử lý sẽ được gửi lên controller (\code{OFPT_PACKET_IN}).
+  \item Controller thêm/xoá/sửa entry qua bản tin \code{OFPT\_FLOW\_MOD};
+        gói tin switch không biết xử lý sẽ được gửi lên controller (\code{OFPT\_PACKET\_IN}).
   \item Kênh giao tiếp controller$\leftrightarrow$switch là một kết nối TCP
         (mặc định cổng 6633 trong các controller thế hệ đầu như POX; IANA sau đó
         đăng ký 6653) chạy giao thức OpenFlow wire protocol phiên bản 0x01 \cite{s1}.
@@ -64,14 +64,14 @@ Thành phần & Vai trò & Phiên bản / ghi chú \\
 \midrule
 Mininet & Mô phỏng topology: 12 host, 3 switch OVS, 1 controller & $\ge$~2.3.0 \cite{mininet} \\
 Open vSwitch & Switch OpenFlow thực thi flow table & $\ge$~2.x \\
-POX & SDN controller (Python), component \code{of_01}, \code{discovery}, \code{l2_learning} & \code{gar-experimental}, Python 3 \cite{pox} \\
-Wireshark / tcpdump & Bắt và phân tích gói tin hai mặt phẳng & dissector \code{openflow_v1} \cite{wireshark-src} \\
+POX & SDN controller (Python), component \code{of\_01}, \code{discovery}, \code{l2\_learning} & \code{gar-experimental}, Python 3 \cite{pox} \\
+Wireshark / tcpdump & Bắt và phân tích gói tin hai mặt phẳng & dissector \code{openflow\_v1} \cite{wireshark-src} \\
 Hệ điều hành & Linux VM (Ubuntu 22.04), chạy với quyền root & \\
 \bottomrule
 \end{tabularx}
 \caption{Môi trường demo của dự án. POX lắng nghe mặc định trên cổng 6633
-(\codetext{of\_01.py:1197}); Mininet \codetext{RemoteController} mặc định 6653, nên script
-topo phải chỉ định \codetext{port=6633} (mục~\ref{sec:port-trap}).
+(\code{of\_01.py:1197}); Mininet \code{RemoteController} mặc định 6653, nên script
+topo phải chỉ định \code{port=6633} (mục~\ref{sec:port-trap}).
 }
 \label{tab:env}
 \end{table}
@@ -84,38 +84,64 @@ Mọi khẳng định kỹ thuật trong báo cáo đều truy được về m�
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{c X X}
+\begin{tabularx}{\textwidth}{c l X}
 \toprule
 Ký hiệu & Nguồn & Vai trò \\
 \midrule
-S1 & \code{openflow-spec-v1.0.0-cookieenhancements.pdf} — OpenFlow Switch Specification
-v1.0.0 (Wire Protocol 0x01), 17/09/2010, 43 trang & \textbf{Nguồn chính cho OpenFlow 1.0} \\
-S2 & \code{pox/pox/openflow/libopenflow_01.py} & Cấu trúc message + match field \\
-S3 & \code{pox/pox/openflow/of_01.py} & Vòng đời kết nối, handshake \\
-S4 & \code{pox/pox/openflow/discovery.py} & LLDP topology discovery \\
-S5 & \code{pox/pox/forwarding/l2_learning.py} & Học L2 + cài flow entry \\
-S6 & \code{pox/pox/openflow/__init__.py} & Định nghĩa event \\
-S7 & \code{pox/pox/core.py}, \code{pox/pox/boot.py} & Component registry, auto-load \\
-S8 & \code{pox/pox/lib/revent/revent.py} & Event bus \\
-S9 & \code{wireshark/epan/dissectors/packet-openflow*.c} & Tên filter, cổng TCP \\
+S1 & SPEC-1.0 & \textbf{Nguồn chính cho OpenFlow 1.0} --- OpenFlow Switch Specification
+v1.0.0 (Wire Protocol 0x01), 17/09/2010, 43 trang \\
+S2 & LIB-01 & Cấu trúc message + match field \\
+S3 & OF-01 & Vòng đời kết nối, handshake \\
+S4 & DISC & LLDP topology discovery \\
+S5 & L2-LEARN & Học L2 + cài flow entry \\
+S6 & EV-DEF & Định nghĩa event \\
+S7 & CORE-BOOT & Component registry, auto-load \\
+S8 & EVENT-BUS & Event bus \\
+S9 & WS-DISS & Tên filter, cổng TCP \\
 \bottomrule
 \end{tabularx}
 \caption{Bảng nguồn. Dạng trích dẫn: (S1 §3.1, tr.3) cho đặc tả, (S5:169) cho dòng code.
+Ký hiệu viết tắt ở cột ``Nguồn'' được giải nghĩa trong bảng~\ref{tab:sources-key}
+ngay bên dưới.
 }
 \label{tab:sources}
 \end{table}
 
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+Ký hiệu & Thông tin \\
+\midrule
+SPEC-1.0 & \code{openflow-spec-v1.0.0-cookieenhancements.pdf} --- OpenFlow Switch
+Specification v1.0.0, 17/09/2010, 43 trang \\
+LIB-01 & \code{pox/pox/openflow/libopenflow\_01.py} \\
+OF-01 & \code{pox/pox/openflow/of\_01.py} \\
+DISC & \code{pox/pox/openflow/discovery.py} \\
+L2-LEARN & \code{pox/pox/forwarding/l2\_learning.py} \\
+EV-DEF & \code{pox/pox/openflow/\_\_init\_\_.py} \\
+CORE-BOOT & \code{pox/pox/core.py} và \code{pox/pox/boot.py} \\
+EVENT-BUS & \code{pox/pox/lib/revent/revent.py} \\
+WS-DISS & \code{wireshark/epan/dissectors/packet-openflow*.c} \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng chỉ dẫn ký hiệu viết tắt cho bảng~\ref{tab:sources}.
+}
+\label{tab:sources-key}
+\end{table}
+
 \textbf{Cảnh báo nguồn:} workspace còn chứa repo \code{openflow/} của ONF
 (\code{extensibility}) — đây là đặc tả OpenFlow \textbf{1.6} (bằng chứng:
-\code{openflow/include/openflow/openflow.h:70} định nghĩa \code{OFP_VERSION 0x07}),
+\code{openflow/include/openflow/openflow.h:70} định nghĩa \code{OFP\_VERSION 0x07}),
 \emph{không phải} OpenFlow 1.0. Repo này không được dùng làm nguồn cho nội dung OpenFlow 1.0
-của báo cáo; nó chỉ hữu ích để đối chiếu lịch sử cổng (\code{OFP_TCP_PORT 6653}).
+của báo cáo; nó chỉ hữu ích để đối chiếu lịch sử cổng (\code{OFP\_TCP\_PORT 6653}).
 
 \subsection{Vì sao chọn OpenFlow 1.0}
 \label{sec:why10}
 
 OpenFlow 1.0 (2009--2010) là phiên bản đầu tiên được triển khai rộng rãi và là phiên bản
-POX hỗ trợ trực tiếp (\code{OFP_VERSION = 0x01} tại \code{libopenflow_01.py:4454}).
+POX hỗ trợ trực tiếp (\code{OFP\_VERSION = 0x01} tại \code{libopenflow\_01.py:4454}).
 Mô hình của nó đủ đơn giản để phân tích trọn vẹn — chỉ một flow table, 22 loại bản tin,
 12 trường khớp — nhưng vẫn đầy đủ ba trụ cột của SDN: match, action và kênh điều khiển.
 Các phiên bản sau (1.3 multi-table, 1.4+ bundle) thêm tính năng nhưng che đi chính

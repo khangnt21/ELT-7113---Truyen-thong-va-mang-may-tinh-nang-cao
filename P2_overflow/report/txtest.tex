@@ -2,20 +2,35 @@
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \setmonofont{Consolas}
-\usepackage{seqsplit}
 \usepackage{amsmath}
-\usepackage{array,tabularx}
-\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+\usepackage{tabularx}
+
+% \code{X}: monospace, cho phep ngat dong tai dau '_' (qua \allowbreak).
+% Khong dung \url => giu nguyen ngu canh toan hoc va ho tro khoang trang.
+\newcommand{\code}[1]{%
+  \begingroup
+  \renewcommand{\_}{\allowbreak\textunderscore}%
+  \texttt{#1}%
+  \endgroup
+}
+
 \begin{document}
 \noindent A: \code{libopenflow\_01.py:4467-4480}\par
-\noindent B in table cell with math:
+\noindent C in math: $\code{OFPT\_FLOW\_MOD} \ge 2.3.0$ \par
+\noindent D table:
 \begin{tabularx}{\textwidth}{l X l}
 \toprule
 POX & SDN controller (Python), component \code{of\_01} & \code{gar-experimental}, Python 3 \\
 \bottomrule
 \end{tabularx}\par
-\noindent C with math neighbour: $\ge$~2.3.0 \cite{} and \code{of\_01}\par
-\noindent D: \code{openflow\_1\_0.type == 14}\par
 \noindent E: \code{core.openflow\_discovery.install\_flow(...)}\par
-\noindent F: \code{proto\_register\_protocol("OpenFlow 1.0", "openflow\_v1")}\par
+\noindent F: \code{from pox.openflow.discovery import Discovery}\par
+\bigskip
+\noindent narrow col (2.6cm):\par
+\begin{tabularx}{\textwidth}{X}
+\toprule
+\code{libopenflow\_01.py:4467-4480} and \code{packet-openflow\_v1.c:1035-1039} and
+\code{core.openflow\_discovery.install\_flow(...)}\\
+\bottomrule
+\end{tabularx}
 \end{document}

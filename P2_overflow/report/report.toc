@@ -3,48 +3,48 @@
 \contentsline {subsection}{\numberline {1.2}SDN: tách mặt phẳng điều khiển khỏi mặt phẳng dữ liệu}{2}{subsection.1.2}%
 \contentsline {subsection}{\numberline {1.3}Công cụ và môi trường}{3}{subsection.1.3}%
 \contentsline {subsection}{\numberline {1.4}Nguồn tài liệu và quy ước trích dẫn}{3}{subsection.1.4}%
-\contentsline {subsection}{\numberline {1.5}Vì sao chọn OpenFlow 1.0}{3}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.5}Vì sao chọn OpenFlow 1.0}{4}{subsection.1.5}%
 \contentsline {section}{\numberline {2}Phần A — Đặc điểm và các bản tin trong OpenFlow 1.0}{4}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Đặc điểm cốt lõi của OpenFlow}{4}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Ba nhóm bản tin}{4}{subsection.2.2}%
-\contentsline {paragraph}{Điểm dễ sai: Barrier thuộc controller-to-switch.}{4}{section*.5}%
-\contentsline {paragraph}{Cầu nối đặc tả $\leftrightarrow $ mã nguồn POX.}{4}{section*.6}%
+\contentsline {paragraph}{Điểm dễ sai: Barrier thuộc controller-to-switch.}{5}{section*.7}%
+\contentsline {paragraph}{Cầu nối đặc tả $\leftrightarrow $ mã nguồn POX.}{5}{section*.8}%
 \contentsline {subsection}{\numberline {2.3}Bảng mã bản tin OpenFlow 1.0}{5}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Bản tin chủ chốt của phiên học bài này}{5}{subsection.2.4}%
-\contentsline {paragraph}{Handshake: HELLO $\to $ FEATURES.}{5}{section*.8}%
-\contentsline {paragraph}{PACKET\_IN (10) và PACKET\_OUT (13).}{5}{section*.9}%
-\contentsline {paragraph}{FLOW\_MOD (14).}{5}{section*.10}%
-\contentsline {paragraph}{BARRIER (18/19).}{5}{section*.11}%
-\contentsline {paragraph}{ECHO (2/3).}{5}{section*.12}%
+\contentsline {paragraph}{Handshake: HELLO $\to $ FEATURES.}{5}{section*.10}%
+\contentsline {paragraph}{PACKET\_IN (10) và PACKET\_OUT (13).}{6}{section*.11}%
+\contentsline {paragraph}{FLOW\_MOD (14).}{6}{section*.12}%
+\contentsline {paragraph}{BARRIER (18/19).}{6}{section*.13}%
+\contentsline {paragraph}{ECHO (2/3).}{6}{section*.14}%
 \contentsline {subsection}{\numberline {2.5}Flow entry: cấu trúc theo đặc tả}{6}{subsection.2.5}%
-\contentsline {paragraph}{Phân biệt trường của entry và trường của message.}{6}{section*.14}%
+\contentsline {paragraph}{Phân biệt trường của entry và trường của message.}{6}{section*.16}%
 \contentsline {subsection}{\numberline {2.6}12-tuple và cơ chế wildcard}{7}{subsection.2.6}%
-\contentsline {paragraph}{Cơ chế wildcard.}{8}{section*.17}%
-\contentsline {paragraph}{Quy tắc ưu tiên (S1 §3.3.1, tr.9).}{8}{section*.18}%
+\contentsline {paragraph}{Cơ chế wildcard.}{8}{section*.21}%
+\contentsline {paragraph}{Quy tắc ưu tiên (S1 §3.3.1, tr.9).}{8}{section*.22}%
 \contentsline {subsection}{\numberline {2.7}Actions}{8}{subsection.2.7}%
 \contentsline {section}{\numberline {3}Phần B — Tổ chức mô-đun trong SDN Controller (POX)}{9}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Kiến trúc tổng thể: event bus + plugin}{9}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Vòng đời kết nối controller $\leftrightarrow $ switch}{9}{subsection.3.2}%
-\contentsline {paragraph}{Bẫy log mức DEBUG.}{10}{section*.22}%
+\contentsline {paragraph}{Bẫy log mức DEBUG.}{10}{section*.26}%
 \contentsline {subsection}{\numberline {3.3}Bốn mô-đun chính}{10}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}Framework component và user-defined component}{10}{subsection.3.4}%
-\contentsline {paragraph}{Bằng chứng quan hệ phụ thuộc giữa các component nghiệp vụ.}{11}{section*.25}%
-\contentsline {paragraph}{Cơ chế auto-load (câu hỏi hay bị hỏi).}{11}{table.caption.27}%
-\contentsline {subsection}{\numberline {3.5}Thuật toán của \codetext {l2_learning}}{11}{subsection.3.5}%
-\contentsline {paragraph}{Đoạn cài flow quan trọng nhất (\unhbox \voidb@x \begingroup \url@ttstyle \begingroup \let \relax \relax \relax \endgroup \Url {l2_learning.py:168-175}):}{12}{lstlisting.-3}%
-\contentsline {paragraph}{Ba hệ quả cần nêu trong báo cáo và demo:}{12}{section*.30}%
+\contentsline {paragraph}{Bằng chứng quan hệ phụ thuộc giữa các component nghiệp vụ.}{11}{section*.31}%
+\contentsline {paragraph}{Cơ chế auto-load (câu hỏi hay bị hỏi).}{11}{table.caption.33}%
+\contentsline {subsection}{\numberline {3.5}Thuật toán của \code {l2\_learning}}{11}{subsection.3.5}%
+\contentsline {paragraph}{Đoạn cài flow quan trọng nhất (\code {l2\_learning.py:168-175}):}{12}{lstlisting.-3}%
+\contentsline {paragraph}{Ba hệ quả cần nêu trong báo cáo và demo:}{12}{section*.36}%
 \contentsline {section}{\numberline {4}Phần C — Mô phỏng và bằng chứng thực nghiệm}{13}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Topology 12 host / 3 switch / 1 controller}{13}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Script Mininet}{13}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Khởi động POX}{14}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Kế hoạch bắt gói tin với Wireshark: bắt 2 điểm}{14}{subsection.4.4}%
-\contentsline {paragraph}{Điểm mấu chốt của phần C.}{14}{section*.32}%
-\contentsline {paragraph}{Phân biệt hai loại filter (hay nhầm).}{15}{section*.33}%
-\contentsline {paragraph}{Bẫy tên filter --- đã kiểm tra trong mã nguồn Wireshark.}{15}{section*.35}%
-\contentsline {paragraph}{Cảnh báo cổng 6633/6653 --- bẫy lớn nhất buổi demo.}{16}{section*.36}%
-\contentsline {paragraph}{Bảng ``bản tin nào thấy ở đâu''.}{16}{table.caption.38}%
-\contentsline {subsection}{\numberline {4.5}Đọc flow entry bằng \codetext {ovs-ofctl dump-flows}}{16}{subsection.4.5}%
-\contentsline {paragraph}{Bốn câu hỏi áp định cần trả lời được khi demo:}{17}{section*.40}%
+\contentsline {paragraph}{Điểm mấu chốt của phần C.}{14}{section*.38}%
+\contentsline {paragraph}{Phân biệt hai loại filter (hay nhầm).}{15}{section*.39}%
+\contentsline {paragraph}{Bẫy tên filter --- đã kiểm tra trong mã nguồn Wireshark.}{15}{section*.41}%
+\contentsline {paragraph}{Cảnh báo cổng 6633/6653 --- bẫy lớn nhất buổi demo.}{16}{section*.42}%
+\contentsline {paragraph}{Bảng ``bản tin nào thấy ở đâu''.}{16}{table.caption.44}%
+\contentsline {subsection}{\numberline {4.5}Đọc flow entry bằng \code {ovs-ofctl dump-flows}}{16}{subsection.4.5}%
+\contentsline {paragraph}{Bốn câu hỏi áp định cần trả lời được khi demo:}{17}{section*.47}%
 \contentsline {subsection}{\numberline {4.6}Checklist thí nghiệm}{18}{subsection.4.6}%
 \contentsline {subsection}{\numberline {4.7}Danh sách xác minh cục bộ}{18}{subsection.4.7}%
 \contentsline {subsection}{\numberline {4.8}Phân công thu thập bằng chứng}{19}{subsection.4.8}%
@@ -53,4 +53,4 @@
 \contentsline {subsection}{\numberline {5.2}Timeline trình bày (20--25 phút + 5 phút hỏi đáp)}{20}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Tổng kết nội dung}{20}{subsection.5.3}%
 \contentsline {subsection}{\numberline {5.4}Hạn chế và hướng phát triển}{21}{subsection.5.4}%
-\contentsline {section}{Tài liệu tham khảo}{21}{section*.45}%
+\contentsline {section}{Tài liệu tham khảo}{21}{section*.52}%

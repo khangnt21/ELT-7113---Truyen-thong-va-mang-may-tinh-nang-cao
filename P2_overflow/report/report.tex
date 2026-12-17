@@ -62,13 +62,23 @@
 
 % ---------- Code snippets ngắt dòng được ----------
 % \code{...}: viết code ở dạng typewriter, ĐƯỢC ngắt dòng tại ranh giới tự nhiên
-% (dấu _ . - : / >) để không tràn khung. Dùng cho mọi định danh dài.
-\usepackage{url}
-\DeclareUrlCommand\code{\urlstyle{tt}}
-\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\:\do\>}
-\Urlmuskip=0mu plus 1mu
-% \codetext: bản \texttt KHÔNG ngắt dòng, dùng trong \caption (moving argument)
-\DeclareRobustCommand{\codetext}[1]{\texttt{#1}}
+% (_ . / : -) để không tràn khung. Dùng cho mọi định danh dài trong bảng.
+% (Khác với \texttt, \code cho phép ngắt dòng nên vẫn đọc được trong ô hẹp.)
+\ExplSyntaxOn
+\cs_new_protected:Npn \code:n #1
+  {
+    \group_begin:
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {\_} {\textunderscore\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {/} {/\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {:} {:\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {-} {-\allowbreak}
+    \texttt{\l_tmpa_tl}
+    \group_end:
+  }
+\NewDocumentCommand{\code}{m}{\code:n{#1}}
+\ExplSyntaxOff
 
 % ---------- Khác ----------
 \usepackage{graphicx}

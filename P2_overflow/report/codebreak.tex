@@ -1,0 +1,51 @@
+\documentclass[12pt]{article}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{array,tabularx,booktabs}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+
+% \code{...}: dang typewriter, CHO PHEP NGAT DONG tai ranh giot tu nhien
+% (_ . / : -) de khong tran khung. Dung cho moi dinh danh dai.
+\ExplSyntaxOn
+\cs_new_protected:Npn \code:n #1
+  {
+    \group_begin:
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {\_} {\textunderscore\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {/} {/\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {:} {:\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {-} {-\allowbreak}
+    \texttt{\l_tmpa_tl}
+    \group_end:
+  }
+\NewDocumentCommand{\code}{m}{\code:n{#1}}
+\ExplSyntaxOff
+
+\begin{document}
+
+Test: \code{openflow/include/openflow/openflow.h:70} và
+\code{OFP\_VERSION 0x07} cùng \code{libopenflow\_01.py:4467-4480}.
+
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+A & \code{openflow/include/openflow/openflow.h:70} định nghĩa \code{OFP\_VERSION 0x07} & S1 \\
+\bottomrule
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+A & phiên bản $\ge$~2.3.0 và \code{libopenflow\_01.py:4463} & S1 \\
+\bottomrule
+\end{tabularx}
+
+\begin{table}\centering\begin{tabular}{l}\code{a\_very\_long\_name\_here}\end{tabular}
+\caption{Xem \code{libopenflow\_01.py:4467-4480} nhé}
+\end{table}
+
+Test có ngoặc: \code{core.register(name, obj)} và \code{launch(interval=20, timeout=3)}.
+
+Test co: \code{from pox.openflow.discovery import Discovery} va \code{core.openflow\_discovery.install\_flow(...)}.
+
+\end{document}

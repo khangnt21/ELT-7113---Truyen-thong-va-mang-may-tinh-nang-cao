@@ -1,0 +1,122 @@
+% ============================================================
+% PART 1 — Mở đầu: SDN, OpenFlow và tổng quan dự án (notes.md §0, §1)
+% ============================================================
+\section{Mở đầu: SDN, OpenFlow và tổng quan dự án}
+\label{sec:intro}
+
+\subsection{Đề bài và mục tiêu}
+\label{sec:debaï}
+
+Dự án P2 của học phần ELT 7113 thực hiện ba yêu cầu (trích nguyên văn từ đề):
+
+\begin{enumerate}
+  \item Phân tích được đặc điểm, các bản tin sử dụng trong OpenFlow.
+  \item Phân tích được các mô-đun tổ chức trong SDN Controller.
+  \item Viết được chương trình mô phỏng với topology gồm 12 host, 3 switch và 1 controller,
+        dùng Wireshark để phân tích trao đổi gói tin giữa các node trong mặt phẳng dữ liệu
+        và mặt phẳng điều khiển, đọc được các flow entry trong switch.
+\end{enumerate}
+
+Ba yêu cầu này ánh xạ thành ba phần nội dung của báo cáo:
+
+\begin{itemize}
+  \item \textbf{Phần A} (mục~\ref{sec:phanA}) — đặc điểm và các bản tin OpenFlow 1.0:
+        ba nhóm bản tin, bảng mã, cấu trúc flow entry, 12-tuple + wildcard, actions,
+        quy tắc ưu tiên.
+  \item \textbf{Phần B} (mục~\ref{sec:phanB}) — tổ chức mô-đun trong SDN controller POX:
+        kiến trúc event bus + plugin, vòng đời kết nối, bốn mô-đun chính, ranh giới
+        framework / nghiệp vụ.
+  \item \textbf{Phần C} (mục~\ref{sec:phanC}) — mô phỏng và bằng chứng thực nghiệm:
+        topology 12 host / 3 switch / 1 controller, script Mininet, kế hoạch bắt gói tin
+        hai điểm với Wireshark, đọc flow entry bằng \texttt{ovs-ofctl dump-flows}.
+\end{itemize}
+
+\subsection{SDN: tách mặt phẳng điều khiển khỏi mặt phẳng dữ liệu}
+\label{sec:sdn}
+
+Mô hình mạng truyền thống (bridge, switch, router thương mại) hợp nhất hai chức năng
+trong cùng một thiết bị: \emph{mặt phẳng dữ liệu} (data plane) quyết định chuyển tiếp gói tin
+từng gói một, và \emph{mặt phẳng điều khiển} (control plane) tính toán bảng chuyển tiếp.
+SDN (Software-Defined Networking) đảo ngược điều này: tách mặt phẳng điều khiển ra khỏi
+thiết bị chuyển tiếp và đưa vào một thực thể phần mềm riêng — \textbf{controller} —
+nói chuyện với switch bằng một giao thức mở \cite{mckeown2008, stallings2015}.
+
+OpenFlow \cite{s1} là giao thức mở đầu tiên hiện thực hóa mô hình đó ở quy mô lớn:
+\begin{itemize}
+  \item Switch chỉ giữ \emph{flow table}: mỗi dòng (flow entry) là một luật
+        ``khớp -- đếm -- hành động''.
+  \item Controller thêm/xoá/sửa entry qua bản tin \texttt{OFPT\_FLOW\_MOD};
+        gói tin switch không biết xử lý sẽ được gửi lên controller (\texttt{OFPT\_PACKET\_IN}).
+  \item Kênh giao tiếp controller$\leftrightarrow$switch là một kết nối TCP
+        (mặc định cổng 6633 trong các controller thế hệ đầu như POX; IANA sau đó
+        đăng ký 6653) chạy giao thức OpenFlow wire protocol phiên bản 0x01 \cite{s1}.
+\end{itemize}
+
+\subsection{Công cụ và môi trường}
+\label{sec:tools}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+Thành phần & Vai trò & Phiên bản / ghi chú \\
+\midrule
+Mininet & Mô phỏng topology: 12 host, 3 switch OVS, 1 controller & $\ge$~2.3.0 \cite{mininet} \\
+Open vSwitch & Switch OpenFlow thực thi flow table & $\ge$~2.x \\
+POX & SDN controller (Python), component \texttt{of\_01}, \texttt{discovery}, \texttt{l2\_learning} & \texttt{gar-experimental}, Python 3 \cite{pox} \\
+Wireshark / tcpdump & Bắt và phân tích gói tin hai mặt phẳng & dissector \texttt{openflow\_v1} \cite{wireshark-src} \\
+Hệ điều hành & Linux VM (Ubuntu 22.04), chạy với quyền root & \\
+\bottomrule
+\end{tabularx}
+\caption{Môi trường demo của dự án. POX lắng nghe mặc định trên cổng 6633
+(\texttt{of\_01.py:1197}); Mininet \texttt{RemoteController} mặc định 6653, nên script
+topo phải chỉ định \texttt{port=6633} (mục~\ref{sec:port-trap}).
+}
+\label{tab:env}
+\end{table}
+
+\subsection{Nguồn tài liệu và quy ước trích dẫn}
+\label{sec:sources}
+
+Mọi khẳng định kỹ thuật trong báo cáo đều truy được về một trong hai dạng nguồn:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X X}
+\toprule
+Ký hiệu & Nguồn & Vai trò \\
+\midrule
+S1 & \texttt{openflow-spec-v1.0.0-cookieenhancements.pdf} — OpenFlow Switch Specification
+v1.0.0 (Wire Protocol 0x01), 17/09/2010, 43 trang & \textbf{Nguồn chính cho OpenFlow 1.0} \\
+S2 & \texttt{pox/pox/openflow/libopenflow\_01.py} & Cấu trúc message + match field \\
+S3 & \texttt{pox/pox/openflow/of\_01.py} & Vòng đời kết nối, handshake \\
+S4 & \texttt{pox/pox/openflow/discovery.py} & LLDP topology discovery \\
+S5 & \texttt{pox/pox/forwarding/l2\_learning.py} & Học L2 + cài flow entry \\
+S6 & \texttt{pox/pox/openflow/\_\_init\_\_.py} & Định nghĩa event \\
+S7 & \texttt{pox/pox/core.py}, \texttt{pox/pox/boot.py} & Component registry, auto-load \\
+S8 & \texttt{pox/pox/lib/revent/revent.py} & Event bus \\
+S9 & \texttt{wireshark/epan/dissectors/packet-openflow*.c} & Tên filter, cổng TCP \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng nguồn. Dạng trích dẫn: (S1 §3.1, tr.3) cho đặc tả, (S5:169) cho dòng code.
+}
+\label{tab:sources}
+\end{table}
+
+\textbf{Cảnh báo nguồn:} workspace còn chứa repo \texttt{openflow/} của ONF
+(\texttt{extensibility}) — đây là đặc tả OpenFlow \textbf{1.6} (bằng chứng:
+\texttt{openflow/include/openflow/openflow.h:70} định nghĩa \texttt{OFP\_VERSION 0x07}),
+\emph{không phải} OpenFlow 1.0. Repo này không được dùng làm nguồn cho nội dung OpenFlow 1.0
+của báo cáo; nó chỉ hữu ích để đối chiếu lịch sử cổng (\texttt{OFP\_TCP\_PORT 6653}).
+
+\subsection{Vì sao chọn OpenFlow 1.0}
+\label{sec:why10}
+
+OpenFlow 1.0 (2009--2010) là phiên bản đầu tiên được triển khai rộng rãi và là phiên bản
+POX hỗ trợ trực tiếp (\texttt{OFP\_VERSION = 0x01} tại \texttt{libopenflow\_01.py:4454}).
+Mô hình của nó đủ đơn giản để phân tích trọn vẹn — chỉ một flow table, 22 loại bản tin,
+12 trường khớp — nhưng vẫn đầy đủ ba trụ cột của SDN: match, action và kênh điều khiển.
+Các phiên bản sau (1.3 multi-table, 1.4+ bundle) thêm tính năng nhưng che đi chính
+cơ chế cốt lõi mà đề bài yêu cầu phân tích.

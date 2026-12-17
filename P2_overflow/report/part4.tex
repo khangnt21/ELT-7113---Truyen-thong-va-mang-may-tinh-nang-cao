@@ -56,7 +56,7 @@ nét liền = mặt phẳng dữ liệu.
 \begin{itemize}
   \item Mỗi switch có 4 host $\Rightarrow$ đủ 12 host, mỗi host một cổng truy cập.
   \item Traffic từ h1 (s1) đến h12 (s3) \textbf{phải đi qua 2 switch} $\Rightarrow$ chứng minh
-        ``điều khiển từ xa'': s1 không biết cổng đích $\to$ gửi \code{PACKET_IN} lên
+        ``điều khiển từ xa'': s1 không biết cổng đích $\to$ gửi \code{PACKET\_IN} lên
         controller $\to$ controller quyết định $\to$ cài flow. Nếu topo phẳng 1 switch,
         khái niệm ``điều khiển từ xa'' không hiện ra.
   \item Không có vòng lặp $\Rightarrow$ không lo flood loop, demo ổn định.
@@ -67,7 +67,7 @@ nét liền = mặt phẳng dữ liệu.
 \subsection{Script Mininet}
 \label{sec:c-script}
 
-\begin{lstlisting}[style=py,caption={\texttt{topo\_12h3s.py} --- topology 12h/3s/1c},
+\begin{lstlisting}[style=py,caption={\code{topo\_12h3s.py} --- topology 12h/3s/1c},
 label={lst:topo}]
 # topo_12h3s.py - topology 12 host / 3 switch / 1 controller
 # Chay: sudo mn -c && sudo python3 topo_12h3s.py
@@ -130,14 +130,14 @@ sudo python3 pox.py openflow.discovery forwarding.l2_learning
 \end{lstlisting}
 
 \begin{itemize}
-  \item \code{openflow.of_01} \textbf{tự động} load (S7 \code{boot.py:442-449}) ---
+  \item \code{openflow.of\_01} \textbf{tự động} load (S7 \code{boot.py:442-449}) ---
         không cần ghi.
-  \item \code{openflow.discovery} và \code{forwarding.l2_learning} \textbf{phải ghi rõ}
+  \item \code{openflow.discovery} và \code{forwarding.l2\_learning} \textbf{phải ghi rõ}
         (mục~\ref{sec:b-framework}, bảng~\ref{tab:autoload}).
 \end{itemize}
 
-Log POX sau khi cả 3 switch kết nối phải có 3 lần: \code{connected} (của \code{of_01}),
-\code{Connection <dpid>} (của \code{l2_learning}), \code{Installing flow for <dpid>}
+Log POX sau khi cả 3 switch kết nối phải có 3 lần: \code{connected} (của \code{of\_01}),
+\code{Connection <dpid>} (của \code{l2\_learning}), \code{Installing flow for <dpid>}
 (của \code{discovery}, cần \code{--verbose}).
 
 \subsection{Kế hoạch bắt gói tin với Wireshark: bắt 2 điểm}
@@ -177,8 +177,8 @@ mergecap -w merged.pcap control.pcap data.pcap
 \begin{itemize}
   \item \textbf{Capture filter (BPF, cú pháp tcpdump)}: \code{tcp port 6633},
         \code{icmp} --- áp dụng \emph{trước} khi ghi, giảm tải.
-  \item \textbf{Display filter (cú pháp Wireshark)}: \code{openflow_v1},
-        \code{openflow_1_0.type == 14} --- áp dụng \emph{sau} khi bắt.
+  \item \textbf{Display filter (cú pháp Wireshark)}: \code{openflow\_v1},
+        \code{openflow\_1\_0.type == 14} --- áp dụng \emph{sau} khi bắt.
 \end{itemize}
 
 \begin{table}[H]
@@ -188,13 +188,13 @@ mergecap -w merged.pcap control.pcap data.pcap
 \toprule
 Display filter & Ý nghĩa \\
 \midrule
-\code{openflow_v1} & \textbf{Chỉ bản tin OpenFlow 1.0} --- filter chính \\
+\code{openflow\_v1} & \textbf{Chỉ bản tin OpenFlow 1.0} --- filter chính \\
 \code{openflow} & Bất kỳ phiên bản OpenFlow (đối chiếu) \\
-\code{openflow_1_0.type == 10} & Chỉ \code{OFPT_PACKET_IN} \\
-\code{openflow_1_0.type == 14} & Chỉ \code{OFPT_FLOW_MOD} \\
-\code{openflow_1_0.type == 0} & Chỉ \code{OFPT_HELLO} \\
-\code{openflow_1_0.type == 18} & Chỉ \code{OFPT_BARRIER_REQUEST} \\
-\code{openflow_1_0.type == "OFPT_FLOW_MOD"} & Giống trên nhưng theo tên (dễ đọc) \\
+\code{openflow\_1\_0.type == 10} & Chỉ \code{OFPT\_PACKET\_IN} \\
+\code{openflow\_1\_0.type == 14} & Chỉ \code{OFPT\_FLOW\_MOD} \\
+\code{openflow\_1\_0.type == 0} & Chỉ \code{OFPT\_HELLO} \\
+\code{openflow\_1\_0.type == 18} & Chỉ \code{OFPT\_BARRIER\_REQUEST} \\
+\code{openflow\_1\_0.type == "OFPT\_FLOW\_MOD"} & Giống trên nhưng theo tên (dễ đọc) \\
 \code{icmp} & Chỉ gói ping ở mặt phẳng dữ liệu \\
 \code{tcp.port == 6633} & Traffic OpenFlow (khi protocol filter không nhận diện) \\
 \bottomrule
@@ -206,23 +206,23 @@ Display filter & Ý nghĩa \\
 
 \paragraph{Bẫy tên filter --- đã kiểm tra trong mã nguồn Wireshark.}
 \begin{itemize}
-  \item \emph{Tên protocol} đăng ký tại \code{packet-openflow_v1.c:1610}:
-        \code{proto_register_protocol("OpenFlow 1.0", "openflow_v1", "openflow_v1")}
-        $\Rightarrow$ filter protocol là \code{openflow_v1}.
-  \item \emph{Tên field} lại là \textbf{\code{openflow_1_0.type}} (gạch dưới):
-        \code{packet-openflow_v1.c:1035-1039} định nghĩa
-        \code{hf_openflow_1_0_type} với filter name \code{"openflow_1_0.type"}.
-  \item $\Rightarrow$ \code{openflow_v1.type == 14} \textbf{không có tác dụng}
+  \item \emph{Tên protocol} đăng ký tại \code{packet-openflow\_v1.c:1610} bằng lời gọi
+        \code{proto\_register\_protocol("OpenFlow 1.0", "openflow\_v1", "openflow\_v1")}
+        $\Rightarrow$ filter protocol là \code{openflow\_v1}.
+  \item \emph{Tên field} lại là \textbf{\code{openflow\_1\_0.type}} (gạch dưới):
+        \code{packet-openflow\_v1.c:1035-1039} định nghĩa
+        \code{hf\_openflow\_1\_0\_type} với filter name \code{"openflow\_1\_0.type"}.
+  \item $\Rightarrow$ \code{openflow\_v1.type == 14} \textbf{không có tác dụng}
         (filter rỗng, không báo lỗi --- rất dễ tưởng là đúng). Phải viết
-        \code{openflow_1_0.type == 14}. Field hiển thị theo cả số lẫn tên
-        (\code{BASE_DEC | BASE_EXT_STRING}), danh sách giá trị 0--21 tại
+        \code{openflow\_1\_0.type == 14}. Field hiển thị theo cả số lẫn tên
+        (\code{BASE\_DEC | BASE\_EXT\_STRING}), danh sách giá trị 0--21 tại
         \code{:200-231}.
 \end{itemize}
 
 \paragraph{Cảnh báo cổng 6633/6653 --- bẫy lớn nhất buổi demo.}
 \label{sec:port-trap}
 Wireshark (\code{packet-openflow.c:26-28, :199, :201}) chỉ \textbf{bind chặt} cổng
-IANA \code{6653}; cổng \textbf{6633} (mặc định POX, \code{of_01.py:1197}) chỉ được
+IANA \code{6653}; cổng \textbf{6633} (mặc định POX, \code{of\_01.py:1197}) chỉ được
 nhận qua \emph{heuristic dissector} (bật mặc định, điều kiện byte version đầu $\in$ [1..5],
 \code{:129-134}). Trong khi đó Mininet \code{RemoteController} mặc định 6653.
 Kết luận thực tiễn:
@@ -237,9 +237,9 @@ Kết luận thực tiễn:
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{l c c}
+\begin{tabularx}{\textwidth}{X c c}
 \toprule
-Bản tin / gói & Mặt phẳng điều khiển (\code{control.pcap}) & Mặt phẳng dữ liệu (\code{data.pcap}) \\
+Bản tin / gói & Mặt phẳng điều khiển & Mặt phẳng dữ liệu \\
 \midrule
 HELLO, FEATURES\_REQ/REPLY, BARRIER\_REQ/REPLY, ECHO & \checkmark & $\times$ \\
 PACKET\_IN, FLOW\_MOD, PACKET\_OUT, FLOW\_REMOVED & \checkmark & $\times$ \\
@@ -248,12 +248,14 @@ ICMP echo request/reply (ping) & $\times$ & \checkmark \\
 Gói tin host $\to$ host & $\times$ & \checkmark \\
 \bottomrule
 \end{tabularx}
-\caption{Phân ly hai mặt phẳng trong capture.
+\caption{Phân ly hai mặt phẳng trong capture: cột 2 là file \code{control.pcap}
+(bắt trên \code{lo} của máy chạy POX), cột 3 là file \code{data.pcap}
+(bắt trên bridge/veth của Mininet).
 }
 \label{tab:where}
 \end{table}
 
-\subsection{Đọc flow entry bằng \codetext{ovs-ofctl dump-flows}}
+\subsection{Đọc flow entry bằng \code{ovs-ofctl dump-flows}}
 \label{sec:c-dumpflows}
 
 \begin{lstlisting}[style=sh]
@@ -276,47 +278,65 @@ ovs-ofctl dump-flows s1
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{l X l}
+\begin{tabularx}{\textwidth}{l X c}
 \toprule
 Cột trong output & Ý nghĩa & Thuộc \\
 \midrule
-\code{cookie=0x0} & ID controller tự gán; POX không set nên = 0 &
-Thông số \code{FLOW_MOD} (S1 §4.6) \\
-\code{table=0} & Bảng flow (OF 1.0 chỉ có 1 bảng) & \\
-\code{priority=32768} & = \code{OFP_DEFAULT_PRIORITY = 0x8000}
-(\code{libopenflow_01.py:4463}); \code{l2_learning} không set priority &
-Thông số khi cài \\
-\code{in_port=1} & Cổng vào --- trường match đầu của 12-tuple & \textbf{Match} (S1 §3.1) \\
-\code{dl_src/dl_dst/dl_type} & Ethernet source/dest/type (\code{0x0800} = IPv4) & \textbf{Match} \\
-\code{nw_src=10.0.0.1}, \code{nw_dst=10.0.0.12} & IP source/dest & \textbf{Match} \\
-\code{nw_proto=1} & IP protocol = 1 (ICMP) & \textbf{Match} \\
-\code{nw_tos=0} & IP ToS & \textbf{Match} \\
-\code{tp_src=0}, \code{tp_dst=0} & Với ICMP: \code{tp_src} = type,
-\code{tp_dst} = code (\code{libopenflow_01.py:1004-1006}) & \textbf{Match} \\
-\code{idle_timeout=10} & Xoá sau 10s không có traffic & Thông số khi cài \\
-\code{hard_timeout=30} & Xoá cứng sau 30s & Thông số khi cài \\
-\code{actions=output:2} & Forward ra cổng 2 & \textbf{Action} (S1 §3.3) \\
-\code{n_packets}, \code{n_bytes}, \code{duration} & \textbf{Counters} --- số gói khớp entry &
-\textbf{Counter} (S1 §3.2) \\
+\code{cookie=0x0} & ID controller tự gán; POX không set nên = 0 & F-MOD \\
+\code{table=0} & Bảng flow (OF 1.0 chỉ có 1 bảng) & --- \\
+\code{priority=32768} & = \code{OFP\_DEFAULT\_PRIORITY = 0x8000}
+(\code{libopenflow\_01.py:4463}); \code{l2\_learning} không set priority & F-MOD \\
+\code{in\_port=1} & Cổng vào --- trường match đầu của 12-tuple & MATCH \\
+\code{dl\_src/dl\_dst/dl\_type} & Ethernet source/dest/type (\code{0x0800} = IPv4) & MATCH \\
+\code{nw\_src=10.0.0.1}, \code{nw\_dst=10.0.0.12} & IP source/dest & MATCH \\
+\code{nw\_proto=1} & IP protocol = 1 (ICMP) & MATCH \\
+\code{nw\_tos=0} & IP ToS & MATCH \\
+\code{tp\_src=0}, \code{tp\_dst=0} & Với ICMP: \code{tp\_src} = type,
+\code{tp\_dst} = code (\code{libopenflow\_01.py:1004-1006}) & MATCH \\
+\code{idle\_timeout=10} & Xoá sau 10s không có traffic & F-MOD \\
+\code{hard\_timeout=30} & Xoá cứng sau 30s & F-MOD \\
+\code{actions=output:2} & Forward ra cổng 2 & ACT \\
+\code{n\_packets}, \code{n\_bytes}, \code{duration} & \textbf{Counters} --- số gói khớp entry & CNT \\
 \bottomrule
 \end{tabularx}
-\caption{Giải thích từng cột của \codetext{dump-flows}, ánh xạ về OpenFlow 1.0.
+\caption{Giải thích từng cột của \code{dump-flows}, ánh xạ về OpenFlow 1.0.
+Ký hiệu viết tắt ở cột ``Thuộc'' được giải nghĩa trong bảng~\ref{tab:dumpcols-key}.
 }
 \label{tab:dumpcols}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X}
+\toprule
+Ký hiệu & Thông tin \\
+\midrule
+MATCH & Trường match của flow entry (S1 §3.1) --- \code{in\_port}, \code{dl\_*}, \code{nw\_*}, \code{tp\_*} \\
+ACT & Action của flow entry (S1 §3.3) --- \code{actions=output:N} \\
+CNT & Counter của flow entry (S1 §3.2) --- \code{n\_packets}, \code{n\_bytes}, \code{duration} \\
+F-MOD & Thông số controller gửi kèm trong \code{OFPT\_FLOW\_MOD} (S1 §4.6) ---
+\code{cookie}, \code{priority}, \code{idle\_timeout}, \code{hard\_timeout} \\
+--- & Không thuộc ba thành phần nào (ví dụ \code{table=0}: OF 1.0 chỉ có một bảng) \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng chỉ dẫn ký hiệu viết tắt cho bảng~\ref{tab:dumpcols}.
+}
+\label{tab:dumpcols-key}
 \end{table}
 
 \paragraph{Bốn câu hỏi áp định cần trả lời được khi demo:}
 \begin{enumerate}
   \item \emph{Flow entry có khớp đủ 12 trường không?} --- Không nhất thiết:
-        \code{from_packet()} chỉ bỏ wildcard các trường nó đọc được từ gói
+        \code{from\_packet()} chỉ bỏ wildcard các trường nó đọc được từ gói
         (mục~\ref{sec:b-algo}). Với ARP, các trường L3/L4 vẫn wildcard.
   \item \emph{Vì sao có nhiều flow entry cho cùng một cặp host?} --- Entry theo chiều đi
-        (nhân với \code{tp_src}/\code{tp_dst} khác nhau cho request/reply ICMP),
+        (nhân với \code{tp\_src}/\code{tp\_dst} khác nhau cho request/reply ICMP),
         entry ARP, entry LLDP của discovery (priority 65000).
   \item \emph{Flow entry có \code{cookie} không?} --- OVS hiển thị cookie, nhưng cookie
-        do controller chỉ định trong \code{OFPT_FLOW_MOD} (S1 §4.6), không phải một
+        do controller chỉ định trong \code{OFPT\_FLOW\_MOD} (S1 §4.6), không phải một
         trong ba thành phần cấu thành entry theo định nghĩa §3.
-  \item \emph{Vì sao entry ``biến mất''?} --- \code{idle_timeout}=10s:
+  \item \emph{Vì sao entry ``biến mất''?} --- \code{idle\_timeout}=10s:
         phải ping liên tục khi quan sát.
 \end{enumerate}
 
@@ -331,17 +351,17 @@ Thông số khi cài \\
 \# & Bước & Lệnh & Kết quả mong đợi / triệu chứng khi sai \\
 \midrule
 1 & Dọn topo cũ & \code{sudo mn -c} & OK / ``Cannot find a topology'' $\to$ chưa có gì, bỏ qua \\
-2 & Chạy POX & \code{sudo python3 pox.py openflow.discovery forwarding.l2_learning} &
+2 & Chạy POX & \code{sudo python3 pox.py openflow.discovery forwarding.l2\_learning} &
 Log \code{connected} $\times$3 / ``Address already in use'' $\to$ \code{pkill -f pox.py} \\
-3 & Chạy topo & \code{sudo python3 topo_12h3s.py} & CLI mở ra / sai đường dẫn file \\
+3 & Chạy topo & \code{sudo python3 topo\_12h3s.py} & CLI mở ra / sai đường dẫn file \\
 4 & Kiểm kết nối & Log POX & 3 dòng \code{connected} / thiếu $\to$ sai cổng hoặc switch chưa lên \\
 5 & Ping cùng switch & \code{h1 ping h2} & Thành công / ``Host Unreachable'' $\to$ \code{ovs-vsctl show} \\
 6 & Ping qua 2 switch & \code{h1 ping h12} & OK sau $\sim$2s (chờ học + cài flow) \\
 7 & Xem flow entry & \code{ovs-ofctl dump-flows s1} & Entry khớp \texttt{10.0.0.1$\to$10.0.0.12} /
-Rỗng $\to$ \code{l2_learning} chưa load hoặc hết idle timeout \\
+Rỗng $\to$ \code{l2\_learning} chưa load hoặc hết idle timeout \\
 8 & Bật capture & capture 2 điểm (mục~\ref{sec:c-wireshark}) & 2 file pcap / ``No such device''
 $\to$ sai tên interface, xem \code{ip netns list} \\
-9 & Wireshark control & filter \code{openflow_v1} & Thấy HELLO\ldots FLOW\_MOD /
+9 & Wireshark control & filter \code{openflow\_v1} & Thấy HELLO\ldots FLOW\_MOD /
 Rỗng $\to$ \textbf{Decode As $\to$ TCP 6633 $\to$ OpenFlow} \\
 10 & Wireshark data & filter \code{icmp} & Thấy echo req/reply / Rỗng $\to$ ping lại
 \emph{trong lúc} capture \\
@@ -370,23 +390,23 @@ Mỗi mục: mệnh đề $\to$ lệnh kiểm chứng $\to$ quan sát mong đợ
 \# & Mệnh đề & Lệnh kiểm chứng & Quan sát mong đợi \\
 \midrule
 V1 & POX lắng nghe 6633 & \code{ss -tlnp | grep 6633} & LISTEN, python \\
-V2 & Cổng Mininet $\leftrightarrow$ POX khớp & \code{grep port= topo_12h3s.py} + log &
+V2 & Cổng Mininet $\leftrightarrow$ POX khớp & \code{grep port= topo\_12h3s.py} + log &
 \code{port=6633}; \code{connected} $\times$3 \\
 V3 & OVS datapath user/kernel & \code{ovs-vsctl show} &
-\code{datapath_type}: \code{netdev} hay \code{system} \\
+\code{datapath\_type}: \code{netdev} hay \code{system} \\
 V4 & Tên bridge của switch & \code{ovs-vsctl show} & \code{bridge s1} (tên có thể khác) \\
 V5 & Cột mặc định \code{dump-flows} & \code{ovs-ofctl --version} + \code{dump-flows s1} &
-Bản OVS mới bỏ \code{n_packets} mặc định $\to$ dùng \code{--columns=} \\
+Bản OVS mới bỏ \code{n\_packets} mặc định $\to$ dùng \code{--columns=} \\
 V6 & Wireshark dissect 6633 không cần Decode As & mở \code{control.pcap}, filter
-\code{openflow_v1} & Thấy bản tin OF; rỗng $\to$ Decode As \\
+\code{openflow\_v1} & Thấy bản tin OF; rỗng $\to$ Decode As \\
 V7 & Tên namespace Mininet & \code{ip netns list} & \code{mn1} (tên có thể khác) \\
-V8 & Flow xoá sau \code{idle_timeout}=10 & ping, đợi 15s, \code{dump-flows s1} &
+V8 & Flow xoá sau \code{idle\_timeout}=10 & ping, đợi 15s, \code{dump-flows s1} &
 Entry biến mất; ping lại $\to$ xuất hiện lại \\
-V9 & \code{n_packets} tăng khi ping & ping 5s, \code{dump-flows} & \code{n_packets} $>$ 0 \\
+V9 & \code{n\_packets} tăng khi ping & ping 5s, \code{dump-flows} & \code{n\_packets} $>$ 0 \\
 V10 & Chuỗi handshake đúng & \code{control.pcap} theo thời gian &
-HELLO$\to$HELLO$\to$FEATURES\_REQ$\to$FEATURES\_REPLY$\to$BARRIER\_REQ$\to$BARRIER\_REPLY \\
+HELLO$\to$\allowbreak HELLO$\to$\allowbreak FEATURES\_REQ$\to$\allowbreak FEATURES\_REPLY$\to$\allowbreak BARRIER\_REQ$\to$\allowbreak BARRIER\_REPLY \\
 V11 & PacketIn $\to$ FlowMod khi ping qua 2 switch & filter
-\code{openflow_1_0.type == 10}, \code{== 14} & Có cả hai; FlowMod sau PacketIn \\
+\code{openflow\_1\_0.type == 10}, \code{== 14} & Có cả hai; FlowMod sau PacketIn \\
 V12 & POX chạy Python 3 & \code{python3 --version} + chạy POX & Không lỗi import \\
 V13 & \code{mergecap} có sẵn & \code{which mergecap} & Có; không $\to$
 \code{apt install wireshark-common} \\
@@ -414,7 +434,7 @@ Thứ tự làm việc để ba thành viên không chặn nhau:
   \item Cả 3 rà lại bảng~\ref{tab:verify}, đánh dấu mục đã xác minh.
 \end{enumerate}
 
-Ảnh cần chụp cho slides: \code{A1_handshake.png} (HELLO$\to$FEATURES$\to$BARRIER),
-\code{A2_packetin_flowmod.png}, \code{C1_topology.png},
-\code{C2_control_plane.png}, \code{C3_data_plane.png},
-\code{C4_dump_flows_annotated.png}, \code{C5_merged_compare.png}.
+Ảnh cần chụp cho slides: \code{A1\_handshake.png} (HELLO$\to$FEATURES$\to$BARRIER),
+\code{A2\_packetin\_flowmod.png}, \code{C1\_topology.png},
+\code{C2\_control\_plane.png}, \code{C3\_data\_plane.png},
+\code{C4\_dump\_flows\_annotated.png}, \code{C5\_merged\_compare.png}.

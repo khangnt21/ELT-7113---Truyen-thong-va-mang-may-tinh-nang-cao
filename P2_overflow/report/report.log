@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 24.1) (preloaded format=xelatex 2026.12.7)  17 DEC 2026 14:17
+This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 24.1) (preloaded format=xelatex 2026.12.7)  17 DEC 2026 14:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -600,18 +600,14 @@ Package: listings 2025/11/14 1.11b (Carsten Heinz)
     but found:
         2025/11/14 1.11b (Carsten Heinz)
     so I'm assuming it got fixed.
-(D:\MiKTeX\tex/latex/url\url.sty
-\Urlmuskip=\muskip17
-Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-) (D:\MiKTeX\tex/latex/float\float.sty
+(D:\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count335
 \float@exts=\toks36
 \float@box=\box71
 \@float@everytoks=\toks37
 \@floatcapt=\box72
-)
-(D:\MiKTeX\tex/latex/caption\caption.sty
+) (D:\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
 (D:\MiKTeX\tex/latex/caption\caption3.sty
@@ -685,7 +681,7 @@ LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
 \c@MaxMatrixCols=\count346
-\dotsspace@=\muskip18
+\dotsspace@=\muskip17
 \c@parentequation=\count347
 \dspbrk@lvl=\count348
 \tag@help=\toks39
@@ -800,6 +796,10 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count359
+ (D:\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen324
 
@@ -845,7 +845,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip60
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 83.
+Package hyperref Info: Option `colorlinks' set `true' on input line 93.
 
 (D:\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
@@ -868,26 +868,26 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 ) (report.aux)
 \openout1 = `report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 110.
+LaTeX Font Info:    ... okay on input line 110.
 
 Package fontspec Info: 
 (fontspec)             Adjusting the maths setup (use [no-math] to avoid
@@ -895,64 +895,64 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup6
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 100.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 100.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 100.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 100.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 100.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 100.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 100.
-LaTeX Font Info:    Redeclaring math accent \check on input line 100.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 100.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 100.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 100.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 100.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 100.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 110.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 110.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 110.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 110.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 110.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 110.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 110.
+LaTeX Font Info:    Redeclaring math accent \check on input line 110.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 110.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 110.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 110.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 110.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 110.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 100.
+(Font)              `operators' in the math version `normal' on input line 110.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> TU/TimesNewRoman(0)/m/n on input line 1
-00.
+10.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 100.
+(Font)              `operators' in the math version `bold' on input line 110.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/m/n on input line 
-100.
+110.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/m/n on 
-input line 100.
+input line 110.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/TimesNewRoman(0)/m/it on input line
- 100.
+ 110.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/b/n on input line 
-100.
+110.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/Arial(0)/m/n on input line 100.
+(Font)                  OT1/cmss/m/n --> TU/Arial(0)/m/n on input line 110.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/m/n on input line 100.
+(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/m/n on input line 110.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/b/n on 
-input line 100.
+input line 110.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/TimesNewRoman(0)/b/it on input lin
-e 100.
+e 110.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/Arial(0)/b/n on input line 100.
+(Font)                  OT1/cmss/bx/n --> TU/Arial(0)/b/n on input line 110.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/b/n on input line 100.
+(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/b/n on input line 110.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -992,17 +992,17 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 100.
+Package hyperref Info: Link coloring ON on input line 110.
 (report.out) (report.out)
 \@outlinefile=\write4
 \openout4 = `report.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 114
+LaTeX Font Info:    Trying to load font information for U+msa on input line 124
 .
  (D:\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 114
+LaTeX Font Info:    Trying to load font information for U+msb on input line 124
 .
 
 (D:\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -1019,265 +1019,89 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 [1] (part1.tex
 Underfull \hbox (badness 10000) in paragraph at lines 71--71
-[]|\TU/TimesNewRoman(0)/m/n/10 SDN controller (Python), component $[][] [] [][]
-$,
+[]|\TU/TimesNewRoman(0)/m/n/10 SDN controller (Python), component \TU/Consolas(
+0)/m/n/10 of_01\TU/TimesNewRoman(0)/m/n/10 ,
  []
 
 
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
-[]|$[][][][][][][][] [][] [][][][] [][] [][] [] [] [] [] [][]
+Underfull \hbox (badness 1354) in paragraph at lines 128--128
+[]|\TU/Consolas(0)/m/n/10 openflow-spec-v1.0.0-cookieenhancements.pdf \TU/Times
+NewRoman(0)/m/n/10 — OpenFlow Switch Specification
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
-[][][][][][][][][][][][][][][][][][] [] [][][]$ \TU/TimesNewRoman(0)/m/n/10 — O
-penFlow
- []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
-[]|$[][][][][][][][][] [] [][][][] [] [][][][][][][][][][] [] [][][][][][] [][]
-
- []
-
-) (part2.tex
-
-[3]
+[3]) (part2.tex
 Underfull \hbox (badness 3746) in paragraph at lines 54--54
 []|\TU/TimesNewRoman(0)/m/n/10 Features Req/Reply, Get/Set
  []
 
 
-Underfull \hbox (badness 1142) in paragraph at lines 54--54
-\TU/TimesNewRoman(0)/b/n/10 Req/Reply\TU/TimesNewRoman(0)/m/n/10 , Stats Req/Re
-ply,
+Underfull \hbox (badness 3417) in paragraph at lines 54--54
+\TU/TimesNewRoman(0)/m/n/10 Config Req/Reply, \TU/TimesNewRoman(0)/b/n/10 F-MOD
+\TU/TimesNewRoman(0)/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 1975) in paragraph at lines 54--54
-[]|\TU/TimesNewRoman(0)/b/n/10 Packet In\TU/TimesNewRoman(0)/m/n/10 , \TU/Times
-NewRoman(0)/b/n/10 Flow Removed\TU/TimesNewRoman(0)/m/n/10 ,
+Underfull \hbox (badness 10000) in paragraph at lines 54--54
+[]|\TU/TimesNewRoman(0)/b/n/10 PKT-IN\TU/TimesNewRoman(0)/m/n/10 , \TU/TimesNew
+Roman(0)/b/n/10 FLW-REM\TU/TimesNewRoman(0)/m/n/10 , Port
  []
 
 
 
 [4]
+Underfull \hbox (badness 10000) in paragraph at lines 83--89
+\TU/Consolas(0)/m/n/10.95 c_message("OFPT_BARRIER_REQUEST", 18) \TU/TimesNewRom
+an(0)/m/n/10.95 và \TU/Consolas(0)/m/n/10.95 :3674 $\OMS/cmsy/m/n/10.95 !$ \TU/
+Consolas(0)/m/n/10.95 @openflow_s_message("OFPT_
+ []
+
+
 
 [5]
 
-Package tabularx Warning: X Columns too narrow (table too wide)
-(tabularx)                 on input line 190.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 Ý
- []
-
-
-Overfull \hbox (12.2168pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 nghĩa| 
- []
-
-
-Overfull \hbox (3.33008pt too wide) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 12-
- []
-
-
-Overfull \hbox (9.99512pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 tuple
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 +
- []
-
-
-Overfull \hbox (11.1084pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 wild-
- []
-
-
-Overfull \hbox (7.20703pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 card| 
- []
-
-
-Overfull \hbox (3.87695pt too wide) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 cập
- []
-
-
-Overfull \hbox (7.2168pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 nhật
- []
-
-
-Overfull \hbox (2.77832pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 khi
- []
-
-
-Overfull \hbox (2.77832pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 gói
- []
-
-
-Overfull \hbox (10.28809pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 khớp| 
- []
-
-
-Overfull \hbox (21.65039pt too wide) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 forward
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 /
- []
-
-
-Overfull \hbox (8.33008pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 drop
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 /
- []
-
-
-Overfull \hbox (11.1084pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 mod-
- []
-
-
-Overfull \hbox (1.1084pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 ify| 
- []
-
-
-Overfull \hbox (4.99512pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 tiên
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 so
- []
-
-
-Overfull \hbox (10.28809pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 khớp| 
- []
-
-
-Overfull \hbox (4.43848pt too wide) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 xoá
- []
-
-
-Overfull \hbox (2.76855pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 en-
- []
-
-
-Overfull \hbox (1.1084pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 try| 
- []
-
-
-Overfull \hbox (23.31543pt too wide) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 “opaque
- []
-
-
-Overfull \hbox (32.00195pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 controller-
- []
-
-
-Overfull \hbox (15.0pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 issued
- []
-
-
-Overfull \hbox (10.54688pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 iden-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 ti-
- []
-
-
-Overfull \hbox (8.31543pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 fier”| 
- []
-
-
-Overfull \hbox (15.0pt too wide) in paragraph at lines 190--190
-[]|\TU/TimesNewRoman(0)/m/n/10 không
- []
-
-
-Overfull \hbox (3.19824pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 lưu
- []
-
-
-Overfull \hbox (11.1084pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 trong
- []
-
-
-Overfull \hbox (2.76855pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 en-
- []
-
-
-Overfull \hbox (1.1084pt too wide) in paragraph at lines 190--190
-\TU/TimesNewRoman(0)/m/n/10 try| 
- []
-
-
-Overfull \hbox (29.28757pt too wide) in alignment at lines 190--190
-[][][][] 
- []
-
-
-
 [6]
+Underfull \hbox (badness 10000) in alignment at lines 295--295
+[][] 
+ []
+
+
 
 [7]
-Underfull \hbox (badness 1092) in paragraph at lines 243--248
-[]\TU/TimesNewRoman(0)/m/n/10.95 Nối vào demo (phần C): component $[][][][][][]
-[][] [] [][][][][][][][][]$ của POX cài flow bắt LLDP với
+Underfull \hbox (badness 1331) in paragraph at lines 316--321
+[]\TU/TimesNewRoman(0)/m/n/10.95 Nối vào demo (phần C): component \TU/Consolas(
+0)/m/n/10.95 openflow.discovery \TU/TimesNewRoman(0)/m/n/10.95 của POX cài flow
+ bắt LLDP với
  []
 
 ) (part3.tex
 
 [8]
 Underfull \hbox (badness 10000) in paragraph at lines 31--31
-[]|$[][][][] [] [][][][][][][][][][][][][]\OML/cmm/m/it/10 ;[] [][][]\OT1/cmr/m
-/n/10 )$ \TU/TimesNewRoman(0)/m/n/10 / $[][][][] []
+[]|\TU/Consolas(0)/m/n/10 core.register(name, obj) \TU/TimesNewRoman(0)/m/n/10 
+/ \TU/Consolas(0)/m/n/10 core.
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 31--31
-[][][][][][][][][][][][][][][]\OT1/cmr/m/n/10 )$ \TU/TimesNewRoman(0)/m/n/10 đă
-ng ký component vào
+\TU/Consolas(0)/m/n/10 registerNew(cls) \TU/TimesNewRoman(0)/m/n/10 đăng ký com
+ponent vào
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 31--31
-[]|$[][][][][][][][][][] [] [][][][][][][][][][][][][][][][][][][][]\OT1/cmr/m/
-n/10 )$ \TU/TimesNewRoman(0)/m/n/10 ném
+[]|\TU/Consolas(0)/m/n/10 EventMixin.raiseEventNoErrors(e) \TU/TimesNewRoman(0)
+/m/n/10 ném
+ []
+
+
+Underfull \hbox (badness 1199) in paragraph at lines 31--31
+\TU/Consolas(0)/m/n/10 ConnectionDown\TU/TimesNewRoman(0)/m/n/10 , \TU/Consolas
+(0)/m/n/10 FlowRemoved\TU/TimesNewRoman(0)/m/n/10 , \TU/Consolas(0)/m/n/10 Port
+Status\TU/TimesNewRoman(0)/m/n/10 ,
  []
 
 (D:\MiKTeX\tex/latex/listings\lstlang1.sty
@@ -1297,150 +1121,64 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 70--70
-[]|$[][][][][][][] [] [][][][][][][][][][]$\TU/TimesNewRoman(0)/m/n/10 : log $[
-][][][][][][][][][][]$, raise
+[]|\TU/Consolas(0)/m/n/10 _finish_connecting\TU/TimesNewRoman(0)/m/n/10 : log \
+TU/Consolas(0)/m/n/10 "connected"\TU/TimesNewRoman(0)/m/n/10 , raise
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 70--70
-[]|$[][] [] [][][][][][][][]$ \TU/TimesNewRoman(0)/m/n/10 bắt $[][][][][][][][]
-[][][][]$ $\OMS/cmsy/m/n/10 !$ \TU/TimesNewRoman(0)/m/n/10 tạo
+[]|\TU/Consolas(0)/m/n/10 l2_learning \TU/TimesNewRoman(0)/m/n/10 bắt \TU/Conso
+las(0)/m/n/10 ConnectionUp $\OMS/cmsy/m/n/10 !$ \TU/TimesNewRoman(0)/m/n/10 tạo
+
  []
 
 
 
 [9]
-Underfull \hbox (badness 3690) in paragraph at lines 117--117
-\TU/TimesNewRoman(0)/m/n/10 OpenFlow 1.0, chuyển message $\OMS/cmsy/m/n/10 !$
+Underfull \hbox (badness 10000) in paragraph at lines 117--117
+[]|\TU/TimesNewRoman(0)/m/n/10 Log \TU/Consolas(0)/m/n/10 "connected"\TU/TimesN
+ewRoman(0)/m/n/10 ; raise \TU/Consolas(0)/m/n/10 ConnectionUp\TU/TimesNewRoman(
+0)/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 1668) in paragraph at lines 117--117
+\TU/Consolas(0)/m/n/10 PacketIn\TU/TimesNewRoman(0)/m/n/10 , \TU/Consolas(0)/m/
+n/10 FeaturesReceived\TU/TimesNewRoman(0)/m/n/10 . Lắng nghe
+ []
+
+
+Underfull \hbox (badness 1502) in paragraph at lines 117--117
+\TU/Consolas(0)/m/n/10 py:264\TU/TimesNewRoman(0)/m/n/10 ); log \TU/Consolas(0)
+/m/n/10 "Installing flow for ..."
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 117--117
-[]|\TU/TimesNewRoman(0)/m/n/10 Log $[][][][][][][][][][][]$; raise
+\TU/Consolas(0)/m/n/10 "Port for ... unknown -- flooding"
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 117--117
-[][][][][][][][][][][][]$\TU/TimesNewRoman(0)/m/n/10 , $[][][][][][][][]$,
- []
-
-
-Underfull \hbox (badness 3657) in paragraph at lines 117--117
-[]|\TU/TimesNewRoman(0)/m/n/10 Cài flow bắt LLDP priority 65000
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
-\TU/TimesNewRoman(0)/m/n/10 ($[][][][][][][][][] [] [][] [] [][][]$); log
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
-[][][][][][][][][][][][][][][][][][] [] [] [] []$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
-[]|\TU/TimesNewRoman(0)/m/n/10 Log $[][][][][][][][][][][][][][][][][][] [] [] 
-[] []$
- []
-
-
-Underfull \hbox (badness 4096) in paragraph at lines 117--117
-[][][][][][][][][][][]$ \TU/TimesNewRoman(0)/m/n/10 ($[][] [] [][][][][][][][] 
-[] [][] []
- []
-
-
-Underfull \hbox (badness 7064) in paragraph at lines 117--117
-[]|$[][][][][][][][][][][][][][][] \OT1/cmr/m/n/10 = [][]\OML/cmm/m/it/10 ;[] [
-][][][][][][] \OT1/cmr/m/n/10 =
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 150--150
-[]|\TU/TimesNewRoman(0)/m/n/10 Thư viện parse gói (Ether-
- []
-
-
-Underfull \hbox (badness 2941) in paragraph at lines 150--150
-[]|\TU/TimesNewRoman(0)/m/n/10 Quyết định \TU/TimesNewRoman(0)/m/it/10 chuyển m
-ạng \TU/TimesNewRoman(0)/m/n/10 — “ứng
+[]|\TU/Consolas(0)/m/n/10 launch(interval=20, timeout=3) $\OMS/cmsy/m/n/10 !$
  []
 
 
 
 [10]
-Underfull \hbox (badness 1259) in paragraph at lines 157--162
-\TU/TimesNewRoman(0)/m/n/10.95 trong docstring \TU/TimesNewRoman(0)/m/it/10.95 
-“Depends on openflow.discovery” \TU/TimesNewRoman(0)/m/n/10.95 ($[][][][] [] []
-[][][][][][][][] [] [][] [] [][]$) và import trực tiếp
+Underfull \hbox (badness 1406) in paragraph at lines 195--200
+\TU/Consolas(0)/m/n/10.95 openflow.discovery import Discovery \TU/TimesNewRoman
+(0)/m/n/10.95 (\TU/Consolas(0)/m/n/10.95 :40\TU/TimesNewRoman(0)/m/n/10.95 ), d
+ùng \TU/Consolas(0)/m/n/10.95 core.openflow_discovery.install_
  []
-
-
-Underfull \hbox (badness 1009) in paragraph at lines 157--162
-[][][][][][][] [] [][][][][][][][] [] [][][][][][][][][][][][][][][][][][][][][
-][][][]$ \TU/TimesNewRoman(0)/m/n/10.95 ($[] [][]$), dùng $[][][][] [] [][][][]
-[][][][] [] [][][][][][][][][] []
- []
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.186 ...on{Thuật toán của \codetext{l2_learning}}
-                                                  
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.186 ...on{Thuật toán của \codetext{l2_learning}}
-                                                  
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.186 ...on{Thuật toán của \codetext{l2_learning}}
-                                                  
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.186 ...on{Thuật toán của \codetext{l2_learning}}
-                                                  
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 186.
+(hyperref)                removing `\code' on input line 225.
 
 
 
-[11]
-! Undefined control sequence.
-\Url Error ->\url used in a moving argument. 
-                                             
-l.214 \begin{lstlisting}[style=py]
-                                  
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-) (part4.tex
+[11]) (part4.tex
 
 [12]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
@@ -1455,54 +1193,62 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 
 [14]
-Overfull \hbox (28.65968pt too wide) in paragraph at lines 209--212
+Underfull \hbox (badness 2452) in paragraph at lines 209--212
 []\TU/TimesNewRoman(0)/m/it/10.95 Tên protocol \TU/TimesNewRoman(0)/m/n/10.95 đ
-ăng ký tại $[][][][][][] [][] [][][][][][][][] [] [][] [] [] [] [][][][]$: $[][
-][][][] [] [][][][][][][][] [] [][][][][][][][][][][][][][][][][][][] []
+ăng ký tại \TU/Consolas(0)/m/n/10.95 packet-openflow_v1.c:1610 \TU/TimesNewRoma
+n(0)/m/n/10.95 bằng lời gọi \TU/Consolas(0)/m/n/10.95 proto_register_
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 209--212
+\TU/Consolas(0)/m/n/10.95 protocol("OpenFlow 1.0", "openflow_v1", "openflow_v1"
+) $\OMS/cmsy/m/n/10.95 )$ \TU/TimesNewRoman(0)/m/n/10.95 filter protocol là
  []
 
 
 
 [15]
-Overfull \hbox (140.50534pt too wide) in alignment at lines 250--250
-[][][] 
+Underfull \hbox (badness 10000) in paragraph at lines 250--250
+[]|\TU/TimesNewRoman(0)/m/n/10 HELLO, FEATURES_REQ/REPLY, BARRIER_REQ/REPLY,
  []
 
 
-Underfull \hbox (badness 5832) in paragraph at lines 302--302
-[][][][][][]$ \TU/TimesNewRoman(0)/m/n/10 ($[][][][][][][][][][][] [] [][] []
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\code' on input line 258.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\TU/TimesNewRoman(0)/m/n/10 = \TU/Consolas(0)/m/n/10 OFP_DEFAULT_PRIORITY = 
+0x8000
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 302--302
-[][] [] [][][][]$\TU/TimesNewRoman(0)/m/n/10 ); $[][] [] [][][][][][][][]$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 302--302
-[]|\TU/TimesNewRoman(0)/m/n/10 Ethernet source/dest/type
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\TU/TimesNewRoman(0)/m/n/10 Với ICMP: \TU/Consolas(0)/m/n/10 tp_src \TU/Time
+sNewRoman(0)/m/n/10 = type, \TU/Consolas(0)/m/n/10 tp_dst \TU/TimesNewRoman(0)/
+m/n/10 = code
  []
 
 
 
 [16]
-Underfull \hbox (badness 10000) in paragraph at lines 353--353
-[]|$[][][][][][][][][][][][][][] [] [][][][][][][][][][] []
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
+[]|\TU/Consolas(0)/m/n/9 sudo python3 pox.py openflow.
  []
 
 
-Underfull \hbox (badness 1708) in paragraph at lines 353--353
+Underfull \hbox (badness 2310) in paragraph at lines 373--373
 []|\TU/TimesNewRoman(0)/m/n/9 Thành công / “Host Unreachable” $\OMS/cmsy/m/n/9 
-!$ $[][][] [][]
+!$ \TU/Consolas(0)/m/n/9 ovs-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 353--353
-[]|$[][][][][][][][] [][] [][][][][][][] [] [][][][][][][][][][][] []
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
+[]|\TU/Consolas(0)/m/n/9 mergecap -w merged.pcap control.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 353--353
+Underfull \hbox (badness 10000) in paragraph at lines 373--373
 []|\TU/TimesNewRoman(0)/m/n/9 1 file / “command not found” $\OMS/cmsy/m/n/9 !$ 
 \TU/TimesNewRoman(0)/m/n/9 cài
  []
@@ -1510,56 +1256,90 @@ Underfull \hbox (badness 10000) in paragraph at lines 353--353
 
 
 [17]
-Underfull \hbox (badness 10000) in paragraph at lines 397--397
-[]|$[][][][][][][][] [] [][][][]$\TU/TimesNewRoman(0)/m/n/9 : $[][][][][][]$ ha
-y
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+[]|\TU/Consolas(0)/m/n/9 grep port= topo_12h3s.py \TU/TimesNewRoman(0)/m/n/9 +
  []
 
 
-Underfull \hbox (badness 1147) in paragraph at lines 397--397
-[]|$[][][] [][] [][][][][] [][] [][][][][][][][][]$ \TU/TimesNewRoman(0)/m/n/9 
-+ $[][][][] [][]
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+[]|\TU/Consolas(0)/m/n/9 datapath_type\TU/TimesNewRoman(0)/m/n/9 : \TU/Consolas
+(0)/m/n/9 netdev \TU/TimesNewRoman(0)/m/n/9 hay
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 397--397
-[]|\TU/TimesNewRoman(0)/m/n/9 mở $[][][][][][][] [] [][][][]$, filter
+Underfull \hbox (badness 4378) in paragraph at lines 417--417
+[]|\TU/Consolas(0)/m/n/9 ovs-ofctl --version \TU/TimesNewRoman(0)/m/n/9 + \TU/C
+onsolas(0)/m/n/9 dump-
  []
 
 
-Overfull \hbox (245.19238pt too wide) in paragraph at lines 397--397
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+[]|\TU/TimesNewRoman(0)/m/n/9 mở \TU/Consolas(0)/m/n/9 control.pcap\TU/TimesNew
+Roman(0)/m/n/9 , filter
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
 []|\TU/TimesNewRoman(0)/m/n/9 HELLO$\OMS/cmsy/m/n/9 !$\TU/TimesNewRoman(0)/m/n/
-9 HELLO$\OMS/cmsy/m/n/9 !$\TU/TimesNewRoman(0)/m/n/9 FEATURES_REQ$\OMS/cmsy/m/n
-/9 !$\TU/TimesNewRoman(0)/m/n/9 FEATURES_REPLY$\OMS/cmsy/m/n/9 !$\TU/TimesNewRo
-man(0)/m/n/9 BARRIER_REQ$\OMS/cmsy/m/n/9 !$\TU/TimesNewRoman(0)/m/n/9 BARRIER_R
-EPLY| 
+9 HELLO$\OMS/cmsy/m/n/9 !$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 397--397
-[]|\TU/TimesNewRoman(0)/m/n/9 Có; không $\OMS/cmsy/m/n/9 !$
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+\TU/TimesNewRoman(0)/m/n/9 FEATURES_REQ$\OMS/cmsy/m/n/9 !$
  []
 
 
-Underfull \hbox (badness 1314) in paragraph at lines 397--397
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+\TU/TimesNewRoman(0)/m/n/9 FEATURES_REPLY$\OMS/cmsy/m/n/9 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+\TU/TimesNewRoman(0)/m/n/9 BARRIER_REQ$\OMS/cmsy/m/n/9 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+[]|\TU/TimesNewRoman(0)/m/n/9 Có; không $\OMS/cmsy/m/n/9 !$ \TU/Consolas(0)/m/n
+/9 apt install
+ []
+
+
+Underfull \hbox (badness 1314) in paragraph at lines 417--417
 \TU/TimesNewRoman(0)/m/n/9 req/reply), entry ARP, entry LLDP
  []
 
 
 
 [18]) (part5.tex
+Underfull \hbox (badness 3769) in paragraph at lines 437--4
+\TU/Consolas(0)/m/n/10.95 flowmod.png\TU/TimesNewRoman(0)/m/n/10.95 , \TU/Conso
+las(0)/m/n/10.95 C1_topology.png\TU/TimesNewRoman(0)/m/n/10.95 , \TU/Consolas(0
+)/m/n/10.95 C2_control_plane.png\TU/TimesNewRoman(0)/m/n/10.95 , \TU/Consolas(0
+)/m/n/10.95 C3_data_plane.png\TU/TimesNewRoman(0)/m/n/10.95 , \TU/Consolas(0)/m
+/n/10.95 C4_dump_
+ []
+
+
 Underfull \hbox (badness 7486) in paragraph at lines 39--39
 []|\TU/TimesNewRoman(0)/m/n/9 Mục [][]4[][]: topo 12h3s, script
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 39--39
-[]|\TU/TimesNewRoman(0)/m/n/9 Mở $[][][][][][][] [] [][][][]$, filter
+[]|\TU/TimesNewRoman(0)/m/n/9 Mở \TU/Consolas(0)/m/n/9 control.pcap\TU/TimesNew
+Roman(0)/m/n/9 , filter
  []
 
 
 Underfull \hbox (badness 1454) in paragraph at lines 39--39
 \TU/TimesNewRoman(0)/b/n/9 đối chiếu từng dòng log với
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 39--39
+\TU/TimesNewRoman(0)/m/n/9 topology / Wireshark / \TU/Consolas(0)/m/n/9 dump-
  []
 
 
@@ -1569,7 +1349,8 @@ Underfull \hbox (badness 2027) in paragraph at lines 39--39
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 39--39
-\TU/TimesNewRoman(0)/m/n/9 OpenFlow, $[][][][][][][][][]$ nhìn
+\TU/TimesNewRoman(0)/m/n/9 OpenFlow, \TU/Consolas(0)/m/n/9 discovery \TU/TimesN
+ewRoman(0)/m/n/9 nhìn
  []
 
 
@@ -1582,7 +1363,7 @@ Underfull \hbox (badness 1688) in paragraph at lines 39--39
 [19]
 
 [20])
-Underfull \hbox (badness 1038) in paragraph at lines 154--157
+Underfull \hbox (badness 1038) in paragraph at lines 164--167
 []\TU/TimesNewRoman(0)/m/n/10.95 Wireshark Foundation, \TU/TimesNewRoman(0)/m/i
 t/10.95 Wireshark source tree \TU/TimesNewRoman(0)/m/n/10.95 — \TU/Consolas(0)/
 m/n/10.95 epan/dissectors/packet-openflow.c \TU/TimesNewRoman(0)/m/n/10.95 và
@@ -1595,18 +1376,14 @@ m/n/10.95 epan/dissectors/packet-openflow.c \TU/TimesNewRoman(0)/m/n/10.95 và
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 15ACDCBE2429A1DECBC00C7AE38FA8DF;8374.
+(rerunfilecheck)             Checksum: 82CDD1EA429ACAE68783493CEEC99626;8382.
  ) 
 Here is how much of TeX's memory you used:
- 28870 strings out of 402989
- 571991 string characters out of 5455807
- 1419754 words of memory out of 5000000
- 57089 multiletter control sequences out of 15000+600000
+ 28877 strings out of 402989
+ 572116 string characters out of 5455807
+ 1417342 words of memory out of 5000000
+ 57096 multiletter control sequences out of 15000+600000
  638038 words of font info for 144 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  102i,13n,107p,502b,1869s stack positions out of 10000i,1000n,20000p,200000b,200000s

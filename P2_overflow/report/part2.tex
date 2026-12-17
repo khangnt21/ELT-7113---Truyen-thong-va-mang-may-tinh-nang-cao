@@ -18,14 +18,14 @@ quyết định hành vi của mọi bản tin sau này:
         Không có entry nào khớp (table miss) thì gói được gửi lên controller (mặc định)
         hoặc bị bỏ \cite{s1} (§3, tr.2; §4.8, tr.16).
   \item \textbf{Controller là nguồn chân lý của bảng:} mọi thay đổi của flow table
-        do controller chỉ định qua \code{OFPT_FLOW_MOD}; switch chỉ báo cáo
-        (\code{OFPT_STATS_REPLY}, \code{OFPT_FLOW_REMOVED}) và báo sự kiện
-        (\code{OFPT_PACKET_IN}, \code{OFPT_PORT_STATUS}).
+        do controller chỉ định qua \code{OFPT\_FLOW\_MOD}; switch chỉ báo cáo
+        (\code{OFPT\_STATS\_REPLY}, \code{OFPT\_FLOW\_REMOVED}) và báo sự kiện
+        (\code{OFPT\_PACKET\_IN}, \code{OFPT\_PORT\_STATUS}).
   \item \textbf{Giao thức nhị phân cố định độ dài phần đầu:} mọi bản tin mở đầu bằng
         header 8 byte --- \code{version | type | length | xid} (§5.1, tr.24).
         \code{xid} cho phép ghép request/reply; \code{version} = 0x01 cho OF 1.0.
-        POX chốt giá trị này tại \code{libopenflow_01.py:4454}
-        (\code{OFP_VERSION = 0x01}).
+        POX chốt giá trị này tại \code{libopenflow\_01.py:4454}
+        (\code{OFP\_VERSION = 0x01}).
 \end{enumerate}
 
 \subsection{Ba nhóm bản tin}
@@ -46,34 +46,56 @@ Khởi phát bởi & Controller & Switch & Cả hai \\
 Mục đích & Quản lý / giám sát switch & Báo sự kiện mạng và trạng thái switch &
 Không cần yêu cầu trước \\
 Trích dẫn & S1 §4.1.1, tr.10 & S1 §4.1.2, tr.11 & S1 §4.1.3, tr.11 \\
-Bản tin con & Features Req/Reply, Get/Set Config Req/Reply, \textbf{Flow Mod}, Port Mod,
-Packet Out, \textbf{Barrier Req/Reply}, Stats Req/Reply, Queue Config &
-\textbf{Packet In}, \textbf{Flow Removed}, Port Status, Error &
-\textbf{Hello}, \textbf{Echo Req/Reply}, Vendor \\
+Bản tin con & Features Req/Reply, Get/Set Config Req/Reply, \textbf{F-MOD}, Port Mod,
+Packet Out, \textbf{BARRIER}, Stats Req/Reply, Queue Config &
+\textbf{PKT-IN}, \textbf{FLW-REM}, Port Status, Error &
+\textbf{HELLO}, \textbf{ECHO}, Vendor \\
 \bottomrule
 \end{tabularx}
-\caption{Ba nhóm bản tin OpenFlow 1.0 (S1 §4.1, tr.10--11).
+\caption{Ba nhóm bản tin OpenFlow 1.0 (S1 §4.1, tr.10--11). Ký hiệu viết tắt
+được giải nghĩa trong bảng~\ref{tab:ba-nhom-key} ngay bên dưới.
 }
 \label{tab:ba-nhom}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X}
+\toprule
+Ký hiệu & Thông tin \\
+\midrule
+F-MOD & \code{OFPT\_FLOW\_MOD} --- thêm/sửa/xoá flow entry (mã 14) \\
+PKT-IN & \code{OFPT\_PACKET\_IN} --- gói không khớp entry nào, gửi lên controller (mã 10) \\
+FLW-REM & \code{OFPT\_FLOW\_REMOVED} --- báo entry đã bị xoá (mã 11) \\
+BARRIER & \code{OFPT\_BARRIER\_REQUEST} / \code{OFPT\_BARRIER\_REPLY} (mã 18/19) \\
+HELLO & \code{OFPT\_HELLO} --- bắt đầu phiên kết nối (mã 0) \\
+ECHO & \code{OFPT\_ECHO\_REQUEST} / \code{OFPT\_ECHO\_REPLY} (mã 2/3) \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng chỉ dẫn ký hiệu viết tắt cho bảng~\ref{tab:ba-nhom}.
+Mã bản tin lấy từ bảng~\ref{tab:ma-ban-tin}.
+}
+\label{tab:ba-nhom-key}
 \end{table}
 
 \paragraph{Điểm dễ sai: Barrier thuộc controller-to-switch.}
 Đặc tả xếp Barrier trong §4.1.1 ``Controller-to-Switch'' (tr.10): \emph{``Barrier
 request/reply messages are used by the controller to ensure message dependencies have been
 met.''} POX phân loại song song bằng decorator:
-\code{libopenflow_01.py:3709} $\rightarrow$ \code{@openflow_c_message("OFPT_BARRIER_REQUEST", 18)}
-và \code{:3674} $\rightarrow$ \code{@openflow_s_message("OFPT_BARRIER_REPLY", 19)}.
+\code{libopenflow\_01.py:3709} $\rightarrow$ \code{@openflow\_c\_message("OFPT\_BARRIER\_REQUEST", 18)}
+và \code{:3674} $\rightarrow$ \code{@openflow\_s\_message("OFPT\_BARRIER\_REPLY", 19)}.
 (Ở OpenFlow 1.3 trở đi Barrier mới chuyển sang symmetric --- nhưng bài này là 1.0.)
 
 \paragraph{Cầu nối đặc tả $\leftrightarrow$ mã nguồn POX.}
-POX dùng chính các decorator \code{openflow_c_message} / \code{openflow_s_message} /
-\code{openflow_sc_message} để gắn từng lớp message vào đúng nhóm --- trùng khít phân loại
+POX dùng chính các decorator \code{openflow\_c\_message} / \code{openflow\_s\_message} /
+\code{openflow\_sc\_message} để gắn từng lớp message vào đúng nhóm --- trùng khít phân loại
 §4.1 của đặc tả. Đây là bằng chứng trực tiếp rằng mã nguồn POX hiện thực đúng đặc tả.
 
 \subsection{Bảng mã bản tin OpenFlow 1.0}
 \label{sec:a-bang-ma}
 
-Đọc từ \code{libopenflow_01.py} (S2); mã trùng khít với đặc tả §5.3.1
+Đọc từ \code{libopenflow\_01.py} (S2); mã trùng khít với đặc tả §5.3.1
 (``OpenFlow header type values'', Appendix A, tr.24--25):
 
 \begin{table}[H]
@@ -102,39 +124,39 @@ $s$ = switch$\to$controller, $sc$ = hai chiều (symmetric).
 \label{tab:ma-ban-tin}
 \end{table}
 
-Wireshark hiển thị đúng các tên này (tiền tố \code{OFPT_}); bảng giá trị nằm tại
-\code{packet-openflow_v1.c:200-231} \cite{wireshark-src}.
+Wireshark hiển thị đúng các tên này (tiền tố \code{OFPT\_}); bảng giá trị nằm tại
+\code{packet-openflow\_v1.c:200-231} \cite{wireshark-src}.
 
 \subsection{Bản tin chủ chốt của phiên học bài này}
 \label{sec:a-ban-tin-chinh}
 
 \paragraph{Handshake: HELLO $\to$ FEATURES.}
-Khi TCP được thiết lập, cả hai bên gửi \code{OFPT_HELLO} (0); sau đó controller gửi
-\code{OFPT_FEATURES_REQUEST} (5), switch trả \code{OFPT_FEATURES_REPLY} (6) chứa
-\code{datapath_id}, số cổng và các trường hỗ trợ (S1 §5.3.1, tr.27; POX: S3 \code{of_01.py:783},
+Khi TCP được thiết lập, cả hai bên gửi \code{OFPT\_HELLO} (0); sau đó controller gửi
+\code{OFPT\_FEATURES\_REQUEST} (5), switch trả \code{OFPT\_FEATURES\_REPLY} (6) chứa
+\code{datapath\_id}, số cổng và các trường hỗ trợ (S1 §5.3.1, tr.27; POX: S3 \code{of\_01.py:783},
 \code{:223}). POX raise event \code{FeaturesReceived} khi nhận reply
-(\code{of_01.py:381-388}).
+(\code{of\_01.py:381-388}).
 
 \paragraph{PACKET\_IN (10) và PACKET\_OUT (13).}
-Khi gói không khớp entry nào và \code{miss_send_len} đủ lớn, switch gửi
-\code{OFPT_PACKET_IN} kèm tối đa 128 byte đầu của gói (\code{OFP_DEFAULT_MISS_SEND_LEN}
-= 128, \code{libopenflow_01.py:4457}) cùng \code{buffer_id} (S1 §5.3.2, tr.27--28).
-Controller xử lý xong gửi \code{OFPT_PACKET_OUT} để phát gói ra cổng mong muốn
---- thường đi kèm \code{OFPT_FLOW_MOD} để cài luật cho các gói sau.
+Khi gói không khớp entry nào và \code{miss\_send\_len} đủ lớn, switch gửi
+\code{OFPT\_PACKET\_IN} kèm tối đa 128 byte đầu của gói (\code{OFP\_DEFAULT\_MISS\_SEND\_LEN}
+= 128, \code{libopenflow\_01.py:4457}) cùng \code{buffer\_id} (S1 §5.3.2, tr.27--28).
+Controller xử lý xong gửi \code{OFPT\_PACKET\_OUT} để phát gói ra cổng mong muốn
+--- thường đi kèm \code{OFPT\_FLOW\_MOD} để cài luật cho các gói sau.
 
 \paragraph{FLOW\_MOD (14).}
-Thêm / sửa / xoá flow entry: các lệnh \code{OFPFC_ADD}, \code{OFPFC_MODIFY},
-\code{OFPFC_MODIFY_STRICT}, \code{OFPFC_DELETE}, \code{OFPFC_DELETE_STRICT}
-(S1 §4.5, tr.13). Cấu trúc \code{struct ofp_flow_mod} (Appendix A, tr.26--27) gồm:
-\code{match}, \code{cookie}, \code{command}, \code{idle_timeout},
-\code{hard_timeout}, \code{priority}, \code{buffer_id}, \code{out_port},
-\code{flags} + actions. POX đóng gói tại \code{libopenflow_01.py:2314-2354}
+Thêm / sửa / xoá flow entry: các lệnh \code{OFPFC\_ADD}, \code{OFPFC\_MODIFY},
+\code{OFPFC\_MODIFY\_STRICT}, \code{OFPFC\_DELETE}, \code{OFPFC\_DELETE\_STRICT}
+(S1 §4.5, tr.13). Cấu trúc \code{struct ofp\_flow\_mod} (Appendix A, tr.26--27) gồm:
+\code{match}, \code{cookie}, \code{command}, \code{idle\_timeout},
+\code{hard\_timeout}, \code{priority}, \code{buffer\_id}, \code{out\_port},
+\code{flags} + actions. POX đóng gói tại \code{libopenflow\_01.py:2314-2354}
 --- có \code{data} thì tự đóng gói kèm barrier + packet\_out.
 
 \paragraph{BARRIER (18/19).}
-Rào cản thứ tự xử lý: sau khi nhận \code{OFPT_BARRIER_REQUEST}, switch phải hoàn thành
-\emph{tất cả} request nhận trước đó rồi mới trả \code{OFPT_BARRIER_REPLY}
-(S1 §4.1.1, tr.10). POX dùng để chốt handshake (\code{of_01.py:363}).
+Rào cản thứ tự xử lý: sau khi nhận \code{OFPT\_BARRIER\_REQUEST}, switch phải hoàn thành
+\emph{tất cả} request nhận trước đó rồi mới trả \code{OFPT\_BARRIER\_REPLY}
+(S1 §4.1.1, tr.10). POX dùng để chốt handshake (\code{of\_01.py:363}).
 
 \paragraph{ECHO (2/3).}
 Đo độ trễ / kiểm tra kết nối sống. POX có component \code{openflow.keepalive}
@@ -168,70 +190,121 @@ S1 §3.3, tr.6 \\
 
 \paragraph{Phân biệt trường của entry và trường của message.}
 Rất nhiều tài liệu nhầm lẫn ở đây. Đặc tả định nghĩa entry gồm 3 thành phần trên;
-còn \code{priority}, \code{idle_timeout}, \code{hard_timeout}, \code{cookie}
-là các trường của \emph{message} \code{OFPT_FLOW_MOD} (S1 §4.6, tr.26--27), switch sao
+còn \code{priority}, \code{idle\_timeout}, \code{hard\_timeout}, \code{cookie}
+là các trường của \emph{message} \code{OFPT\_FLOW\_MOD} (S1 §4.6, tr.26--27), switch sao
 chép vào bảng khi cài:
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{l l X l}
+\begin{tabularx}{\textwidth}{c l X l}
 \toprule
-Trường & Thuộc & Ý nghĩa & Trích dẫn \\
+Ký hiệu & Thuộc & Ý nghĩa & Trích dẫn \\
 \midrule
-match / header fields & \textbf{Flow entry} & 12-tuple + wildcard & S1 §3.1; S2 \code{ofp_match_data} \\
-counters & \textbf{Flow entry} & cập nhật khi gói khớp & S1 §3.2 \\
-actions & \textbf{Flow entry} & forward / drop / modify & S1 §3.3 \\
-\code{priority} & Thông số cài (\code{FLOW_MOD}) & ưu tiên so khớp & S1 §4.6; S2 \code{ofp_flow_mod.priority} \\
-\code{idle/hard_timeout} & Thông số cài & xoá entry & S1 §4.6, §4.7 tr.15 \\
-\code{cookie} / \code{cookie_mask} & Thông số cài & ``opaque controller-issued identifier'' & S1 §4.6, tr.26--27 \\
-\code{command}, \code{buffer_id}, \code{out_port}, \code{flags} & Chỉ trong message & không lưu trong entry & S1 §4.6 \\
+MATCH & \textbf{Flow entry} & 12-tuple + wildcard & S1 §3.1; S2 \code{ofp\_match\_data} \\
+CNT & \textbf{Flow entry} & cập nhật khi gói khớp & S1 §3.2 \\
+ACT & \textbf{Flow entry} & forward / drop / modify & S1 §3.3 \\
+PRIO & Thông số cài (F-MOD) & ưu tiên so khớp & S1 §4.6; S2 \code{ofp\_flow\_mod.priority} \\
+TMO & Thông số cài (F-MOD) & xoá entry & S1 §4.6, §4.7 tr.15 \\
+CKY & Thông số cài (F-MOD) & ``opaque controller-issued identifier'' & S1 §4.6, tr.26--27 \\
+MSG & Chỉ trong message & không lưu trong entry & S1 §4.6 \\
 \bottomrule
 \end{tabularx}
-\caption{Trường nào thuộc flow entry, trường nào thuộc \codetext{OFPT\_FLOW\_MOD}.
+\caption{Trường nào thuộc flow entry, trường nào thuộc \code{OFPT\_FLOW\_MOD}.
+Ký hiệu viết tắt được giải nghĩa trong bảng~\ref{tab:entry-vs-msg-key} ngay bên dưới.
 }
 \label{tab:entry-vs-msg}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X}
+\toprule
+Ký hiệu & Thông tin \\
+\midrule
+MATCH & \code{match} / \code{header\_fields} --- tập trường khớp của flow entry \\
+CNT & \code{counters} --- bộ đếm của flow entry \\
+ACT & \code{actions} --- hành động của flow entry \\
+PRIO & \code{priority} --- trường của message \code{FLOW\_MOD} \\
+TMO & \code{idle\_timeout} và \code{hard\_timeout} --- trường của message \code{FLOW\_MOD} \\
+CKY & \code{cookie} và \code{cookie\_mask} --- trường của message \code{FLOW\_MOD} \\
+MSG & \code{command}, \code{buffer\_id}, \code{out\_port}, \code{flags} --- chỉ có trong message \\
+F-MOD & \code{OFPT\_FLOW\_MOD} --- bản tin controller$\to$switch cài/sửa/xoá entry \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng chỉ dẫn ký hiệu viết tắt cho bảng~\ref{tab:entry-vs-msg}.
+}
+\label{tab:entry-vs-msg-key}
 \end{table}
 
 \subsection{12-tuple và cơ chế wildcard}
 \label{sec:a-12tuple}
 
 Đặc tả (S1 §3.1, tr.3): \emph{``The fields in the OpenFlow \textbf{12-tuple} are listed in
-Table 2.''} Bảng sau đối chiếu 12 trường giữa đặc tả và POX (\code{ofp_match_data},
-\code{libopenflow_01.py:4467-4480}):
+Table 2.''} Bảng sau đối chiếu 12 trường giữa đặc tả và POX (\code{ofp\_match\_data},
+\code{libopenflow\_01.py:4467-4480}):
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{cl l r l}
+\begin{tabularx}{\textwidth}{c l X r l}
 \toprule
-\# & Tên POX & Trường trong đặc tả (Table 2) & Bit & Wildcard mask \\
+\# & Tên POX & Trường trong đặc tả (Table 2) & Bit & Mask \\
 \midrule
-1 & \code{in_port} & Ingress Port & --- & \code{OFPFW_IN_PORT} \\
-2 & \code{dl_src} & Ethernet source address & 48 & \code{OFPFW_DL_SRC} \\
-3 & \code{dl_dst} & Ethernet destination address & 48 & \code{OFPFW_DL_DST} \\
-4 & \code{dl_vlan} & VLAN id & 12 & \code{OFPFW_DL_VLAN} \\
-5 & \code{dl_vlan_pcp} & VLAN priority & 3 & \code{OFPFW_DL_VLAN_PCP} \\
-6 & \code{dl_type} & Ethernet type & 16 & \code{OFPFW_DL_TYPE} \\
-7 & \code{nw_tos} & IP ToS bits & 8 & \code{OFPFW_NW_TOS} \\
-8 & \code{nw_proto} & IP protocol & 8 & \code{OFPFW_NW_PROTO} \\
-9 & \code{nw_src} & IP source address & 32 & \code{OFPFW_NW_SRC_ALL} \\
-10 & \code{nw_dst} & IP destination address & 32 & \code{OFPFW_NW_DST_ALL} \\
-11 & \code{tp_src} & TCP/UDP source port & 16 & \code{OFPFW_TP_SRC} \\
-12 & \code{tp_dst} & TCP/UDP destination port & 16 & \code{OFPFW_TP_DST} \\
+1 & \code{in\_port} & Ingress Port & --- & W-IN\_PORT \\
+2 & \code{dl\_src} & Ethernet source address & 48 & W-DL\_SRC \\
+3 & \code{dl\_dst} & Ethernet destination address & 48 & W-DL\_DST \\
+4 & \code{dl\_vlan} & VLAN id & 12 & W-DL\_VLAN \\
+5 & \code{dl\_vlan\_pcp} & VLAN priority & 3 & W-DL\_VLAN\_PCP \\
+6 & \code{dl\_type} & Ethernet type & 16 & W-DL\_TYPE \\
+7 & \code{nw\_tos} & IP ToS bits & 8 & W-NW\_TOS \\
+8 & \code{nw\_proto} & IP protocol & 8 & W-NW\_PROTO \\
+9 & \code{nw\_src} & IP source address & 32 & W-NW\_SRC\_ALL \\
+10 & \code{nw\_dst} & IP destination address & 32 & W-NW\_DST\_ALL \\
+11 & \code{tp\_src} & TCP/UDP source port & 16 & W-TP\_SRC \\
+12 & \code{tp\_dst} & TCP/UDP destination port & 16 & W-TP\_DST \\
 \bottomrule
-\end{tabular}
-\caption{12-tuple: đối chiếu đặc tả S1 Table 2 $\leftrightarrow$ POX \codetext{ofp\_match\_data}.
+\end{tabularx}
+\caption{12-tuple: đối chiếu đặc tả S1 Table 2 $\leftrightarrow$ POX \code{ofp\_match\_data}.
+Cột ``Mask'' dùng ký hiệu viết tắt, giải nghĩa trong bảng~\ref{tab:12tuple-key} ngay bên dưới.
 }
 \label{tab:12tuple}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l}
+\toprule
+Ký hiệu & Thông tin \\
+\midrule
+W-IN\_PORT & \code{OFPFW\_IN\_PORT} --- bỏ qua trường \code{in\_port} \\
+W-DL\_SRC & \code{OFPFW\_DL\_SRC} --- bỏ qua \code{dl\_src} \\
+W-DL\_DST & \code{OFPFW\_DL\_DST} --- bỏ qua \code{dl\_dst} \\
+W-DL\_VLAN & \code{OFPFW\_DL\_VLAN} --- bỏ qua \code{dl\_vlan} \\
+W-DL\_VLAN\_PCP & \code{OFPFW\_DL\_VLAN\_PCP} --- bỏ qua \code{dl\_vlan\_pcp} \\
+W-DL\_TYPE & \code{OFPFW\_DL\_TYPE} --- bỏ qua \code{dl\_type} \\
+W-NW\_TOS & \code{OFPFW\_NW\_TOS} --- bỏ qua \code{nw\_tos} \\
+W-NW\_PROTO & \code{OFPFW\_NW\_PROTO} --- bỏ qua \code{nw\_proto} \\
+W-NW\_SRC\_ALL & \code{OFPFW\_NW\_SRC\_ALL} --- bỏ qua \code{nw\_src} \\
+W-NW\_DST\_ALL & \code{OFPFW\_NW\_DST\_ALL} --- bỏ qua \code{nw\_dst} \\
+W-TP\_SRC & \code{OFPFW\_TP\_SRC} --- bỏ qua \code{tp\_src} \\
+W-TP\_DST & \code{OFPFW\_TP\_DST} --- bỏ qua \code{tp\_dst} \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng chỉ dẫn ký hiệu viết tắt cho cột ``Mask'' của bảng~\ref{tab:12tuple}.
+Giá trị bit tương ứng lấy từ S2 \code{libopenflow\_01.py:512-537}.
+}
+\label{tab:12tuple-key}
 \end{table}
 
 \paragraph{Cơ chế wildcard.}
 Mỗi trường có một bit tương ứng trong mask \code{wildcards} (32 bit). Bit = 1 nghĩa là
 \emph{bỏ qua} trường đó (khớp mọi giá trị); bit = 0 nghĩa là so khớp chính xác. POX biểu diễn
-bằng một số nguyên khởi tạo \code{OFPFW_ALL} --- tức wildcard tất cả ---
-\code{libopenflow_01.py:1045}. Cơ chế này cho phép một entry khớp cả một lớp lưu lượng,
-ví dụ chỉ khớp \code{dl_dst} multicast để bắt cả nhóm.
+bằng một số nguyên khởi tạo \code{OFPFW\_ALL} --- tức wildcard tất cả ---
+\code{libopenflow\_01.py:1045}. Cơ chế này cho phép một entry khớp cả một lớp lưu lượng,
+ví dụ chỉ khớp \code{dl\_dst} multicast để bắt cả nhóm.
 
 \paragraph{Quy tắc ưu tiên (S1 §3.3.1, tr.9).}
 \begin{itemize}
@@ -242,8 +315,8 @@ ví dụ chỉ khớp \code{dl_dst} multicast để bắt cả nhóm.
 
 Nối vào demo (phần C): component \code{openflow.discovery} của POX cài flow bắt LLDP với
 \code{priority = 65000} (S4 \code{discovery.py:264}) --- \textbf{cao hơn}
-\code{OFP_DEFAULT_PRIORITY = 0x8000 = 32768} (\code{libopenflow_01.py:4463}) mà
-\code{l2_learning} dùng. Nếu ngược lại, flow của \code{l2_learning} có thể ``ăn'' gói
+\code{OFP\_DEFAULT\_PRIORITY = 0x8000 = 32768} (\code{libopenflow\_01.py:4463}) mà
+\code{l2\_learning} dùng. Nếu ngược lại, flow của \code{l2\_learning} có thể ``ăn'' gói
 LLDP trước và làm discovery không dựng được topology.
 
 \subsection{Actions}
@@ -275,6 +348,6 @@ NORMAL & Optional & Xử lý như switch/bridge thông thường \\
 \end{table}
 
 Đặc tả nhấn mạnh: \emph{``If no forward actions are present, the packet is dropped''} ---
-không có action forward thì gói bị drop. Điểm này giải thích hành vi của \code{l2_learning}
-ở phần B/C: khi chưa biết cổng đích, nó \textbf{flood} bằng \code{OFPP_FLOOD}
+không có action forward thì gói bị drop. Điểm này giải thích hành vi của \code{l2\_learning}
+ở phần B/C: khi chưa biết cổng đích, nó \textbf{flood} bằng \code{OFPP\_FLOOD}
 (thay vì cài một flow entry rỗng hành động --- entry đó sẽ drop gói).
