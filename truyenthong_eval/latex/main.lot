@@ -1,0 +1,16 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Các thành phần flow được sử dụng trong thí nghiệm}}{2}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Các bản tin OpenFlow liên quan đến kịch bản}}{2}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Các thành phần POX dùng trong lab}}{3}{table.caption.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces DPID và ánh xạ các cổng switch}}{5}{table.caption.7}%
+\contentsline {table}{\numberline {5}{\ignorespaces Địa chỉ và vị trí kết nối của 12 host}}{5}{table.caption.8}%
+\contentsline {table}{\numberline {6}{\ignorespaces Phiên bản lấy từ \texttt {environment.json} và log POX}}{6}{table.caption.9}%
+\contentsline {table}{\numberline {7}{\ignorespaces Nguồn quan sát và bộ lọc khi phân tích}}{7}{table.caption.10}%
+\contentsline {table}{\numberline {8}{\ignorespaces Các bước đo theo đúng thứ tự thực thi}}{7}{table.caption.11}%
+\contentsline {table}{\numberline {9}{\ignorespaces Đối chiếu phiên TCP và frame bắt tay trong \texttt {control.pcap}}}{8}{table.caption.12}%
+\contentsline {table}{\numberline {10}{\ignorespaces Bốn frame của lượt ping đầu tại liên kết s1--s2 trong \texttt {data.pcap}}}{9}{table.caption.15}%
+\contentsline {table}{\numberline {11}{\ignorespaces Các bản tin của s2 liên quan lượt ping đầu trong \texttt {control.pcap}}}{11}{table.caption.18}%
+\contentsline {table}{\numberline {12}{\ignorespaces Số bản tin cho riêng ICMP h1--h12 trên cả ba switch theo từng lượt}}{12}{table.caption.20}%
+\contentsline {table}{\numberline {13}{\ignorespaces Bộ đếm thực đo của flow ICMP Echo Request chiều h1 đến h12}}{12}{table.caption.21}%
+\contentsline {table}{\numberline {14}{\ignorespaces Kết quả ping thực đo từ các tệp log}}{13}{table.caption.22}%
+\contentsline {table}{\numberline {15}{\ignorespaces Tệp bằng chứng kèm báo cáo}}{16}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Mốc thực thi ngày 18/12/2026, chuyển từ epoch sang UTC+7}}{16}{table.16}%

@@ -1,0 +1,747 @@
+POX 0.7.0 (gar) / Copyright 2011-2020 James McCauley, et al.
+DEBUG:core:POX 0.7.0 (gar) going up...
+DEBUG:core:Running on CPython (3.8.10/Mar 18 2025 20:04:55)
+DEBUG:core:Platform is Linux-5.15.0-139-generic-x86_64-with-glibc2.29
+WARNING:version:Support for Python 3 is experimental.
+INFO:core:POX 0.7.0 (gar) is up.
+DEBUG:openflow.of_01:Listening on 127.0.0.1:6633
+INFO:openflow.of_01:[00-00-00-00-00-02 4] connected
+DEBUG:forwarding.l2_learning:Connection [00-00-00-00-00-02 4]
+INFO:openflow.of_01:[00-00-00-00-00-01 2] connected
+DEBUG:forwarding.l2_learning:Connection [00-00-00-00-00-01 2]
+INFO:openflow.of_01:[00-00-00-00-00-03 3] connected
+DEBUG:forwarding.l2_learning:Connection [00-00-00-00-00-03 3]
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:01.1
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing answers: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.4
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+ERROR:packet:(dns) parsing questions: ord() expected string of length 1, but int found
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:09.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:09.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:0a.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:0a.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:0b.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:0b.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:01.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:01.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.1 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:01.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:02.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:02.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.2 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:02.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:03.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:03.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.3 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:03.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:04.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.5 -> 02:00:00:00:00:04.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.4 -> 02:00:00:00:00:0c.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:04.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:05.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:05.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.1 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:05.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:06.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:06.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.2 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:06.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:07.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:07.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.3 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:07.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:08.5
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.6 -> 02:00:00:00:00:08.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.4 -> 02:00:00:00:00:0c.6
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:08.5 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:09.1
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:09.1 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:0a.2
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0a.2 -> 02:00:00:00:00:0c.4
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0c.4 -> 02:00:00:00:00:0b.3
+DEBUG:forwarding.l2_learning:installing flow for 02:00:00:00:00:0b.3 -> 02:00:00:00:00:0c.4
+DEBUG:openflow.of_01:1 connection aborted
+INFO:openflow.of_01:[00-00-00-00-00-01 2] closed
+INFO:openflow.of_01:[00-00-00-00-00-03 3] closed
+INFO:openflow.of_01:[00-00-00-00-00-02 4] closed
+INFO:core:Going down...
+INFO:core:Down.

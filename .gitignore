@@ -1,3 +1,8 @@
 P2_overflow/openflow/
 P2_overflow/pox/
 P2_overflow/wireshark/
+truyenthong/
+truyenthong_eval/tools/
+truyenthong_eval/ovl_test/
+*.ps1
+*.html

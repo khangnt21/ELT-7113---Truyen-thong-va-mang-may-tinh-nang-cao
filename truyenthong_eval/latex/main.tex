@@ -1,0 +1,792 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.25cm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,
+ ItalicFont=texgyrecursor-italic.otf,BoldItalicFont=texgyrecursor-bolditalic.otf,Scale=0.82]
+\usepackage{amsmath,booktabs,array,tabularx,longtable,multirow}
+\usepackage{graphicx,xcolor,tikz,pgfplots}
+\graphicspath{{../shots/}}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\pgfplotsset{compat=1.17}
+\usepackage{fvextra,enumitem,float,caption,fancyhdr,titlesec,needspace,xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{16334B}
+\definecolor{teal}{HTML}{087E8B}
+\definecolor{pale}{HTML}{EEF5F7}
+\definecolor{warm}{HTML}{BE6C32}
+\hypersetup{pdftitle={OpenFlow 1.0 và bộ điều khiển POX},
+ pdfsubject={Mô phỏng SDN với 12 host, 3 switch và kết quả thực nghiệm}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\appendixname}{Phụ lục}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{3em}
+\hyphenpenalty=10000
+\setlist{nosep,leftmargin=1.5em,topsep=4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\titleformat{\section}{\large\bfseries\sffamily\color{navy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{navy}}{\thesubsection.}{0.6em}{}
+\preto\section{\Needspace{8\baselineskip}}
+\preto\subsection{\Needspace{4\baselineskip}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small OpenFlow 1.0 và POX}
+\fancyhead[R]{\small Truyền thông và mạng máy tính}
+\fancyfoot[C]{\thepage}
+\input{metadata.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[navy,line width=1.2pt] ([xshift=1.4cm,yshift=-1.4cm]current page.north west)
+ rectangle ([xshift=-1.4cm,yshift=1.4cm]current page.south east);
+\draw[teal,line width=0.4pt] ([xshift=1.55cm,yshift=-1.55cm]current page.north west)
+ rectangle ([xshift=-1.55cm,yshift=1.55cm]current page.south east);
+\end{tikzpicture}
+\centering
+{\large\bfseries \TenTruong\par}
+{\large \TenKhoa\par}
+\vspace{1.7cm}
+{\large MÔN TRUYỀN THÔNG VÀ MẠNG MÁY TÍNH\par}
+\vspace{0.7cm}
+{\Large\bfseries BÁO CÁO BÀI TẬP NHÓM 1\par}
+\vspace{0.9cm}
+{\huge\bfseries\sffamily\color{navy} OPENFLOW 1.0\par}
+\vspace{0.25cm}
+{\huge\bfseries\sffamily\color{navy} VÀ BỘ ĐIỀU KHIỂN POX\par}
+\vspace{0.65cm}
+{\large Mô phỏng SDN với 12 host, 3 switch và 1 controller\par}
+\vspace{1.1cm}
+\begin{tikzpicture}[every node/.style={font=\sffamily\small},>=Latex]
+\node[draw=teal,rounded corners,fill=pale,minimum width=3cm] (c) at (0,1.4) {POX / OpenFlow 1.0};
+\foreach \x/\name in {-2.7/s1,0/s2,2.7/s3}{
+ \node[draw=navy,fill=navy!7,minimum width=1.2cm] (\name) at (\x,0) {\name};
+ \draw[dashed,teal,->] (c) -- (\name);
+}
+\draw[navy,thick] (s1)--(s2)--(s3);
+\end{tikzpicture}\par
+\vspace{1cm}
+\begin{tabular}{ll}
+Giảng viên hướng dẫn: & \GiangVien\\[5pt]
+Lớp học phần: & \LopHocPhan\\[5pt]
+Thành viên 1: & \ThanhVienMot\\[5pt]
+Thành viên 2: & \ThanhVienHai\\[5pt]
+Thành viên 3: & \ThanhVienBa\\[5pt]
+\end{tabular}
+\vfill
+{Ngày thực nghiệm: 18/12/2026\par}
+{Ngày nộp: \NgayNop\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+Báo cáo khảo sát cơ chế điều khiển chuyển tiếp bằng OpenFlow 1.0 trong mạng
+SDN gồm 12 host, ba switch Open vSwitch và bộ điều khiển POX. Ứng dụng
+\code{forwarding.l2\_learning} học MAC trên từng switch rồi cài flow theo lưu
+lượng thực tế. Kịch bản tự động đồng thời lưu gói điều khiển, gói dữ liệu,
+bảng flow, log ping và các mốc thời gian để đối chiếu.
+
+Dữ liệu được lấy từ lần chạy \code{20261218-101151-157387} ngày 18/12/2026
+(UTC+7). Lượt ping đầu h1--h12 nhận đủ 1/1 phản hồi; năm ping tiếp nhận đủ
+5/5; ping sau khoảng chờ nhận đủ 1/1. RTT trung bình tương ứng là
+11,819 ms, 0,169 ms và 9,165 ms. Flow ICMP chiều đi trên cả ba switch có
+bộ đếm được ghi nhận lần lượt 1 rồi 4 trong hai bản dump; sau khoảng chờ
+12,049 giây, các flow ICMP khảo sát không còn và được cài lại khi ping.
+Pingall đạt 132/132 lượt kiểm tra, mất gói 0\%.
+
+PCAP cho thấy lượt năm ping tiếp không phát sinh \code{PACKET\_IN} hay
+\code{FLOW\_MOD} cho ICMP h1--h12, trong khi lượt đầu và lượt sau timeout
+đều có các bản tin này. Kết quả hỗ trợ nhận xét rằng switch sử dụng flow
+còn hiệu lực để chuyển tiếp tại chỗ. Chênh lệch giữa bộ đếm tức thời và số
+gói thực tế được giữ nguyên và phân tích như một giới hạn phép đo.
+
+\noindent\textbf{Từ khóa:} SDN, OpenFlow 1.0, POX, Mininet, Open vSwitch,
+MAC learning, flow timeout.
+
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\section{Mục tiêu và phạm vi}
+\subsection{Mục tiêu thực nghiệm}
+Bài thí nghiệm theo dõi cách POX điều khiển OVS qua OpenFlow 1.0 và cách
+quyết định điều khiển trở thành hành vi chuyển tiếp trên đường dữ liệu.
+Các mục tiêu cụ thể là:
+\begin{enumerate}
+\item Nhận diện bản tin bắt tay và các bản tin trực tiếp tham gia xử lý gói.
+\item Giải thích cấu trúc mô-đun, bảng học MAC và logic cài flow của POX.
+\item Theo dõi ARP và ICMP giữa h1 với h12 qua ba switch nối chuỗi.
+\item Đối chiếu PCAP với cổng vào/ra, timeout và bộ đếm trong bảng flow.
+\item Kiểm tra kết nối toàn mạng bằng 132 lượt ping có hướng.
+\end{enumerate}
+
+\subsection{Phạm vi và nguồn dữ liệu}
+Đây là mạng ảo chạy trên một máy Linux; các host Mininet dùng không gian
+tên mạng riêng và chia sẻ nhân hệ điều hành~\cite{mininet}. OVS thực hiện chức năng
+switch; POX là một tiến trình điều khiển riêng. Topology không có vòng lặp,
+không có định tuyến liên mạng, VLAN, QoS hay cơ chế dự phòng controller.
+Kịch bản không đặt băng thông hoặc độ trễ nhân tạo cho liên kết.
+
+Các kết quả thuộc một lần chạy, được lưu trong
+\path{results/20261218-101151-157387/}. Bản sao đầy đủ nằm trong
+\path{latex/evidence/}. Không suy rộng RTT của lần chạy này thành hiệu
+năng của thiết bị vật lý hoặc của OpenFlow trong mọi môi trường.
+
+\section{Cơ sở OpenFlow 1.0}
+\subsection{Mặt phẳng điều khiển và mặt phẳng dữ liệu}
+Trong cấu hình thí nghiệm, lưu lượng người dùng đi giữa các host qua các
+cổng Ethernet ảo của OVS. Mỗi switch đồng thời duy trì một phiên TCP riêng
+đến POX trên loopback, cổng 6633. Các lệnh và sự kiện OpenFlow đi trên
+phiên điều khiển này. Khi đã có flow phù hợp còn hiệu lực, switch chuyển
+gói tại chỗ theo hành động đã cài.
+
+POX trong bài vận hành như một ứng dụng học MAC cho từng switch. Ứng dụng
+không tính đường đi ngắn nhất từ một bản đồ toàn mạng. Đường h1--h12 được
+quyết định bởi topology chuỗi, kết hợp quá trình học cổng từ MAC nguồn.
+
+\subsection{Flow entry và cơ chế tra bảng}
+Một flow entry mô tả điều kiện nhận dạng lưu lượng và hành động cần thực
+hiện. Những thành phần được quan sát trong bài gồm:
+\begin{table}[H]
+\centering
+\caption{Các thành phần flow được sử dụng trong thí nghiệm}
+\begin{tabularx}{\linewidth}{lY}
+\toprule Thành phần & Ý nghĩa khi đọc kết quả\\\midrule
+Match & Cổng vào, MAC, EtherType, IP, loại và mã ICMP; rule thực tế có thể khớp nhiều trường.\\
+Actions & Cổng ra như \code{output:6}; danh sách hành động rỗng có nghĩa bỏ gói.\\
+Counters & \code{n\_packets}, \code{n\_bytes}: số gói và byte được thống kê cho rule.\\
+Timeout & Thời gian không hoạt động tối đa và tuổi thọ tối đa của rule.\\
+Priority & Dùng khi so các rule phù hợp theo quy tắc của phiên bản giao thức.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Khi không có flow khớp trong cấu hình lab, switch báo gói về controller
+bằng \code{PACKET\_IN}. POX có thể flood frame chưa biết đích, hoặc cài
+flow chuyển tiếp nếu đã học cổng của MAC đích. Logic này được xác nhận
+trực tiếp từ mã \code{l2\_learning.py} dùng trong lần chạy~\cite{poxcode}.
+
+\subsection{Header và các bản tin chính}
+Header OpenFlow gồm phiên bản, loại, tổng độ dài và mã giao dịch
+\code{xid}, dài tổng cộng 8 byte. OpenFlow 1.0 dùng phiên bản trên dây
+\code{0x01}. Một segment TCP có thể chứa nhiều bản tin OpenFlow; số frame
+PCAP vì vậy không phải số thứ tự bản tin~\cite{ofspec}.
+
+\begin{table}[H]
+\centering\small
+\caption{Các bản tin OpenFlow liên quan đến kịch bản}
+\begin{tabularx}{\linewidth}{lY}
+\toprule Bản tin & Vai trò\\\midrule
+\code{HELLO} & Trao đổi ban đầu giữa switch và controller.\\
+\code{FEATURES\_REQUEST/REPLY} & Truy vấn và cung cấp DPID, cổng, khả năng của switch.\\
+\code{PACKET\_IN} & Báo frame cần xử lý, kèm cổng vào và thông tin bộ đệm.\\
+\code{PACKET\_OUT} & Chỉ định xử lý một frame cụ thể.\\
+\code{FLOW\_MOD} & Thêm, sửa hoặc xóa flow entry.\\
+\code{BARRIER\_REQUEST/REPLY} & Đồng bộ việc xử lý các bản tin trước barrier.\\
+\code{STATS\_REQUEST/REPLY} & Truy vấn thống kê hoặc thông tin switch.\\
+\code{ECHO\_REQUEST/REPLY} & Kiểm tra khả năng phản hồi của kênh điều khiển.\\
+\code{PORT\_STATUS} & Thông báo trạng thái cổng.\\
+\code{FLOW\_REMOVED} & Thông báo xóa flow khi cấu hình yêu cầu gửi thông báo.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Việc một loại bản tin được giao thức định nghĩa không có nghĩa nó nhất
+thiết xuất hiện trong lần chạy ngắn này. Chẳng hạn, kết luận flow hết hạn
+trong báo cáo dựa trên dump và lần cài lại, không dựa vào giả định đã có
+\code{FLOW\_REMOVED}.
+
+\section{Tổ chức POX và logic học MAC}
+\subsection{Các mô-đun sử dụng}
+POX tổ chức các thành phần theo cơ chế sự kiện. Mỗi switch kết nối thành
+công phát sinh \code{ConnectionUp}; ứng dụng tạo một đối tượng học MAC
+cho kết nối đó. Sự kiện \code{PacketIn} chuyển thông tin gói từ lớp OpenFlow
+đến ứng dụng.
+
+\begin{table}[H]
+\centering\small
+\caption{Các thành phần POX dùng trong lab}
+\begin{tabularx}{\linewidth}{lY}
+\toprule Mô-đun & Chức năng\\\midrule
+\code{pox.core}, \code{pox.lib.revent} & Đăng ký thành phần và phân phối sự kiện.\\
+\code{openflow.of\_01} & Duy trì phiên OpenFlow 1.0 với switch.\\
+\code{openflow.libopenflow\_01} & Mã hóa, giải mã và tạo bản tin giao thức.\\
+\code{pox.lib.packet} & Phân tích Ethernet, ARP, IPv4, ICMP và các giao thức khác.\\
+\code{forwarding.l2\_learning} & Học MAC, chọn cổng và cài flow.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering\input{figures/pox_modules.tex}
+\caption{Luồng xử lý sự kiện giữa OVS, lớp OpenFlow và ứng dụng POX}
+\label{fig:pox}
+\end{figure}
+
+\subsection{Thuật toán xử lý frame}
+Với frame hợp lệ trong bài, ứng dụng ghi MAC nguồn cùng cổng vào của
+switch báo sự kiện. Với địa chỉ đích broadcast/multicast hoặc chưa biết,
+POX yêu cầu flood. Nếu biết cổng đích và cổng này khác cổng vào, POX tạo
+flow theo header và cổng vào, đặt \code{idle\_timeout=10},
+\code{hard\_timeout=30}, rồi thêm hành động đưa ra cổng đích. Một số
+frame điều khiển tầng liên kết bị lọc theo logic sẵn có của ứng dụng.
+
+\begin{figure}[H]
+\centering\input{figures/learning.tex}
+\caption{Logic học MAC và lựa chọn xử lý frame trong ứng dụng}
+\label{fig:learning}
+\end{figure}
+
+\subsection{Phân biệt các bảng trạng thái}
+Ba loại trạng thái cùng tồn tại nhưng phục vụ mục đích khác nhau:
+\begin{itemize}
+\item ARP cache trên host ánh xạ IP sang MAC để tạo frame Ethernet.
+\item Bảng \code{macToPort} trong POX ánh xạ MAC sang cổng theo từng switch.
+\item Bảng flow trong OVS chứa điều kiện khớp, hành động, bộ đếm và timeout.
+\end{itemize}
+Trong mã ứng dụng này, timeout 10/30 giây được đặt cho flow OVS, không
+phải thời hạn xóa \code{macToPort}. Hết hạn flow ICMP không tự xóa ARP
+cache của host và cũng không tự xóa bảng học MAC của POX.
+
+\section{Thiết kế mạng và môi trường}
+\subsection{Topology và đánh số cổng}
+\begin{figure}[H]
+\centering\input{figures/topology.tex}
+\caption{Mạng 12 host, ba switch nối chuỗi và một POX controller}
+\label{fig:topology}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{DPID và ánh xạ các cổng switch}
+\begin{tabularx}{\linewidth}{llYY}
+\toprule Switch & DPID (hex) & Cổng 1--4 & Cổng liên switch\\\midrule
+s1 & \code{0000000000000001} & h1--h4 & 5 nối s2:5\\
+s2 & \code{0000000000000002} & h5--h8 & 5 nối s1:5; 6 nối s3:5\\
+s3 & \code{0000000000000003} & h9--h12 & 5 nối s2:6\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Địa chỉ và vị trí kết nối của 12 host}
+\begin{tabular}{llll}
+\toprule Host & IPv4 (/24) & MAC & Cổng switch\\\midrule
+h1 & 10.0.0.1 & \code{02:00:00:00:00:01} & s1:1\\
+h2 & 10.0.0.2 & \code{02:00:00:00:00:02} & s1:2\\
+h3 & 10.0.0.3 & \code{02:00:00:00:00:03} & s1:3\\
+h4 & 10.0.0.4 & \code{02:00:00:00:00:04} & s1:4\\
+h5 & 10.0.0.5 & \code{02:00:00:00:00:05} & s2:1\\
+h6 & 10.0.0.6 & \code{02:00:00:00:00:06} & s2:2\\
+h7 & 10.0.0.7 & \code{02:00:00:00:00:07} & s2:3\\
+h8 & 10.0.0.8 & \code{02:00:00:00:00:08} & s2:4\\
+h9 & 10.0.0.9 & \code{02:00:00:00:00:09} & s3:1\\
+h10 & 10.0.0.10 & \code{02:00:00:00:00:0a} & s3:2\\
+h11 & 10.0.0.11 & \code{02:00:00:00:00:0b} & s3:3\\
+h12 & 10.0.0.12 & \code{02:00:00:00:00:0c} & s3:4\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Môi trường thực tế}
+\begin{table}[H]
+\centering
+\caption{Phiên bản lấy từ \code{environment.json} và log POX}
+\begin{tabularx}{\linewidth}{lY}
+\toprule Thành phần & Phiên bản/cấu hình\\\midrule
+Hệ điều hành & Ubuntu 20.04.6 LTS\\
+Mininet & 2.2.2, chạy bằng Python 2.7.18\\
+Open vSwitch & 2.13.8; DB Schema 8.2.0\\
+POX & 0.7.0 (gar), chạy bằng Python 3.8.10\\
+Commit POX & \code{5f82461e01f8822bd7336603b361bff4ffbd2380}\\
+Kênh điều khiển & TCP, \code{127.0.0.1:6633}, OpenFlow 1.0\\
+OVS & \code{protocols=OpenFlow10}, \code{failMode=secure}\\
+Địa chỉ host & IPv4 /24, MAC đặt tường minh; ARP động\\
+Điểm bắt dữ liệu & \code{s1-eth5}, lọc ARP hoặc ICMP\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Phiên bản Wireshark không được ghi trong dữ liệu chạy và Wireshark không
+tham gia tạo PCAP. Báo cáo không gán một phiên bản giả định cho công cụ
+này. Số frame và các trường giao thức được trích trực tiếp từ PCAP.
+
+\section{Thiết lập và quy trình thu dữ liệu}
+\subsection{Điều kiện trước khi chạy}
+Máy phải có Mininet, OVS hoạt động, Python tương ứng, POX, tcpdump và ping.
+Trên một máy Ubuntu 20.04 tương tự, các bước chuẩn bị thông thường là:
+\begin{Verbatim}[fontsize=\small,breaklines=true,frame=single]
+sudo apt update
+sudo apt install mininet openvswitch-switch tcpdump wireshark git python2 python3
+sudo systemctl start openvswitch-switch
+git clone https://github.com/noxrepo/pox.git
+git -C pox checkout 5f82461e01f8822bd7336603b361bff4ffbd2380
+\end{Verbatim}
+Các lệnh trên dùng khi chuẩn bị môi trường mới. Trên máy đã có dự án,
+không cần clone hoặc checkout lại thư mục POX. Cần dừng lab cũ dùng
+s1/s2/s3 và bảo đảm cổng 6633 chưa được tiến trình khác sử dụng.
+Không dùng dọn mạng toàn cục để thay thế việc xác định lab đang hoạt động.
+
+\subsection{Hai chương trình của dự án}
+\code{topology\_sdn.py} tạo mạng, đặt IP/MAC/DPID/cổng, khai báo controller
+từ xa, rồi chờ cả ba switch kết nối. Với tham số \code{--results}, chương
+trình thực hiện thí nghiệm tự động; khi không có tham số này, nó mở CLI.
+
+\code{run\_simulation.py} điều phối POX, bắt gói điều khiển, chạy Mininet,
+ghi phiên bản và thu dọn các tiến trình do lần chạy tạo ra. Trình chạy
+tự chọn Python có thể import Mininet, nên POX và Mininet có thể dùng hai
+interpreter khác nhau. Trong trường hợp bị tắt cưỡng bức, cần kiểm tra lại
+trạng thái mạng trước lần chạy kế tiếp.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,frame=single]
+cd /home/manh/truyenthong
+python3 run_simulation.py --check
+sudo /usr/bin/python3 run_simulation.py
+\end{Verbatim}
+
+\subsection{Thứ tự khởi động và hai điểm bắt gói}
+Trình chạy ghi môi trường, bắt TCP cổng 6633 trên \code{lo}, khởi động POX,
+rồi mới tạo mạng. Sau khi switch kết nối đủ, chương trình tắt IPv6 trên các
+host để giảm lưu lượng ngoài mục tiêu và bắt ARP/ICMP trên \code{s1-eth5}.
+Cấu hình ARP động của IPv4 được giữ nguyên.
+
+\begin{table}[H]
+\centering\small
+\caption{Nguồn quan sát và bộ lọc khi phân tích}
+\begin{tabularx}{\linewidth}{llY}
+\toprule Tệp & Điểm bắt & Bộ lọc hiển thị Wireshark\\\midrule
+\code{control.pcap} & \code{lo} & \code{tcp.port == 6633}; thêm \code{openflow\_v1} và chọn \code{tcp.stream}.\\
+\code{data.pcap} & \code{s1-eth5} & \code{arp || (icmp \&\& ip.addr == 10.0.0.1 \&\& ip.addr == 10.0.0.12)}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Nếu cần, dùng Decode As để giải mã TCP cổng 6633 thành OpenFlow. Tên bộ
+lọc \code{openflow\_v1} được Wireshark công bố~\cite{wireshark}.
+Lệnh \code{ovs-ofctl} truy cập kênh quản trị cục bộ của OVS để đọc bảng
+flow~\cite{ovsmanual}; bản dump này bổ sung bằng chứng cho phiên TCP POX,
+không phải là một gói dữ liệu của host.
+
+\subsection{Các lượt chạy và thời gian}
+\begin{table}[H]
+\centering\small
+\caption{Các bước đo theo đúng thứ tự thực thi}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule Lượt & Thao tác & Dữ liệu lưu\\\midrule
+Ban đầu & Dump cả ba bảng flow và danh sách cổng. & \code{baseline-*.flows.txt}, \code{*-ports.txt}.\\
+Ping đầu & \code{h1 ping -n -c 1 -W 2 10.0.0.12} & Log ping, PCAP và dump sau lượt.\\
+Ping tiếp & \code{h1 ping -n -c 5 -i 0.2 -W 2 10.0.0.12} & Log năm ping và dump ngay sau đó.\\
+Chờ & Chờ 12 giây, không phát ICMP thử nghiệm. & Dump \code{after\_idle-*}.\\
+Ping lại & Ping một lần như lượt đầu. & Log và dump sau cài lại.\\
+Toàn mạng & \code{pingall}, chờ mỗi phản hồi tối đa 2 giây. & \code{mininet.log}, \code{summary.json}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Các mốc UTC trong JSON được chuyển sang UTC+7 trong báo cáo. Thời điểm
+\code{baseline} là 10:11:56,711864; kết thúc kịch bản đo lúc
+10:12:11,157268 ngày 18/12/2026. Hai bản bắt gói dùng cùng đồng hồ máy.
+
+\section{Kết quả và phân tích thực nghiệm}
+\subsection{Bắt tay và nhận diện từng switch}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Đối chiếu phiên TCP và frame bắt tay trong \code{control.pcap}}
+\label{tab:handshake}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule & & & Cổng TCP & \multicolumn{3}{c}{Frame}\\
+Switch & DPID & Stream & của switch & HELLO$^*$ & F. Req. & F. Reply\\\midrule
+\input{generated/handshake_rows.tex}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize
+$^*$HELLO chiều switch đến POX. F. Req./Reply là FEATURES\_REQUEST/REPLY.
+\end{table}
+
+Cả ba \code{FEATURES\_REPLY} mang phiên bản \code{0x01}, DPID đúng cấu
+hình và \code{n\_buffers=0}. Các stream được đánh số từ 0 theo lần xuất
+hiện đầu tiên của kết nối trong tệp. Stream 0 là kết nối kiểm tra khả năng
+lắng nghe do \code{RemoteController} của Mininet mở, không có
+\code{FEATURES\_REPLY}; không được xem là switch thứ tư. Định danh switch
+phải dựa vào DPID thay vì thứ tự kết nối hoặc thứ tự in log.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh3_hello.png}
+\caption{Ảnh chụp Wireshark: frame 22 của \code{control.pcap} là
+\code{OFPT\_HELLO} với \code{Version: 1.0 (0x01)} trên kênh TCP cổng 6633.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh3_features.png}
+\caption{Ảnh chụp Wireshark: frame 35 là \code{OFPT\_FEATURES\_REPLY} của
+switch s1, \code{Datapath unique ID: 0x0000000000000001} khớp DPID trong
+Bảng~\ref{tab:handshake}.}
+\end{figure}
+
+Số frame trong báo cáo tính từ 1, bao gồm toàn bộ frame của từng tệp gốc.
+Nếu một bản tin trải qua nhiều segment, bộ trích xuất gán số frame của
+segment hoàn tất bản tin. Các sự kiện được dẫn cụ thể dưới đây đều nằm
+trọn trong frame được nêu. Số stream không được suy ra từ DPID.
+
+\subsection{ARP và ICMP trên mặt phẳng dữ liệu}
+\begin{table}[H]
+\centering\small
+\caption{Bốn frame của lượt ping đầu tại liên kết s1--s2 trong \code{data.pcap}}
+\label{tab:data}
+\begin{tabular}{rlll}
+\toprule Frame & Giờ UTC+7 & Loại gói & Địa chỉ IP\\\midrule
+\input{generated/first_data_rows.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ARP Request từ h1 tìm MAC của h12, sau đó ARP Reply cung cấp địa chỉ
+\code{02:00:00:00:00:0c}. ICMP Echo Request/Reply đầu tiên đều mang
+identifier 20644 và sequence 1. Khi phân tích các lượt tiếp theo phải dùng
+thêm identifier và thời gian, bởi mỗi tiến trình ping mới có thể bắt đầu
+lại sequence từ 1. Cơ chế ARP và định dạng ICMP được mô tả trong
+RFC 826 và RFC 792~\cite{arp,icmp}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh4_arp.png}
+\caption{Ảnh chụp Wireshark: hai frame ARP đầu của \code{data.pcap} ---
+Request ``Who has 10.0.0.12? Tell 10.0.0.1'' và Reply của h12 với MAC
+\code{02:00:00:00:00:0c}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hinh4_icmp.png}
+\caption{Ảnh chụp Wireshark: cặp ICMP Echo Request/Reply đầu tiên giữa
+h1 (10.0.0.1) và h12 (10.0.0.12) trong \code{data.pcap}, identifier
+20644 (0x50a4), sequence 1.}
+\end{figure}
+
+Tại điểm bắt s1--s2, thời điểm Echo Reply trừ Echo Request đầu tiên là
+5,122 ms. Giá trị này không bằng RTT 11,819 ms do ping đo ở h1: hai điểm
+quan sát và đoạn xử lý được tính khác nhau, đặc biệt với gói đầu cần
+tương tác controller ở cả chiều đi và chiều về.
+
+\subsection{Liên kết frame dữ liệu với lệnh điều khiển tại s2}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Các bản tin của s2 liên quan lượt ping đầu trong \code{control.pcap}}
+\label{tab:s2events}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rlllll}
+\toprule Frame & Giờ UTC+7 & Bản tin & Chiều & Gói & Trường/hành động\\\midrule
+\input{generated/s2_events_rows.tex}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize
+S: switch s2; C: controller. TABLE là OFPP\_TABLE, FLOOD là OFPP\_FLOOD.
+Một frame có thể mang nhiều bản tin nên số frame được lặp lại.
+\end{table}
+
+Frame 702 báo ARP Request lên POX với \code{in\_port=5},
+\code{reason=0} (không khớp flow), \code{buffer\_id=0xffffffff}.
+Frame 703 yêu cầu flood. Frame 711 báo ARP Reply đi vào cổng 6; POX học
+MAC h12 ở cổng này rồi cài flow đưa phản hồi ra cổng 5 tại frame 712.
+
+Với ICMP chiều đi, frame 3 của \code{data.pcap} xuất hiện lúc
+10:11:56,782648. Frame 721 của \code{control.pcap} xuất hiện lúc
+10:11:56,782943, chứa chính Echo Request identifier 20644, sequence 1,
+với \code{in\_port=5}. Chênh lệch hai mốc là khoảng 0,295 ms. Frame
+723 tiếp đó chứa \code{FLOW\_MOD} có hành động \code{output:6}, đúng
+cổng nối s2 sang s3. Chiều ngược dùng cổng vào 6 và cổng ra 5, thể hiện
+tại frame 733 và 735.
+
+\begin{figure}[H]
+\centering\input{figures/sequence.tex}
+\caption{Trao đổi thực tế cho ICMP Echo Request đầu tiên tại s2}
+\label{fig:sequence}
+\end{figure}
+
+Do OVS không lưu đệm frame này, POX đính kèm dữ liệu gói trong
+\code{PACKET\_OUT} và yêu cầu xử lý qua \code{OFPP\_TABLE} sau khi cài
+rule. Mã \code{ofp\_flow\_mod.pack()} của POX tự ghép thêm
+\code{BARRIER\_REQUEST} và \code{PACKET\_OUT} khi thuộc tính
+\code{data} mang một \code{PACKET\_IN} đầy đủ mà không có buffer.
+Frame 723 vì vậy chứa nhiều bản tin; không thể đếm mỗi frame thành một
+lệnh OpenFlow. Đối với ARP broadcast chưa biết đích, hành động gửi ra là
+\code{FLOOD}, khác với \code{TABLE} khi đưa frame trở lại bảng đã cài rule.
+
+\subsection{Sử dụng flow và cài lại sau timeout}
+\begin{table}[H]
+\centering\small
+\caption{Số bản tin cho riêng ICMP h1--h12 trên cả ba switch theo từng lượt}
+\label{tab:controlcounts}
+\begin{tabular}{lrrr}
+\toprule Lượt & PACKET\_IN & FLOW\_MOD & PACKET\_OUT\\\midrule
+\input{generated/icmp_control_rows.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các số trong Bảng~\ref{tab:controlcounts} chỉ đếm ICMP giữa hai host theo
+khoảng thời gian của từng lượt trong JSON, không đếm ARP, DNS hoặc toàn
+bộ nội dung PCAP. Một request và một reply đi qua ba switch dẫn đến sáu
+bản tin báo gói và sáu lệnh cài flow trong lượt đầu. Lượt năm ping tiếp
+không có các bản tin điều khiển này cho ICMP khảo sát, phù hợp việc dùng
+lại rule còn hiệu lực.
+
+Sau khoảng chờ đo được 12,048645 giây, dump không còn flow ICMP h1--h12
+trên cả ba switch. Khi ping lại, sáu \code{PACKET\_IN} và sáu
+\code{FLOW\_MOD} xuất hiện trở lại. Riêng s2, request được báo tại
+frame 880, cài rule tại frame 881; reply được báo tại frame 892, cài rule
+tại frame 894. Đây là bằng chứng trực tiếp việc cài lại flow sau idle
+timeout. Thí nghiệm không kéo dài lưu lượng liên tục quá 30 giây nên
+chưa kiểm chứng riêng hard timeout.
+
+\subsection{Đọc bảng flow và bộ đếm}
+\begin{table}[H]
+\centering\small
+\caption{Bộ đếm thực đo của flow ICMP Echo Request chiều h1 đến h12}
+\label{tab:flows}
+\begin{tabular}{lccccc}
+\toprule & & \multicolumn{2}{c}{\code{n\_packets}} & & Cài lại\\
+Switch & Cổng vào $\to$ ra & Sau ping đầu & Sau năm ping & Sau chờ & \code{n\_packets}\\\midrule
+\input{generated/flow_rows.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ví dụ dòng dump nguyên gốc tại s2 ngay sau lượt đầu:
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,frame=single]
+cookie=0x0, duration=0.019s, table=0, n_packets=1, n_bytes=98,
+idle_timeout=10, hard_timeout=30, idle_age=0, priority=65535,
+icmp,in_port=5,vlan_tci=0x0000,
+dl_src=02:00:00:00:00:01,dl_dst=02:00:00:00:00:0c,
+nw_src=10.0.0.1,nw_dst=10.0.0.12,nw_tos=0,
+icmp_type=8,icmp_code=0 actions=output:6
+\end{Verbatim}
+Dòng trên được xuống dòng để đọc; bản gốc nằm trong
+\path{evidence/first_ping-s2.flows.txt}. Match thể hiện ICMP type 8,
+code 0, từ IP/MAC h1 đến h12, nhận qua cổng 5. Hành động
+\code{output:6} khớp với \code{FLOW\_MOD} frame 723. Hai timeout đúng
+với cấu hình POX; \code{n\_bytes=98} là số byte của frame được rule
+thống kê tại thời điểm dump.
+
+Bộ đếm sau lượt tiếp là 4, không phải 6 dù hai lượt đầu tổng cộng gửi
+sáu request và nhận đủ sáu reply. PCAP tại liên kết s1--s2 có đủ sáu cặp
+ICMP tương ứng. Vì vậy không diễn giải chênh lệch này thành hai gói bị
+mất. OVS thu thập và gán thống kê datapath vào rule OpenFlow qua các
+luồng revalidator~\cite{ovsstats}. Dump ngay sau khi kết thúc ping có thể
+chưa phản ánh toàn bộ gói mới nhất. Đây là khả năng giải thích phù hợp,
+chưa phải nguyên nhân đã được kiểm chứng độc lập trong lần chạy này.
+
+Để kiểm tra giả thuyết trên ở thí nghiệm bổ sung, có thể dump lại sau một
+khoảng ngắn khi vẫn còn dưới idle timeout, đồng thời giữ PCAP và so sánh
+rule chưa bị thay thế. Báo cáo giữ nguyên số 4 từ bằng chứng, không thay
+bằng số lý thuyết. Khi flow cũ hết hạn và rule mới được cài, bộ đếm mới
+bắt đầu lại; không cộng máy móc bộ đếm giữa hai thế hệ rule.
+
+Dump sau chờ của s2 vẫn có rule ARP do trao đổi ARP phát sinh trong khoảng
+chờ. Kết luận chính xác là \emph{flow ICMP khảo sát đã hết hạn}; không
+phải toàn bộ bảng flow đều rỗng và không phải mạng đã mất kết nối.
+
+\subsection{Kết quả ping và RTT}
+\begin{table}[H]
+\centering\small
+\caption{Kết quả ping thực đo từ các tệp log}
+\label{tab:ping}
+\begin{tabular}{lrrrrrr}
+\toprule & & & & \multicolumn{3}{c}{RTT (ms)}\\
+Lượt & Gửi & Nhận & Mất (\%) & Min & Trung bình & Max\\\midrule
+Ping đầu & 1 & 1 & 0 & 11,819 & 11,819 & 11,819\\
+Năm ping tiếp & 5 & 5 & 0 & 0,086 & 0,169 & 0,396\\
+Ping sau timeout & 1 & 1 & 0 & 9,165 & 9,165 & 9,165\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering\input{figures/rtt.tex}
+\caption{RTT trung bình của ba giai đoạn trong một lần chạy; cỡ mẫu lần lượt 1, 5 và 1}
+\label{fig:rtt}
+\end{figure}
+
+Năm RTT của lượt giữa là 0,396; 0,095; 0,135; 0,137 và 0,086 ms.
+RTT đầu và sau timeout lớn hơn khi flow còn hiệu lực, phù hợp với việc
+phát sinh xử lý điều khiển. Tuy nhiên ping đầu còn có quá trình ARP và
+các lượt chỉ có một hoặc năm mẫu. Số đo chịu ảnh hưởng lịch tiến trình,
+CPU và tải máy; không dùng tỷ lệ chênh lệch làm kết luận hiệu năng tổng
+quát hoặc tách chính xác chi phí riêng của OpenFlow.
+
+\subsection{Kết nối toàn mạng}
+Sau kịch bản chính, mỗi host lần lượt ping 11 host còn lại. Số lượt kiểm
+tra có hướng là:
+\[
+N=12(12-1)=132,\qquad
+\text{Tỷ lệ mất}=\frac{132-132}{132}\times100\%=0\%.
+\]
+Log Mininet ghi:
+\begin{Verbatim}[fontsize=\small,frame=single]
+*** Results: 0% dropped (132/132 received)
+\end{Verbatim}
+Con số 132 mô tả các lượt kiểm tra ping có hướng, không phải toàn bộ số
+frame trong mạng. Kết quả chứng minh các cặp host liên lạc được trong
+lần thử; chưa kiểm tra thông lượng, khả năng chịu tải hoặc lỗi liên kết.
+
+\subsection{Giới hạn và hiện tượng ngoài kịch bản}
+Log POX ghi 66 dòng lỗi phân tích DNS dạng
+\code{ord() expected string of length 1, but int found}; đầu log cũng
+cảnh báo hỗ trợ Python 3 của phiên bản POX này còn thử nghiệm. Các lỗi
+đó cần được giữ lại khi đánh giá khả năng tái lập môi trường. Dữ liệu
+đang có vẫn xác nhận toàn bộ các lượt ICMP thành công, nhưng chưa đủ
+để kết luận mọi chức năng phân tích gói của POX đều hoạt động đúng.
+
+PCAP điều khiển chứa cả lưu lượng ngoài mục tiêu ARP/ICMP của hai host.
+Vì vậy báo cáo lọc theo phiên switch, header gói và thời gian thay vì
+dùng tổng số \code{PACKET\_IN} của toàn tệp làm số gói của lượt ping.
+Các hình TikZ là sơ đồ dựng từ mã và kết quả, được dùng để giải thích;
+chúng không được trình bày như ảnh chụp màn hình Wireshark.
+
+\section{Kết luận}
+Mạng 12 host và ba switch đã kết nối với POX bằng OpenFlow 1.0, được xác
+nhận qua DPID và các bản tin bắt tay trong PCAP. Với lượt ping đầu,
+ARP và ICMP được đối chiếu được giữa hai mặt phẳng; tại s2, cổng vào 5
+và hành động ra 6 trong lệnh điều khiển thống nhất với bảng flow và
+topology.
+
+Lượt năm ping tiếp nhận đủ phản hồi mà không phát sinh bản tin điều
+khiển ICMP h1--h12 được khảo sát. Sau khoảng chờ lớn hơn idle timeout,
+các flow ICMP biến mất và được cài lại khi ping, trong khi kết nối vẫn
+thành công. Pingall đạt 132/132 lượt, tỷ lệ mất 0\%.
+
+Thí nghiệm minh họa mối liên hệ giữa quyết định của controller và hành
+vi chuyển tiếp tại switch. Bộ đếm tức thời cần được đối chiếu với PCAP
+và log; số liệu RTT chỉ mang ý nghĩa quan sát trong lần chạy. Các hướng
+mở rộng gồm lặp nhiều lần để đánh giá RTT, kiểm tra hard timeout bằng
+lưu lượng liên tục và kiểm chứng độ trễ cập nhật thống kê OVS.
+
+\clearpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\bibitem{ofspec} Open Networking Foundation, \emph{OpenFlow Switch Specification,
+Version 1.0.0}, 31/12/2009.
+\url{https://opennetworking.org/wp-content/uploads/2013/04/openflow-spec-v1.0.0.pdf}.
+\bibitem{poxcode} Dự án POX, \emph{forwarding/l2\_learning.py}, commit
+\code{5f82461} (định danh đầy đủ có trong URL).
+\url{https://github.com/noxrepo/pox/blob/5f82461e01f8822bd7336603b361bff4ffbd2380/pox/forwarding/l2_learning.py}.
+Mã liên quan xử lý buffer nằm ở \code{pox/openflow/libopenflow\_01.py}
+cùng commit.
+\bibitem{mininet} Mininet Project, \emph{Mininet Walkthrough}, mục Remote Controller.
+\url{https://mininet.org/walkthrough/}.
+\bibitem{ovsmanual} Open vSwitch Project, \emph{ovs-ofctl(8)}.
+\url{https://www.openvswitch.org/support/dist-docs/ovs-ofctl.8.html}.
+\bibitem{wireshark} Wireshark Foundation, \emph{Display Filter Reference: OpenFlow 1.0}.
+\url{https://www.wireshark.org/docs/dfref/o/openflow_v1.html}.
+\bibitem{ovsstats} Open vSwitch Project, \emph{ofproto-dpif-upcall.c}, phiên bản 2.13.8,
+phần mô tả revalidator và cập nhật thống kê OpenFlow.
+\url{https://github.com/openvswitch/ovs/blob/v2.13.8/ofproto/ofproto-dpif-upcall.c}.
+\bibitem{arp} D. C. Plummer, \emph{RFC 826: An Ethernet Address Resolution Protocol}, 1982.
+\url{https://www.rfc-editor.org/rfc/rfc826}.
+\bibitem{icmp} J. Postel, \emph{RFC 792: Internet Control Message Protocol}, 1981.
+\url{https://www.rfc-editor.org/rfc/rfc792}.
+\end{thebibliography}
+
+\clearpage\appendix
+\section{Dữ liệu gốc và khả năng kiểm tra lại}
+\subsection{Danh mục tệp}
+\begin{longtable}{p{0.39\linewidth}p{0.55\linewidth}}
+\caption{Tệp bằng chứng kèm báo cáo}\\
+\toprule Tệp/thư mục & Nội dung\\\midrule\endfirsthead
+\toprule Tệp/thư mục & Nội dung\\\midrule\endhead
+\path{evidence/environment.json} & Phiên bản thực tế và commit POX.\\
+\path{evidence/summary.json} & Mốc thời gian, ping, pingall và bộ đếm đã lọc.\\
+\path{evidence/control.pcap} & Toàn bộ bản bắt trên loopback, 3.896 frame.\\
+\path{evidence/data.pcap} & Bản bắt ARP/ICMP trên s1-eth5, 233 frame.\\
+\path{evidence/*.flows.txt} & Dump đầy đủ của từng switch tại năm giai đoạn.\\
+\path{evidence/*-ports.txt} & DPID, cổng và khả năng switch qua kênh quản trị.\\
+\path{evidence/*ping.txt} & Kết quả từng lượt ping.\\
+\path{evidence/mininet.log} & Log dựng mạng, các mốc chạy và pingall.\\
+\path{evidence/pox.log} & Kết nối switch, học/cài flow và lỗi phân tích DNS.\\
+\path{evidence/code/} & Bản sao topology, trình chạy và ứng dụng học MAC.\\
+\path{generated/decoded_evidence.json} & Bản giải mã có số frame, phiên TCP và trường giao thức.\\
+\path{extract_evidence.py} & Mã trích xuất PCAP và sinh các hàng bảng LaTeX.\\
+\path{SHA256SUMS} & SHA-256 của bản sao dữ liệu và mã để đối chiếu.\\\bottomrule
+\end{longtable}
+
+\subsection{Mốc thời gian chi tiết}
+\begin{longtable}{ll}
+\caption{Mốc thực thi ngày 18/12/2026, chuyển từ epoch sang UTC+7}\\
+\toprule Giai đoạn & Giờ UTC+7\\\midrule\endfirsthead
+\toprule Giai đoạn & Giờ UTC+7\\\midrule\endhead
+\input{generated/timeline_rows.tex}\\
+\bottomrule
+\end{longtable}
+
+Bộ trích xuất đọc PCAP Ethernet, tách IPv4/TCP, ghép dữ liệu theo từng
+chiều của phiên rồi tách bản tin theo header OpenFlow. Mã kiểm tra độ dài,
+không chấp nhận bản ghi bị cắt hoặc luồng TCP có khoảng trống. Với tệp
+này, trích được 4.314 bản tin OpenFlow từ 3.896 frame điều khiển. Các frame
+TCP ACK hoặc segment chứa nhiều bản tin giải thích vì sao hai tổng khác
+nhau. Bộ trích xuất phục vụ tệp đã ghi này; không thay thế hoàn toàn bộ
+phân tích TCP tổng quát của Wireshark khi có đảo thứ tự hoặc tái sử dụng
+cùng bộ địa chỉ/cổng cho một phiên mới.
+
+\subsection{Lệnh kiểm tra lại ngoại tuyến}
+\begin{Verbatim}[fontsize=\small,breaklines=true,frame=single]
+cd latex
+sha256sum -c SHA256SUMS
+tcpdump -nn -tttt -r evidence/data.pcap 'arp or icmp'
+ovs-ofctl ofp-parse-pcap evidence/control.pcap
+\end{Verbatim}
+Các lệnh đọc tệp không khởi chạy lại mạng. Công cụ \code{ovs-ofctl}
+có thể ghi thông báo chuẩn hóa match khi giải mã; cần đọc phần nội dung
+bản tin để đối chiếu với số frame từ bộ trích xuất hoặc Wireshark.
+
+\section{Mã topology và các lệnh tái lập}
+\subsection{Mã topology dùng trong lần chạy}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,frame=lines,
+ numbers=left,numbersep=5pt,lastline=34]{evidence/code/topology_sdn.py}
+Phần còn lại của tệp thực hiện thí nghiệm, lưu dump và thu dọn mạng;
+bản mã đầy đủ được đính kèm trong thư mục bằng chứng.
+
+\subsection{Chạy tương tác để trình diễn}
+Mở hai terminal riêng sau khi dừng lab khác. Terminal thứ nhất chạy POX:
+\begin{Verbatim}[fontsize=\small,breaklines=true,frame=single]
+python3 pox/pox.py log.level --DEBUG openflow.of_01 \
+  --address=127.0.0.1 --port=6633 forwarding.l2_learning
+\end{Verbatim}
+Terminal thứ hai chạy topology bằng interpreter Mininet của máy này:
+\begin{Verbatim}[fontsize=\small,breaklines=true,frame=single]
+sudo /usr/bin/python2 topology_sdn.py
+\end{Verbatim}
+Sau khi CLI xuất hiện, có thể dùng:
+\begin{Verbatim}[fontsize=\small,breaklines=true,frame=single]
+net
+h1 ping -n -c 1 -W 2 10.0.0.12
+sh ovs-ofctl -O OpenFlow10 dump-flows s2
+h1 ping -n -c 5 -i 0.2 -W 2 10.0.0.12
+sh ovs-ofctl -O OpenFlow10 dump-flows s2
+sh sleep 12
+sh ovs-ofctl -O OpenFlow10 dump-flows s2
+h1 ping -n -c 1 -W 2 10.0.0.12
+pingall
+exit
+\end{Verbatim}
+Chế độ tương tác không tự tạo bộ kết quả như trình chạy tự động. Nếu cần
+bắt gói bắt tay, phải bật tcpdump trên \code{lo} trước khi tạo mạng;
+bắt trên \code{s1-eth5} chỉ bắt đầu được sau khi interface xuất hiện.
+
+\end{document}

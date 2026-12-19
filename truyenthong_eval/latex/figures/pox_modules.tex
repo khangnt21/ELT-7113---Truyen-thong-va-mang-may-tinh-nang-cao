@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,>=Latex,
+ box/.style={draw=navy,rounded corners,fill=pale,text width=4.8cm,align=center,minimum height=1cm},
+ arr/.style={->,thick,teal}]
+\node[box] (app) {\code{forwarding.l2\_learning}\\Bảng MAC riêng cho mỗi switch};
+\node[box,below=1.1cm of app] (of) {\code{openflow.of\_01} và thư viện bản tin\\Kết nối, mã hóa và giải mã OpenFlow};
+\node[box,below=1.1cm of of,fill=navy!8] (ovs) {Open vSwitch\\Bảng flow và chuyển tiếp frame};
+\draw[arr] ([xshift=-1.1cm]ovs.north) -- node[left,align=right,font=\scriptsize] {PACKET\_IN} ([xshift=-1.1cm]of.south);
+\draw[arr] ([xshift=-1.1cm]of.north) -- node[left,align=right,font=\scriptsize] {PacketIn /\\ConnectionUp} ([xshift=-1.1cm]app.south);
+\draw[arr] ([xshift=1.1cm]app.south) -- node[right,align=left,font=\scriptsize] {Quyết định\\cổng ra} ([xshift=1.1cm]of.north);
+\draw[arr] ([xshift=1.1cm]of.south) -- node[right,align=left,font=\scriptsize] {FLOW\_MOD /\\PACKET\_OUT} ([xshift=1.1cm]ovs.north);
+\node[draw=teal,dashed,rounded corners,fit=(app)(of),inner sep=0.4cm,
+ label={[font=\scriptsize,text=teal]right:Tiến trình POX}] {};
+\end{tikzpicture}

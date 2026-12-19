@@ -1,0 +1,38 @@
+\contentsline {section}{Tóm tắt}{i}{Doc-Start}%
+\contentsline {section}{\numberline {1}Mục tiêu và phạm vi}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Mục tiêu thực nghiệm}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Phạm vi và nguồn dữ liệu}{1}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Cơ sở OpenFlow 1.0}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Mặt phẳng điều khiển và mặt phẳng dữ liệu}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Flow entry và cơ chế tra bảng}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Header và các bản tin chính}{2}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Tổ chức POX và logic học MAC}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Các mô-đun sử dụng}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Thuật toán xử lý frame}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Phân biệt các bảng trạng thái}{4}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Thiết kế mạng và môi trường}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Topology và đánh số cổng}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Môi trường thực tế}{6}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Thiết lập và quy trình thu dữ liệu}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Điều kiện trước khi chạy}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Hai chương trình của dự án}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Thứ tự khởi động và hai điểm bắt gói}{7}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Các lượt chạy và thời gian}{7}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Kết quả và phân tích thực nghiệm}{8}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Bắt tay và nhận diện từng switch}{8}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}ARP và ICMP trên mặt phẳng dữ liệu}{9}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Liên kết frame dữ liệu với lệnh điều khiển tại s2}{11}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Sử dụng flow và cài lại sau timeout}{12}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Đọc bảng flow và bộ đếm}{12}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Kết quả ping và RTT}{13}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Kết nối toàn mạng}{14}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Giới hạn và hiện tượng ngoài kịch bản}{14}{subsection.6.8}%
+\contentsline {section}{\numberline {7}Kết luận}{14}{section.7}%
+\contentsline {section}{Tài liệu tham khảo}{15}{section.7}%
+\contentsline {section}{\numberline {A}Dữ liệu gốc và khả năng kiểm tra lại}{16}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Danh mục tệp}{16}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Mốc thời gian chi tiết}{16}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Lệnh kiểm tra lại ngoại tuyến}{17}{subsection.A.3}%
+\contentsline {section}{\numberline {B}Mã topology và các lệnh tái lập}{17}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Mã topology dùng trong lần chạy}{17}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Chạy tương tác để trình diễn}{18}{subsection.B.2}%

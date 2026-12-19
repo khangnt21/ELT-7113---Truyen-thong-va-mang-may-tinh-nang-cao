@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=6cm,ybar,bar width=1.2cm,
+ ymin=0,ymax=14,ylabel={RTT trung bình (ms)},
+ symbolic x coords={Đầu,Tiếp,Sau},xtick=data,
+ xticklabels={Ping đầu ($n=1$),Năm ping tiếp ($n=5$),Sau timeout ($n=1$)},
+ x tick label style={font=\small},y tick label style={font=\small},
+ nodes near coords,point meta=explicit symbolic,
+ every node near coord/.append style={font=\small,text=navy},
+ ymajorgrids=true,grid style={gray!20},axis line style={gray!50},
+ enlarge x limits=.3]
+\addplot[fill=teal!65,draw=teal] coordinates
+ {(Đầu,11.819) [11,819] (Tiếp,.169) [0,169] (Sau,9.165) [9,165]};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+{
+  "os": "NAME=\"Ubuntu\"\nVERSION=\"20.04.6 LTS (Focal Fossa)\"\nID=ubuntu\nID_LIKE=debian\nPRETTY_NAME=\"Ubuntu 20.04.6 LTS\"\nVERSION_ID=\"20.04\"\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nVERSION_CODENAME=focal\nUBUNTU_CODENAME=focal",
+  "mininet": "2.2.2",
+  "ovs": "ovs-vsctl (Open vSwitch) 2.13.8\nDB Schema 8.2.0",
+  "python_pox": "Python 3.8.10",
+  "python_mininet": "Python 2.7.18",
+  "pox_commit": "5f82461e01f8822bd7336603b361bff4ffbd2380"
+}

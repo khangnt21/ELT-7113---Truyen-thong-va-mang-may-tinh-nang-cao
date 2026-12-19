@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small,>=Latex,node distance=0.55cm,
+ box/.style={draw=navy,fill=pale,rounded corners,align=center,text width=6cm,minimum height=.7cm},
+ decision/.style={draw=teal,fill=teal!6,diamond,aspect=3,align=center,inner sep=2pt,text width=4.2cm},
+ arr/.style={->,thick,navy}]
+\node[box] (start) {Nhận PacketIn; phân tích frame};
+\node[box,below=of start] (learn) {Học MAC nguồn $\to$ cổng vào};
+\node[box,below=of learn] (filter) {Lọc frame điều khiển liên kết theo ứng dụng};
+\node[decision,below=of filter] (known) {Đích unicast đã biết?};
+\node[decision,below=.7cm of known] (same) {Cổng ra trùng cổng vào?};
+\node[box,below=.8cm of same] (flow) {Cài flow và xử lý frame đầu\\idle = 10 s, hard = 30 s};
+\node[draw=warm,fill=warm!7,rounded corners,align=center,text width=2.6cm,
+ right=0.8cm of known] (flood) {PACKET\_OUT\\FLOOD};
+\node[draw=warm,fill=warm!7,rounded corners,align=center,text width=2.6cm,
+ right=.8cm of same] (drop) {Drop};
+\draw[arr] (start)--(learn);
+\draw[arr] (learn)--(filter);
+\draw[arr] (filter)--(known);
+\draw[arr] (known)--node[left]{Có}(same);
+\draw[arr] (same)--node[left]{Không}(flow);
+\draw[arr] (same)--node[above,font=\scriptsize]{Có}(drop);
+\draw[arr] (known)--node[above,font=\scriptsize]{Không}(flood);
+\end{tikzpicture}

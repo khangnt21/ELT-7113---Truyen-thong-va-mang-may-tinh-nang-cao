@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,>=Latex]
+\node[draw=navy,fill=pale,minimum width=2.2cm] (s) at (0,0) {Switch s2};
+\node[draw=teal,fill=teal!7,minimum width=2.2cm] (c) at (9,0) {POX};
+\draw[dashed,gray] (s.south)--(0,-6.3);
+\draw[dashed,gray] (c.south)--(9,-6.3);
+\draw[->,thick,navy] (0,-1)--node[above,font=\scriptsize]{Frame 721: PACKET\_IN, in=5, NO\_BUFFER}(9,-1);
+\node[font=\scriptsize,text=teal,align=center] at (9,-1.75) {Tra MAC h12\\$\to$ cổng 6};
+\draw[->,thick,teal] (9,-2.5)--node[above,font=\scriptsize]{Frame 723: FLOW\_MOD, output:6, idle=10, hard=30}(0,-2.5);
+\draw[->,thick,teal] (9,-3.4)--node[above,font=\scriptsize]{Cùng frame 723: BARRIER\_REQUEST}(0,-3.4);
+\draw[->,thick,teal] (9,-4.3)--node[above,font=\scriptsize]{Cùng frame 723: PACKET\_OUT, output:TABLE}(0,-4.3);
+\node[draw=navy,fill=pale,align=center,font=\scriptsize] at (0,-5.25)
+ {Tra rule vừa cài\\Chuyển frame ra cổng 6};
+\node[font=\scriptsize,align=center,text=gray] at (4.5,-6.2)
+ {Sơ đồ thứ tự xử lý; khoảng cách dọc không biểu diễn tỷ lệ thời gian.};
+\end{tikzpicture}

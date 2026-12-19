@@ -1,0 +1,9 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Luồng xử lý sự kiện giữa OVS, lớp OpenFlow và ứng dụng POX}}{3}{figure.caption.4}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Logic học MAC và lựa chọn xử lý frame trong ứng dụng}}{4}{figure.caption.5}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Mạng 12 host, ba switch nối chuỗi và một POX controller}}{5}{figure.caption.6}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Ảnh chụp Wireshark: frame 22 của \texttt {control.pcap} là \texttt {OFPT\_HELLO} với \texttt {Version: 1.0 (0x01)} trên kênh TCP cổng 6633.}}{8}{figure.caption.13}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Ảnh chụp Wireshark: frame 35 là \texttt {OFPT\_FEATURES\_REPLY} của switch s1, \texttt {Datapath unique ID: 0x0000000000000001} khớp DPID trong Bảng~\ref {tab:handshake}.}}{9}{figure.caption.14}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Ảnh chụp Wireshark: hai frame ARP đầu của \texttt {data.pcap} --- Request ``Who has 10.0.0.12? Tell 10.0.0.1'' và Reply của h12 với MAC \texttt {02:00:00:00:00:0c}.}}{10}{figure.caption.16}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Ảnh chụp Wireshark: cặp ICMP Echo Request/Reply đầu tiên giữa h1 (10.0.0.1) và h12 (10.0.0.12) trong \texttt {data.pcap}, identifier 20644 (0x50a4), sequence 1.}}{10}{figure.caption.17}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Trao đổi thực tế cho ICMP Echo Request đầu tiên tại s2}}{11}{figure.caption.19}%
+\contentsline {figure}{\numberline {9}{\ignorespaces RTT trung bình của ba giai đoạn trong một lần chạy; cỡ mẫu lần lượt 1, 5 và 1}}{13}{figure.caption.23}%

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small,>=Latex,
+ sw/.style={draw=navy,fill=navy!8,thick,minimum width=1.5cm,minimum height=.8cm,rounded corners},
+ host/.style={draw=teal,fill=pale,minimum width=.7cm,minimum height=.55cm,font=\scriptsize},
+ link/.style={navy,thick},ctl/.style={teal,dashed,<->}]
+\node[draw=teal,fill=teal!8,rounded corners,align=center,minimum width=4cm] (c) at (0,2.4)
+ {POX controller\\\code{127.0.0.1:6633}};
+\node[sw] (s1) at (-4.7,0) {s1};
+\node[sw] (s2) at (0,0) {s2};
+\node[sw] (s3) at (4.7,0) {s3};
+\foreach \s in {s1,s2,s3}{\draw[ctl] (c)--(\s);}
+\node[font=\scriptsize,text=teal,fill=white] at (-3.6,1.6) {TCP / OpenFlow 1.0};
+\draw[link] (s1)--node[above,font=\scriptsize]{5 $\leftrightarrow$ 5}(s2);
+\draw[link] (s2)--node[above,font=\scriptsize]{6 $\leftrightarrow$ 5}(s3);
+\foreach \x/\name/\port in {-6.2/h1/1,-5.2/h2/2,-4.2/h3/3,-3.2/h4/4}{
+ \node[host] (\name) at (\x,-2) {\name};
+ \draw[link] (s1.south)--node[pos=.77,left,font=\tiny]{\port}(\name.north);
+}
+\foreach \x/\name/\port in {-1.5/h5/1,-.5/h6/2,.5/h7/3,1.5/h8/4}{
+ \node[host] (\name) at (\x,-2) {\name};
+ \draw[link] (s2.south)--node[pos=.77,left,font=\tiny]{\port}(\name.north);
+}
+\foreach \x/\name/\port in {3.2/h9/1,4.2/h10/2,5.2/h11/3,6.2/h12/4}{
+ \node[host] (\name) at (\x,-2) {\name};
+ \draw[link] (s3.south)--node[pos=.77,left,font=\tiny]{\port}(\name.north);
+}
+\draw[->,warm,very thick] (-6,-2.9)--node[below,font=\scriptsize,align=center]
+ {Đường ICMP chiều đi: h1 $\to$ s1 $\to$ s2 $\to$ s3 $\to$ h12}(6,-2.9);
+\node[font=\scriptsize,fill=white] at (-2.35,-.45) {Bắt dữ liệu: s1-eth5};
+\end{tikzpicture}
