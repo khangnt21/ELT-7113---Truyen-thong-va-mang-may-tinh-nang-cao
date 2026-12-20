@@ -4,5 +4,9 @@ P2_overflow/wireshark/
 truyenthong/
 truyenthong_eval/tools/
 truyenthong_eval/ovl_test/
+truyenthong_eval/pox/
+truyenthong_eval/results/
 *.ps1
 *.html
+__pycache__/
+*.pyc

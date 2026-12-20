@@ -63,8 +63,6 @@ def experiment(net, directory):
         for switch in net.switches:
             text = command(['ovs-ofctl', '-O', 'OpenFlow10',
                             'dump-flows', switch.name])
-            write_text(os.path.join(directory, '%s-%s.flows.txt' %
-                                    (stage, switch.name)), text)
             rows = []
             for line in text.splitlines():
                 if ('nw_src=10.0.0.1,' in line and
@@ -81,7 +79,6 @@ def experiment(net, directory):
         if interval is not None:
             cmd += '-i %s ' % interval
         text = net.get('h1').cmd(cmd + '10.0.0.12')
-        write_text(os.path.join(directory, name + '.txt'), text)
         match = re.search(r'(\d+) packets transmitted, (\d+) received', text)
         if not match:
             raise RuntimeError('Cannot parse ping result: ' + text)
