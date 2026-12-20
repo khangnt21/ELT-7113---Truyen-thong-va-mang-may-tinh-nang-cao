@@ -45,7 +45,8 @@ sync_sources() {
         rm -rf "$LAB/pox"
         cp -r "$WINDOWS_DIR/pox" "$LAB/pox"
         cp "$WINDOWS_DIR/run_simulation.py" "$WINDOWS_DIR/topology_sdn.py" "$LAB/"
-        for extra in stages.py extract_results.py gen_html_report.py; do
+        for extra in stages.py extract_results.py gen_html_report.py \
+                     POX_description.template.html; do
             [ -f "$WINDOWS_DIR/$extra" ] && cp "$WINDOWS_DIR/$extra" "$LAB/"
         done
     else
@@ -138,7 +139,7 @@ gen_html() {
     python3 gen_html_report.py --log_dir "$run_dir"
     # html duoc ghi canh script (trong $LAB khi chay trong WSL) — copy ve Windows
     say "Copy html ve Windows"
-    cp -f "$LAB/so_do_tuong_tac.html" "$LAB/so_do_quy_trinh.html" "$WINDOWS_DIR/"
+    cp -f "$LAB/POX_interation.html" "$LAB/POX_description.html" "$WINDOWS_DIR/"
 }
 
 case "${1:-}" in

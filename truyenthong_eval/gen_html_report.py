@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Auto-update so_do_tuong_tac.html tu thu muc results (chung .txt trong extracted/).
+"""Auto-update POX_interation.html tu thu muc results (chung .txt trong extracted/).
 
 Usage:
     python gen_html_report.py --log_dir results/20261220-134017-515863
-    python gen_html_report.py --log_dir results/<run> --out so_do_tuong_tac.html
+    python gen_html_report.py --log_dir results/<run> --out POX_interation.html
 
 Quy trinh sinh du lieu:
     1. `lab.sh run`      -> run_simulation.py ghi control.pcap, data.pcap,
@@ -12,7 +12,7 @@ Quy trinh sinh du lieu:
     2. `lab.sh tshark_extract` -> extract_results.py tai dung chung .txt vao
                             results/<run>/extracted/ (flows, ping, control-kpi)
     3. `lab.sh gen_html` -> script nay doc summary.json + extracted/ de sinh
-                            so_do_tuong_tac.html + so_do_quy_trinh.html
+                            POX_interation.html + POX_description.html
 
 Nguon du lieu:
     summary.json             -> moc epoch, thoi luong stage, pingall
@@ -592,11 +592,11 @@ def render_quy_trinh(data: dict, run_dir: Path, out_path: Path):
 
 def main():
     ap = argparse.ArgumentParser(
-        description='Sinh lai so_do_tuong_tac.html va so_do_quy_trinh.html tu thu muc results.')
+        description='Sinh lai POX_interation.html va POX_description.html tu thu muc results.')
     ap.add_argument('--log_dir', required=True, help='results/<timestamp>')
     ap.add_argument('--out', default=None,
                     help='file html ghi ra cho trang tuong tac '
-                         '(mac dinh: so_do_tuong_tac.html canh script)')
+                         '(mac dinh: POX_interation.html canh script)')
     args = ap.parse_args()
 
     run_dir = Path(args.log_dir)
@@ -608,9 +608,9 @@ def main():
 
     data = build_data(run_dir)
     base = Path(__file__).resolve().parent
-    out = Path(args.out) if args.out else base / 'so_do_tuong_tac.html'
+    out = Path(args.out) if args.out else base / 'POX_interation.html'
     render(data, out)
-    out2 = base / 'so_do_quy_trinh.html'
+    out2 = base / 'POX_description.html'
     render_quy_trinh(data, run_dir, out2)
     print('Da sinh %s + %s tu %s (%d rule s1, %d rule s2, %d rule s3)' % (
         out, out2.name, run_dir.name,
@@ -618,7 +618,7 @@ def main():
 
 
 # =====================================================================
-#  Trang tinh so_do_quy_trinh.html — sinh tu cung du lieu
+#  Trang tinh POX_description.html — sinh tu cung du lieu
 # =====================================================================
 
 def _rule_short(r):
@@ -913,7 +913,7 @@ def build_quy_trinh(data: dict, run_dir: Path) -> str:
     return html
 
 
-TPL_QT = (Path(__file__).resolve().parent / 'so_do_quy_trinh.template.html').read_text(
+TPL_QT = (Path(__file__).resolve().parent / 'POX_description.template.html').read_text(
     encoding='utf-8')
 
 
@@ -1122,7 +1122,7 @@ TEMPLATE = r'''<!DOCTYPE html>
   trong <code>extracted/</code> được <code>lab.sh tshark_extract</code> tái tạo từ
   <code>control.pcap</code> + <code>data.pcap</code> bằng tshark (n_packets đếm trực tiếp trên
   dây nên không bị lag bộ đếm như dump-flows).
-  Xem thêm: <b>so_do_quy_trinh.html</b> (bản tĩnh) · <b>GIAI_THICH_THI_NGHIEM.md</b> (nguyên lý).
+  Xem thêm: <b>POX_description.html</b> (bản tĩnh) · <b>GIAI_THICH_THI_NGHIEM.md</b> (nguyên lý).
 </footer>
 
 </div>
